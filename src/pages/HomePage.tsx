@@ -76,10 +76,7 @@ export function HomePage() {
 
   return (
     <main className="home-page" id="inicio">
-      <section className="home-greeting" aria-label="Saudação">
-        <div className="home-greeting__copy"><h2>Olá, Marina!</h2><p>Como estamos hoje? <span aria-hidden="true">👋</span></p></div>
-      </section>
-      <section className="hero-banner" aria-label="Mensagem de destaque">
+            <section className="hero-banner" aria-label="Mensagem de destaque">
         <picture className="hero-banner__picture">
           <source media="(max-width: 560px)" srcSet="/images/imagem-banner-mobile.jpeg" />
           <img className="hero-banner__image" src="/images/imagem-banner-desktop.jpeg" alt="Imagem de destaque do espaço Zura" />
