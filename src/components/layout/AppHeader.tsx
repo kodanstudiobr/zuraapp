@@ -1,9 +1,9 @@
-import { NavLink, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Bell, UserRound } from 'lucide-react'
 
 const links = [
   { label: 'Início', to: '/' },
-  { label: 'Exercícios', to: '/exercicios' },
+  { label: 'Exercícios', to: '/#exercicios' },
   { label: 'Material auxiliar', to: '/#materiais' },
 ]
 
@@ -17,13 +17,7 @@ export function AppHeader() {
 
       <nav className="desktop-navigation" aria-label="Navegação principal">
         {links.map(({ label, to }) => (
-          <NavLink
-            className={({ isActive }) => `desktop-navigation__link${isActive && to !== '/#materiais' ? ' is-active' : ''}`}
-            to={to}
-            key={label}
-          >
-            {label}
-          </NavLink>
+          <a className="desktop-navigation__link" href={to} key={label}>{label}</a>
         ))}
       </nav>
 
