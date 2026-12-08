@@ -52,10 +52,6 @@ export function AppHeader() {
           </div>
         </div>
       </header>
-      <div className="header-greeting">
-        <span aria-hidden="true">👋</span>
-        <p>Olá! Que bom ter você por aqui.</p>
-      </div>
     </div>
   )
 }
