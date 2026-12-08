@@ -587,3 +587,58 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (max-width: 560px) {
   .home-greeting { width: min(calc(100% - 32px), 460px); min-height: 96px; padding: 16px 0 20px; }
 }
+
+
+/* Shared responsive header refinements */
+.desktop-navigation__link {
+  position: relative;
+  padding: 10px 0;
+  color: #c2c2c2;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color .2s ease;
+}
+.desktop-navigation__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: #fff;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .22s ease;
+}
+.desktop-navigation__link:hover { color: #fff; }
+.desktop-navigation__link:hover::after { transform: scaleX(1); }
+.profile-menu { display: flex; align-items: center; gap: 11px; margin-right: 16px; }
+.profile-name { color: #f2f2f2; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.mobile-greeting { display: none; }
+@media (max-width: 560px) {
+  .profile-name { display: none; }
+  .mobile-greeting {
+    display: flex;
+    align-items: center;
+    min-height: 92px;
+    padding: 14px 20px 18px;
+    background: #000;
+  }
+  .mobile-greeting__copy { display: flex; flex-direction: column; gap: 4px; }
+  .mobile-greeting h2 {
+    margin: 0;
+    color: #f7f7f7;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.7px;
+  }
+  .mobile-greeting p {
+    margin: 0;
+    color: #bcbcbc;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .mobile-greeting p span { margin-left: 3px; }
+}
