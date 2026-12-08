@@ -642,3 +642,34 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .mobile-greeting p span { margin-left: 3px; }
 }
+
+
+/* Profile control: icon, name and chevron share one outlined pill */
+.profile-menu { display: flex; align-items: center; margin-right: 0; }
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 999px;
+  background: var(--zura-color-surface);
+  color: var(--zura-color-text);
+}
+.profile-button__user { flex: 0 0 auto; }
+.profile-name { color: #f2f2f2; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.profile-button__chevron {
+  position: static;
+  flex: 0 0 auto;
+  transform: none;
+  transition: transform .2s ease;
+}
+.profile-button__chevron.is-open { transform: rotate(180deg); }
+@media (max-width: 560px) {
+  .profile-button { gap: 9px; padding: 0 11px; }
+  .profile-name { display: none; }
+}
