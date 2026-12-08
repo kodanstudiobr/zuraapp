@@ -549,3 +549,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .course-video-item__thumb { flex-basis: 104px; width: 104px; }
   .course-video-item__content strong { font-size: 11px; }
 }
+
+
+/* Home greeting: independent section below the header */
+.app-header { border-bottom: 0; }
+.home-greeting {
+  display: flex;
+  align-items: center;
+  width: min(calc(100% - 48px), var(--zura-content-width));
+  min-height: 132px;
+  margin: 0 auto;
+  padding: 22px 0 26px;
+  background: #000;
+}
+.home-greeting h2 {
+  margin: 0;
+  color: #f7f7f7;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+.home-greeting h2 span { display: inline-block; margin-left: 5px; }
+@media (max-width: 760px) {
+  .home-greeting { width: min(calc(100% - 36px), 620px); min-height: 108px; padding: 18px 0 22px; }
+  .home-greeting h2 { font-size: clamp(28px, 7vw, 38px); letter-spacing: -1px; }
+}
+@media (max-width: 560px) {
+  .home-greeting { width: min(calc(100% - 32px), 460px); min-height: 96px; padding: 16px 0 20px; }
+}
