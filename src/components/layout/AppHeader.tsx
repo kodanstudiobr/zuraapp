@@ -16,8 +16,7 @@ export function AppHeader() {
     <div className="app-header-shell">
       <header className="app-header">
         <Link className="brand" to="/" aria-label="Zura - início">
-          <span className="brand-mark">z</span>
-          <span className="brand-name">zura</span>
+          <img className="brand-logo" src="/images/logo-zura.png" alt="Zura" />
         </Link>
 
         <nav className="desktop-navigation" aria-label="Navegação principal">
@@ -54,14 +53,14 @@ export function AppHeader() {
           </div>
         </div>
       </header>
-      {location.pathname === '/' && (
-        <div className="mobile-greeting" aria-label="Saudação">
-          <div className="mobile-greeting__copy">
-            <h2>Olá, Marina! <span aria-hidden="true">👋</span></h2>
-            <p>Que bom ter você por aqui.</p>
-          </div>
-        </div>
-      )}
     </div>
+    {location.pathname === '/' && (
+      <div className="mobile-greeting" aria-label="Saudação">
+        <div className="mobile-greeting__copy">
+          <h2>Olá, Marina! <span aria-hidden="true">👋</span></h2>
+          <p>Que bom ter você por aqui.</p>
+        </div>
+      </div>
+    )}
   )
 }
