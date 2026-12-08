@@ -77,7 +77,7 @@ export function HomePage() {
   return (
     <main className="home-page" id="inicio">
       <section className="home-greeting" aria-label="Saudação">
-        <h2>Olá, Marina! Como estamos hoje? <span aria-hidden="true">👋</span></h2>
+        <div className="home-greeting__copy"><h2>Olá, Marina!</h2><p>Como estamos hoje? <span aria-hidden="true">👋</span></p></div>
       </section>
       <section className="hero-banner" aria-label="Mensagem de destaque">
         <picture className="hero-banner__picture">
