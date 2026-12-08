@@ -15,6 +15,10 @@ export function ExerciseCoursePage() {
     setCompletedLessons([])
   }, [slug])
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [slug])
+
   if (!course) {
     return (
       <main className="course-page course-page--not-found">
