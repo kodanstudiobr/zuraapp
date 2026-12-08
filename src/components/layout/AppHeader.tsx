@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom'
-import { Bell, BookOpen, Dumbbell, UserRound } from 'lucide-react'
+import { Bell, UserRound } from 'lucide-react'
 
 const links = [
   { label: 'Início', to: '/' },
