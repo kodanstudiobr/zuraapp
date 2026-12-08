@@ -31,7 +31,6 @@ export function AppHeader() {
             <span className="notification-indicator" />
           </button>
           <div className="profile-menu">
-            <span className="profile-name">Marina</span>
             <button
               className="profile-button"
               type="button"
@@ -40,7 +39,8 @@ export function AppHeader() {
               aria-haspopup="menu"
               onClick={() => setProfileOpen((open) => !open)}
             >
-              <UserRound size={18} />
+              <UserRound className="profile-button__user" size={18} />
+              <span className="profile-name">Marina</span>
               <ChevronDown className={profileOpen ? 'profile-button__chevron is-open' : 'profile-button__chevron'} size={14} />
             </button>
             {profileOpen && (
