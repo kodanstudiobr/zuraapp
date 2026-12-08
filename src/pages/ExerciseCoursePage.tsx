@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Circle, Clock3, Play, Video } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
 
 export function ExerciseCoursePage() {
   const { slug } = useParams()
-  const navigate = useNavigate()
   const course = exerciseCourses.find((item) => item.slug === slug)
   const allLessons = useMemo(() => course?.modules.flatMap((module) => module.lessons) ?? [], [course])
   const [activeLessonId, setActiveLessonId] = useState(allLessons[0]?.id ?? '')
@@ -103,7 +102,7 @@ export function ExerciseCoursePage() {
                   </button>
                   {isOpen && (
                     <div className="course-module__lessons">
-                      {module.lessons.map((lesson, lessonIndex) => {
+                      {module.lessons.map((lesson) => {
                         const isActive = activeLesson.id === lesson.id
                         const isDone = completedLessons.includes(lesson.id)
                         return (
