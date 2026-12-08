@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Play, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 
 const exercises = [
   { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue' },
@@ -20,6 +20,14 @@ const materials = [
 
 export function HomePage() {
   const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
+  const [activeExercise, setActiveExercise] = useState(0)
+
+  useEffect(() => {
+    const carouselTimer = window.setInterval(() => {
+      setActiveExercise((current) => (current + 1) % exercises.length)
+    }, 5500)
+    return () => window.clearInterval(carouselTimer)
+  }, [])
 
   useEffect(() => {
     if (!selectedMaterial) return
@@ -77,19 +85,35 @@ export function HomePage() {
             <p>Atividades selecionadas para você.</p>
           </div>
         </div>
-        <div className="horizontal-cards" aria-label="Carrossel de exercícios">
-          <div className="horizontal-cards__track">
-            {[...exercises, ...exercises].map((exercise, index) => (
-              <article className="exercise-card" key={`${exercise.title}-${index}`} aria-hidden={index >= exercises.length}>
-                <div className={`exercise-card__cover ${exercise.tone}`}>
-                  <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
-                  <span className="cover-category">{exercise.category}</span>
-                </div>
-                <div className="exercise-card__info">
-                  <h3>{exercise.title}</h3>
-                  <span>Ver exercício <ArrowRight size={14} /></span>
-                </div>
-              </article>
+        <div className="exercise-carousel" aria-label="Carrossel de exercícios">
+          <div className="exercise-carousel__stage" aria-live="polite">
+            <button className="exercise-carousel__arrow" type="button" aria-label="Exercício anterior" onClick={() => setActiveExercise((current) => (current - 1 + exercises.length) % exercises.length)}>
+              <ChevronLeft size={20} />
+            </button>
+            <article className="exercise-card" key={exercises[activeExercise].title}>
+              <div className={`exercise-card__cover ${exercises[activeExercise].tone}`}>
+                <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
+                <span className="cover-category">{exercises[activeExercise].category}</span>
+              </div>
+              <div className="exercise-card__info">
+                <h3>{exercises[activeExercise].title}</h3>
+                <span>Ver exercício <ArrowRight size={14} /></span>
+              </div>
+            </article>
+            <button className="exercise-carousel__arrow" type="button" aria-label="Próximo exercício" onClick={() => setActiveExercise((current) => (current + 1) % exercises.length)}>
+              <ChevronRight size={20} />
+            </button>
+          </div>
+          <div className="exercise-carousel__indicators" role="group" aria-label="Selecionar exercício">
+            {exercises.map((exercise, index) => (
+              <button
+                className={`exercise-carousel__dot${activeExercise === index ? ' is-active' : ''}`}
+                type="button"
+                key={exercise.title}
+                aria-label={`Mostrar exercício ${index + 1}: ${exercise.title}`}
+                aria-current={activeExercise === index ? 'true' : undefined}
+                onClick={() => setActiveExercise(index)}
+              />
             ))}
           </div>
         </div>
