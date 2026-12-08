@@ -33,7 +33,10 @@ export function HomePage() {
   return (
     <main className="home-page" id="inicio">
       <section className="hero-banner" aria-label="Mensagem de destaque">
-        <img className="hero-banner__image" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=2200&q=85" alt="Pessoa realizando alongamento em um ambiente tranquilo" />
+        <picture className="hero-banner__picture">
+          <source media="(max-width: 560px)" srcSet="/images/imagem-banner-mobile.jpeg" />
+          <img className="hero-banner__image" src="/images/imagem-banner-desktop.jpeg" alt="Imagem de destaque do espaço Zura" />
+        </picture>
         <div className="hero-banner__scrim" />
         <div className="hero-banner__content">
           <span className="section-kicker">SEU ESPAÇO DE CUIDADO</span>
