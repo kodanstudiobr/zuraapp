@@ -1,4 +1,5 @@
-import { ArrowRight, Play, ChevronRight } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, Play, X } from 'lucide-react'
 
 const exercises = [
   { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue', number: '01' },
@@ -14,16 +15,31 @@ const materials = [
 ]
 
 export function HomePage() {
+  const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
+
+  useEffect(() => {
+    if (!selectedMaterial) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedMaterial(null)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      document.body.style.overflow = ''
+    }
+  }, [selectedMaterial])
+
   return (
     <main className="home-page" id="inicio">
       <section className="hero-banner" aria-label="Mensagem de destaque">
+        <img className="hero-banner__image" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=2200&q=85" alt="Pessoa realizando alongamento em um ambiente tranquilo" />
+        <div className="hero-banner__scrim" />
         <div className="hero-banner__content">
           <span className="section-kicker">SEU ESPAÇO DE CUIDADO</span>
           <h1>Pequenos passos.<br /><span>Grandes conquistas.</span></h1>
           <p>Um espaço feito para acompanhar sua jornada, no seu ritmo.</p>
         </div>
-        <span className="hero-banner__orb hero-banner__orb--one" />
-        <span className="hero-banner__orb hero-banner__orb--two" />
       </section>
 
       <section className="welcome-section">
@@ -50,10 +66,9 @@ export function HomePage() {
         <div className="section-heading section-heading--row">
           <div>
             <span className="section-kicker">NO SEU RITMO</span>
-            <h2>Seus exercícios</h2>
+            <h2>Exercícios</h2>
             <p>Atividades selecionadas para você.</p>
           </div>
-          <a className="see-all-link" href="#exercicios">Ver todos <ArrowRight size={16} /></a>
         </div>
         <div className="horizontal-cards">
           {exercises.map((exercise) => (
@@ -65,7 +80,7 @@ export function HomePage() {
               </div>
               <div className="exercise-card__info">
                 <h3>{exercise.title}</h3>
-                <span>Ver exercício <ChevronRight size={14} /></span>
+                <span>Ver exercício <ArrowRight size={14} /></span>
               </div>
             </article>
           ))}
@@ -79,11 +94,10 @@ export function HomePage() {
             <h2>Material auxiliar</h2>
             <p>Informações e orientações para ter sempre por perto.</p>
           </div>
-          <a className="see-all-link" href="#materiais">Ver todos <ArrowRight size={16} /></a>
         </div>
         <div className="material-grid">
           {materials.map((material) => (
-            <article className="material-card" key={material.title}>
+            <button className="material-card material-card--button" key={material.title} type="button" onClick={() => setSelectedMaterial(material)}>
               <div className={`material-card__cover ${material.tone}`}>
                 <span className="material-card__brand">ZURA <span>•</span> MATERIAL DE APOIO</span>
                 <strong>{material.title}</strong>
@@ -91,12 +105,35 @@ export function HomePage() {
               </div>
               <div className="material-card__info">
                 <div><h3>{material.title}</h3><p>{material.detail}</p></div>
-                <button type="button" aria-label={`Abrir ${material.title}`}><ArrowRight size={17} /></button>
+                <span className="material-card__open" aria-hidden="true"><ArrowRight size={17} /></span>
               </div>
-            </article>
+            </button>
           ))}
         </div>
       </section>
+
+      {selectedMaterial && (
+        <div className="pdf-modal-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setSelectedMaterial(null)
+        }}>
+          <section className="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+            <header className="pdf-modal__header">
+              <div>
+                <span className="section-kicker">MATERIAL AUXILIAR</span>
+                <h2 id="pdf-modal-title">{selectedMaterial.title}</h2>
+              </div>
+              <button className="pdf-modal__close" type="button" aria-label="Fechar material" onClick={() => setSelectedMaterial(null)}><X size={20} /></button>
+            </header>
+            <div className="pdf-modal__viewer">
+              <div className="pdf-modal__placeholder">
+                <span className="pdf-modal__file">PDF</span>
+                <strong>Seu material estará disponível aqui</strong>
+                <p>O arquivo PDF será incorporado nesta área posteriormente.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   )
 }
