@@ -1,4 +1,4 @@
-import { NavLink, Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
 
 const items = [
@@ -21,10 +21,10 @@ export function MobileNavigation() {
           <span>{label}</span>
         </NavLink>
       ))}
-      <Link className="mobile-navigation__item" to="/perfil">
+      <button className="mobile-navigation__item" type="button">
         <UserRound size={20} strokeWidth={1.8} />
         <span>Perfil</span>
-      </Link>
+      </button>
     </nav>
   )
 }
