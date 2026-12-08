@@ -40,8 +40,8 @@ export function HomePage() {
         <div className="hero-banner__scrim" />
         <div className="hero-banner__content">
           <span className="section-kicker">SEU ESPAÇO DE CUIDADO</span>
-          <h1>Pequenos passos.<br /><span>Grandes conquistas.</span></h1>
-          <p>Um espaço feito para acompanhar sua jornada, no seu ritmo.</p>
+          <h1>Conhecimento especializado.<br /><span>Ao seu alcance.</span></h1>
+          <p>Conteúdos exclusivos, orientações e materiais selecionados para você.</p>
         </div>
       </section>
 
