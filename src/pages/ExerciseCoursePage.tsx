@@ -42,7 +42,6 @@ export function ExerciseCoursePage() {
     <main className="course-page">
       <div className="course-topline">
         <Link className="course-back-link" to="/#exercicios-titulo"><ArrowLeft size={16} /> Todos os exercícios</Link>
-         ÁREA DE CONTEÚDO</span>
       </div>
 
       <div className="course-layout">
