@@ -1,24 +1,29 @@
-import { Bell, House, BookOpen, Dumbbell, UserRound } from 'lucide-react'
+import { NavLink, Link } from 'react-router-dom'
+import { Bell, BookOpen, Dumbbell, UserRound } from 'lucide-react'
 
 const links = [
-  { label: 'Início', href: '#inicio', icon: House },
-  { label: 'Exercícios', href: '#exercicios', icon: Dumbbell },
-  { label: 'Material auxiliar', href: '#materiais', icon: BookOpen },
+  { label: 'Início', to: '/' },
+  { label: 'Exercícios', to: '/exercicios' },
+  { label: 'Material auxiliar', to: '/#materiais' },
 ]
 
 export function AppHeader() {
   return (
     <header className="app-header">
-      <a className="brand" href="#inicio" aria-label="Zura - início">
+      <Link className="brand" to="/" aria-label="Zura - início">
         <span className="brand-mark">z</span>
         <span className="brand-name">zura</span>
-      </a>
+      </Link>
 
       <nav className="desktop-navigation" aria-label="Navegação principal">
-        {links.map(({ label, href }) => (
-          <a className="desktop-navigation__link" href={href} key={label}>
+        {links.map(({ label, to }) => (
+          <NavLink
+            className={({ isActive }) => `desktop-navigation__link${isActive && to !== '/#materiais' ? ' is-active' : ''}`}
+            to={to}
+            key={label}
+          >
             {label}
-          </a>
+          </NavLink>
         ))}
       </nav>
 
