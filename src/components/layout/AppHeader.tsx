@@ -13,7 +13,8 @@ export function AppHeader() {
   const location = useLocation()
 
   return (
-    <div className="app-header-shell">
+    <>
+      <div className="app-header-shell">
       <header className="app-header">
         <Link className="brand" to="/" aria-label="Zura - início">
           <img className="brand-logo" src="/images/logo-zura.png" alt="Zura" />
@@ -61,6 +62,7 @@ export function AppHeader() {
           <p>Que bom ter você por aqui.</p>
         </div>
       </div>
-    )}
+      )}
+    </>
   )
 }
