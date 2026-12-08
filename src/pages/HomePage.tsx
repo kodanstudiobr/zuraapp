@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { exerciseCourses } from '../data/exerciseCourses'
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 const exercises = [
@@ -127,12 +129,11 @@ export function HomePage() {
               style={{ transform: `translateX(-${Math.min(activeExercise * exerciseStep, maxExerciseOffset)}px)` }}
             >
               {exercises.map((exercise, index) => (
-                <button
+                <Link
                   className="exercise-card exercise-card--clickable"
-                  type="button"
                   key={exercise.title}
-                  aria-label={`Selecionar exercício: ${exercise.title}`}
-                  onClick={() => setActiveExercise(Math.min(index, maxExerciseIndex))}
+                  to={`/exercicios/${exerciseCourses[index].slug}`}
+                  aria-label={`Abrir trilha: ${exercise.title}`}
                 >
                   <div className={`exercise-card__cover ${exercise.tone}`}>
                     <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
@@ -142,7 +143,7 @@ export function HomePage() {
                     <h3>{exercise.title}</h3>
                     <span>Ver exercício <ArrowRight size={14} /></span>
                   </div>
-                </button>
+                </Link>
               ))}
             </div>
           </div>
