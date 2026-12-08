@@ -193,3 +193,71 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .mobile-navigation__item.is-active { color: var(--zura-color-text); }
 }
+
+
+/* Layout refinements: centered desktop navigation and edge-to-edge hero */
+.app-header { position: sticky; }
+.desktop-navigation {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  justify-content: center; gap: clamp(34px, 5vw, 72px); margin: 0;
+  white-space: nowrap;
+}
+.home-page { width: 100%; max-width: none; padding: 0 0 100px; }
+.home-page > .welcome-section,
+.home-page > .content-section { width: min(calc(100% - 48px), var(--zura-content-width)); margin-right: auto; margin-left: auto; }
+.hero-banner {
+  width: 100%; min-height: clamp(330px, 39vw, 510px); padding: clamp(36px, 8vw, 112px);
+  border: 0; border-radius: 0;
+  background: #171717;
+}
+.hero-banner__image {
+  position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 45%;
+}
+.hero-banner__scrim {
+  position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 78%) 0%, rgb(0 0 0 / 48%) 48%, rgb(0 0 0 / 12%) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / 24%), transparent 55%);
+}
+.hero-banner__content { max-width: 660px; }
+.material-card--button { display: block; width: 100%; padding: 0; text-align: left; cursor: pointer; transition: transform .2s ease, border-color .2s ease; }
+.material-card--button:hover { transform: translateY(-3px); border-color: #555; }
+.material-card__open { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--zura-color-border); border-radius: 50%; color: var(--zura-color-text); }
+.pdf-modal-backdrop {
+  position: fixed; z-index: 100; inset: 0; display: grid; place-items: center;
+  padding: 28px; background: rgb(0 0 0 / 78%); backdrop-filter: blur(8px);
+}
+.pdf-modal {
+  display: flex; flex-direction: column; width: min(900px, 100%); height: min(82vh, 760px);
+  overflow: hidden; border: 1px solid var(--zura-color-border); border-radius: 18px;
+  background: var(--zura-color-surface); box-shadow: var(--zura-shadow);
+}
+.pdf-modal__header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; border-bottom: 1px solid var(--zura-color-border); }
+.pdf-modal__header h2 { margin: 6px 0 0; color: var(--zura-color-text); font-size: 18px; font-weight: 600; }
+.pdf-modal__close { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--zura-color-border); border-radius: 50%; background: transparent; color: var(--zura-color-text); }
+.pdf-modal__viewer { flex: 1; display: grid; place-items: center; min-height: 0; padding: 24px; background: #090909; }
+.pdf-modal__placeholder { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 360px; text-align: center; }
+.pdf-modal__file { display: grid; place-items: center; width: 64px; height: 76px; border: 1px solid #555; border-radius: 8px; background: #1b1b1b; color: #eee; font-size: 16px; font-weight: 700; }
+.pdf-modal__placeholder strong { color: var(--zura-color-text); font-size: 16px; }
+.pdf-modal__placeholder p { margin: 0; color: var(--zura-color-muted); font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 760px) {
+  .home-page { padding-top: 0; }
+  .home-page > .welcome-section,
+  .home-page > .content-section { width: min(calc(100% - 36px), 620px); }
+  .hero-banner { min-height: 300px; padding: 32px 26px; }
+  .hero-banner__image { object-position: 58% center; }
+  .hero-banner__scrim { background: linear-gradient(90deg, rgb(0 0 0 / 74%), rgb(0 0 0 / 30%)), linear-gradient(0deg, rgb(0 0 0 / 25%), transparent); }
+}
+@media (max-width: 560px) {
+  .home-page { padding: 0 0 100px; }
+  .home-page > .welcome-section,
+  .home-page > .content-section { width: min(calc(100% - 32px), 460px); }
+  .hero-banner { min-height: 270px; padding: 28px 22px; }
+  .hero-banner h1 { font-size: 34px; }
+  .hero-banner__image { object-position: 62% center; }
+  .pdf-modal-backdrop { align-items: center; padding: 14px; }
+  .pdf-modal { width: 100%; height: min(84svh, 720px); border-radius: 15px; }
+  .pdf-modal__header { padding: 16px; }
+  .pdf-modal__viewer { padding: 16px; }
+}
