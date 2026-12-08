@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 const exercises = [
   { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue' },
@@ -22,6 +22,8 @@ export function HomePage() {
   const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
   const [activeExercise, setActiveExercise] = useState(0)
   const [maxExerciseIndex, setMaxExerciseIndex] = useState(exercises.length - 1)
+  const [exerciseStep, setExerciseStep] = useState(267)
+  const [maxExerciseOffset, setMaxExerciseOffset] = useState(0)
   const exerciseViewportRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -34,8 +36,11 @@ export function HomePage() {
       if (!track || !firstCard) return
       const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
       const cardWidth = firstCard.getBoundingClientRect().width
-      const visibleCards = Math.max(1, Math.floor((viewport.clientWidth + gap) / (cardWidth + gap)))
-      const nextMax = Math.max(0, exercises.length - visibleCards)
+      const step = cardWidth + gap
+      const maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth)
+      const nextMax = Math.ceil(maxOffset / step)
+      setExerciseStep(step)
+      setMaxExerciseOffset(maxOffset)
       setMaxExerciseIndex(nextMax)
       setActiveExercise((current) => Math.min(current, nextMax))
     }
@@ -119,7 +124,7 @@ export function HomePage() {
           <div className="exercise-carousel__viewport" ref={exerciseViewportRef}>
             <div
               className="exercise-carousel__track"
-              style={{ transform: `translateX(calc(${activeExercise} * (var(--exercise-card-width) + var(--exercise-card-gap)) * -1))` }}
+              style={{ transform: `translateX(-${Math.min(activeExercise * exerciseStep, maxExerciseOffset)}px)` }}
             >
               {exercises.map((exercise, index) => (
                 <button
@@ -151,7 +156,7 @@ export function HomePage() {
                 <button
                   className={`exercise-carousel__dot${activeExercise === index ? ' is-active' : ''}`}
                   type="button"
-                  key={exercise.title}
+                  key={index}
                   aria-label={`Ir para a posição ${index + 1} do carrossel`}
                   aria-current={activeExercise === index ? 'true' : undefined}
                   onClick={() => setActiveExercise(index)}
