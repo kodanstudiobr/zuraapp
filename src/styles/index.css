@@ -131,7 +131,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 .exercise-carousel__dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: #555; transition: width .25s ease, background .25s ease; }
 .exercise-carousel__dot.is-active { width: 23px; background: #f7f7f7; }
 @keyframes exercise-card-enter { from { opacity: .35; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-#exercicios { scroll-margin-top: calc(var(--zura-header-height) + 18px); }
+#exercicios-titulo { scroll-margin-top: calc(var(--zura-header-height) + 18px); }
 
 .materials-section { padding-bottom: 24px; }
 .material-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -179,7 +179,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .section-heading--row { align-items: flex-end; }
   .see-all-link { gap: 4px; font-size: 10px; }
   .welcome-video__art { min-height: 190px; }
-\n  .horizontal-cards__track { gap: 13px; animation-duration: 48s; }\n  .horizontal-cards .exercise-card { flex-basis: 66%; }
+
   .exercise-card__cover { aspect-ratio: 5 / 6; padding: 15px; }
   .cover-word { font-size: 25px; }
   .material-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
