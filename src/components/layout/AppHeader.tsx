@@ -3,7 +3,7 @@ import { Bell, UserRound } from 'lucide-react'
 
 const links = [
   { label: 'Início', to: '/' },
-  { label: 'Exercícios', to: '/#exercicios' },
+  { label: 'Exercícios', to: '/#exercicios-titulo' },
   { label: 'Material auxiliar', to: '/#materiais' },
 ]
 
