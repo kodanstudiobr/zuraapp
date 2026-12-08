@@ -76,6 +76,9 @@ export function HomePage() {
 
   return (
     <main className="home-page" id="inicio">
+      <section className="home-greeting" aria-label="Saudação">
+        <h2>Olá, Marina! <span aria-hidden="true">👋</span></h2>
+      </section>
       <section className="hero-banner" aria-label="Mensagem de destaque">
         <picture className="hero-banner__picture">
           <source media="(max-width: 560px)" srcSet="/images/imagem-banner-mobile.jpeg" />
