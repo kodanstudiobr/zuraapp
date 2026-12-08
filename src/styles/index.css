@@ -108,12 +108,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 .welcome-video__caption { display: flex; justify-content: space-between; gap: 16px; padding: 15px 18px; color: var(--zura-color-text); font-size: 12px; }
 .video-duration { color: var(--zura-color-muted); }
 
-.horizontal-cards { overflow: hidden; padding: 2px 2px 14px; }
-.horizontal-cards__track { display: flex; width: max-content; gap: 17px; animation: exercises-marquee 58s linear infinite; }
-.horizontal-cards:hover .horizontal-cards__track,
-.horizontal-cards:focus-within .horizontal-cards__track { animation-play-state: paused; }
-@keyframes exercises-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.horizontal-cards .exercise-card { flex: 0 0 clamp(205px, 21vw, 250px); }
 .exercise-card { min-width: 0; scroll-snap-align: start; }
 .exercise-card__cover { position: relative; overflow: hidden; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid rgb(255 255 255 / 10%); border-radius: var(--zura-radius-md); }
 .cover--blue { background: linear-gradient(145deg, #46545b, #1b2428 75%); }
@@ -126,6 +120,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 .exercise-card__info { padding: 13px 2px 0; }
 .exercise-card__info h3 { margin: 0 0 8px; color: var(--zura-color-text); font-size: 13px; font-weight: 500; }
 .exercise-card__info > span { display: inline-flex; align-items: center; gap: 3px; color: var(--zura-color-muted); font-size: 11px; }
+
+.exercise-carousel { width: min(100%, 430px); margin: 0 auto; }
+.exercise-carousel__stage { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; gap: 14px; }
+.exercise-carousel__stage .exercise-card { width: 100%; animation: exercise-card-enter .45s ease both; }
+.exercise-carousel__stage .exercise-card__cover { aspect-ratio: 4 / 5; }
+.exercise-carousel__arrow { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--zura-color-border); border-radius: 50%; background: var(--zura-color-surface); color: var(--zura-color-text); }
+.exercise-carousel__arrow:hover { background: var(--zura-color-surface-raised); }
+.exercise-carousel__indicators { display: flex; justify-content: center; align-items: center; gap: 9px; margin-top: 18px; }
+.exercise-carousel__dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: #555; transition: width .25s ease, background .25s ease; }
+.exercise-carousel__dot.is-active { width: 23px; background: #f7f7f7; }
+@keyframes exercise-card-enter { from { opacity: .35; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+#exercicios { scroll-margin-top: calc(var(--zura-header-height) + 18px); }
 
 .materials-section { padding-bottom: 24px; }
 .material-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -173,7 +179,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .section-heading--row { align-items: flex-end; }
   .see-all-link { gap: 4px; font-size: 10px; }
   .welcome-video__art { min-height: 190px; }
-  .horizontal-cards { margin-right: -16px; padding-right: 16px; }\n  .horizontal-cards__track { gap: 13px; animation-duration: 48s; }\n  .horizontal-cards .exercise-card { flex-basis: 66%; }
+\n  .horizontal-cards__track { gap: 13px; animation-duration: 48s; }\n  .horizontal-cards .exercise-card { flex-basis: 66%; }
   .exercise-card__cover { aspect-ratio: 5 / 6; padding: 15px; }
   .cover-word { font-size: 25px; }
   .material-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
@@ -295,10 +301,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .hero-banner__scrim {
     inset: auto 0 0;
-    height: 58%;
+    height: 42%;
     z-index: 1;
-    background: linear-gradient(0deg, rgb(0 0 0 / 38%), transparent 100%);
-    backdrop-filter: blur(0);
+    background: linear-gradient(0deg, rgb(0 0 0 / 22%), transparent 100%);
+    backdrop-filter: none;
   }
   .hero-banner__content {
     position: absolute;
@@ -309,10 +315,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     max-width: none;
     margin: 0;
     padding: 18px 22px 22px;
-    background: rgb(8 8 8 / 58%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid rgb(255 255 255 / 12%);
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: 0;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 85%);
   }
   .hero-banner h1 { margin-top: 10px; }
 }
@@ -321,4 +328,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (prefers-reduced-motion: reduce) {
   .horizontal-cards { overflow-x: auto; }
   .horizontal-cards__track { animation: none; }
+}
+
+@media (max-width: 560px) {
+  .exercise-carousel { width: 100%; }
+  .exercise-carousel__stage { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 8px; }
+  .exercise-carousel__arrow { width: 32px; height: 32px; }
+  .exercise-carousel__stage .exercise-card__cover { aspect-ratio: 5 / 6; }
+  .exercise-carousel__indicators { margin-top: 14px; }
 }
