@@ -1,4 +1,4 @@
-import { BookOpen, Dumbbell, FileText, House, UserRound } from 'lucide-react'
+import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
 
 const items = [
   { label: 'Início', icon: House, active: true },
