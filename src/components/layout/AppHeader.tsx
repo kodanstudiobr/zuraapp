@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Bell, ChevronDown, UserRound } from 'lucide-react'
 
 const links = [
@@ -10,6 +10,7 @@ const links = [
 
 export function AppHeader() {
   const [profileOpen, setProfileOpen] = useState(false)
+  const location = useLocation()
 
   return (
     <div className="app-header-shell">
@@ -53,12 +54,14 @@ export function AppHeader() {
           </div>
         </div>
       </header>
-      <div className="mobile-greeting" aria-label="Saudação">
-        <div className="mobile-greeting__copy">
-          <h2>Olá, Marina!</h2>
-          <p>Como estamos hoje? <span aria-hidden="true">👋</span></p>
+      {location.pathname === '/' && (
+        <div className="mobile-greeting" aria-label="Saudação">
+          <div className="mobile-greeting__copy">
+            <h2>Olá, Marina! <span aria-hidden="true">👋</span></h2>
+            <p>Que bom ter você por aqui.</p>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
