@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Circle, Clock3, Play, Video } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
@@ -10,6 +10,12 @@ export function ExerciseCoursePage() {
   const [activeLessonId, setActiveLessonId] = useState(allLessons[0]?.id ?? '')
   const [completedLessons, setCompletedLessons] = useState<string[]>([])
   const [openModules, setOpenModules] = useState<string[]>(course ? [course.modules[0].id] : [])
+
+  useEffect(() => {
+    setActiveLessonId(allLessons[0]?.id ?? '')
+    setCompletedLessons([])
+    setOpenModules(course ? [course.modules[0].id] : [])
+  }, [slug])
 
   if (!course) {
     return (
