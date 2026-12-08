@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Play, X } from 'lucide-react'
 
 const exercises = [
-  { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue', number: '01' },
-  { title: 'Movimentos para o dia a dia', category: 'MOVIMENTO', tone: 'cover--olive', number: '02' },
-  { title: 'Coordenação e equilíbrio', category: 'COORDENAÇÃO', tone: 'cover--violet', number: '03' },
-  { title: 'Fortalecimento funcional', category: 'FORTALECIMENTO', tone: 'cover--brown', number: '04' },
+  { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue' },
+  { title: 'Movimentos para o dia a dia', category: 'MOVIMENTO', tone: 'cover--olive' },
+  { title: 'Coordenação e equilíbrio', category: 'COORDENAÇÃO', tone: 'cover--violet' },
+  { title: 'Fortalecimento funcional', category: 'FORTALECIMENTO', tone: 'cover--brown' },
+  { title: 'Equilíbrio e postura', category: 'POSTURA', tone: 'cover--blue' },
+  { title: 'Atividades de concentração', category: 'COORDENAÇÃO', tone: 'cover--violet' },
+  { title: 'Mobilidade para a rotina', category: 'MOBILIDADE', tone: 'cover--olive' },
+  { title: 'Movimento e bem-estar', category: 'MOVIMENTO', tone: 'cover--brown' },
 ]
 
 const materials = [
@@ -73,20 +77,21 @@ export function HomePage() {
             <p>Atividades selecionadas para você.</p>
           </div>
         </div>
-        <div className="horizontal-cards">
-          {exercises.map((exercise) => (
-            <article className="exercise-card" key={exercise.number}>
-              <div className={`exercise-card__cover ${exercise.tone}`}>
-                <span className="cover-number">{exercise.number}</span>
-                <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
-                <span className="cover-category">{exercise.category}</span>
-              </div>
-              <div className="exercise-card__info">
-                <h3>{exercise.title}</h3>
-                <span>Ver exercício <ArrowRight size={14} /></span>
-              </div>
-            </article>
-          ))}
+        <div className="horizontal-cards" aria-label="Carrossel de exercícios">
+          <div className="horizontal-cards__track">
+            {[...exercises, ...exercises].map((exercise, index) => (
+              <article className="exercise-card" key={`${exercise.title}-${index}`} aria-hidden={index >= exercises.length}>
+                <div className={`exercise-card__cover ${exercise.tone}`}>
+                  <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
+                  <span className="cover-category">{exercise.category}</span>
+                </div>
+                <div className="exercise-card__info">
+                  <h3>{exercise.title}</h3>
+                  <span>Ver exercício <ArrowRight size={14} /></span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
