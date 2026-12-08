@@ -86,35 +86,50 @@ export function HomePage() {
           </div>
         </div>
         <div className="exercise-carousel" aria-label="Carrossel de exercícios">
-          <div className="exercise-carousel__stage" aria-live="polite">
-            <button className="exercise-carousel__arrow" type="button" aria-label="Exercício anterior" onClick={() => setActiveExercise((current) => (current - 1 + exercises.length) % exercises.length)}>
-              <ChevronLeft size={20} />
-            </button>
-            <article className="exercise-card" key={exercises[activeExercise].title}>
-              <div className={`exercise-card__cover ${exercises[activeExercise].tone}`}>
-                <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
-                <span className="cover-category">{exercises[activeExercise].category}</span>
-              </div>
-              <div className="exercise-card__info">
-                <h3>{exercises[activeExercise].title}</h3>
-                <span>Ver exercício <ArrowRight size={14} /></span>
-              </div>
-            </article>
-            <button className="exercise-carousel__arrow" type="button" aria-label="Próximo exercício" onClick={() => setActiveExercise((current) => (current + 1) % exercises.length)}>
-              <ChevronRight size={20} />
-            </button>
+          <div className="exercise-carousel__viewport">
+            <div
+              className="exercise-carousel__track"
+              style={{ transform: `translateX(calc(${activeExercise} * (var(--exercise-card-width) + var(--exercise-card-gap)) * -1))` }}
+            >
+              {exercises.map((exercise, index) => (
+                <button
+                  className="exercise-card exercise-card--clickable"
+                  type="button"
+                  key={exercise.title}
+                  aria-label={`Selecionar exercício: ${exercise.title}`}
+                  onClick={() => setActiveExercise(index)}
+                >
+                  <div className={`exercise-card__cover ${exercise.tone}`}>
+                    <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
+                    <span className="cover-category">{exercise.category}</span>
+                  </div>
+                  <div className="exercise-card__info">
+                    <h3>{exercise.title}</h3>
+                    <span>Ver exercício <ArrowRight size={14} /></span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="exercise-carousel__indicators" role="group" aria-label="Selecionar exercício">
-            {exercises.map((exercise, index) => (
-              <button
-                className={`exercise-carousel__dot${activeExercise === index ? ' is-active' : ''}`}
-                type="button"
-                key={exercise.title}
-                aria-label={`Mostrar exercício ${index + 1}: ${exercise.title}`}
-                aria-current={activeExercise === index ? 'true' : undefined}
-                onClick={() => setActiveExercise(index)}
-              />
-            ))}
+          <div className="exercise-carousel__controls">
+            <button className="exercise-carousel__arrow" type="button" aria-label="Exercícios anteriores" onClick={() => setActiveExercise((current) => (current - 1 + exercises.length) % exercises.length)}>
+              <ChevronLeft size={18} />
+            </button>
+            <div className="exercise-carousel__indicators" role="group" aria-label="Selecionar posição do carrossel">
+              {exercises.map((exercise, index) => (
+                <button
+                  className={`exercise-carousel__dot${activeExercise === index ? ' is-active' : ''}`}
+                  type="button"
+                  key={exercise.title}
+                  aria-label={`Ir para ${exercise.title}`}
+                  aria-current={activeExercise === index ? 'true' : undefined}
+                  onClick={() => setActiveExercise(index)}
+                />
+              ))}
+            </div>
+            <button className="exercise-carousel__arrow" type="button" aria-label="Próximos exercícios" onClick={() => setActiveExercise((current) => (current + 1) % exercises.length)}>
+              <ChevronRight size={18} />
+            </button>
           </div>
         </div>
       </section>
