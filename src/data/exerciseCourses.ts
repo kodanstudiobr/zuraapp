@@ -1,4 +1,4 @@
-export type CourseLesson = { id: string; title: string; duration: string }
+export type CourseLesson = { id: string; title: string; duration: string; description?: string }
 export type CourseModule = { id: string; title: string; lessons: CourseLesson[] }
 export type ExerciseCourse = {
   slug: string
