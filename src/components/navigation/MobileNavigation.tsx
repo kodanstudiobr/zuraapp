@@ -2,7 +2,7 @@ import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
 
 const items = [
   { label: 'Início', to: '/', icon: House },
-  { label: 'Exercícios', to: '/#exercicios', icon: Dumbbell },
+  { label: 'Exercícios', to: '/#exercicios-titulo', icon: Dumbbell },
   { label: 'Material', to: '/#materiais', icon: BookOpen },
 ]
 
