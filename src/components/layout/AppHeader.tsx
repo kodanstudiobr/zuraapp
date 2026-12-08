@@ -31,6 +31,7 @@ export function AppHeader() {
             <span className="notification-indicator" />
           </button>
           <div className="profile-menu">
+            <span className="profile-name">Marina</span>
             <button
               className="profile-button"
               type="button"
@@ -52,6 +53,12 @@ export function AppHeader() {
           </div>
         </div>
       </header>
+      <div className="mobile-greeting" aria-label="Saudação">
+        <div className="mobile-greeting__copy">
+          <h2>Olá, Marina!</h2>
+          <p>Como estamos hoje? <span aria-hidden="true">👋</span></p>
+        </div>
+      </div>
     </div>
   )
 }
