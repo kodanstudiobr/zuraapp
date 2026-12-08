@@ -42,7 +42,7 @@ export function ExerciseCoursePage() {
     <main className="course-page">
       <div className="course-topline">
         <Link className="course-back-link" to="/#exercicios-titulo"><ArrowLeft size={16} /> Todos os exercícios</Link>
-        <span className="course-topline__brand">ZURA <span>•</span> ÁREA DE CONTEÚDO</span>
+         ÁREA DE CONTEÚDO</span>
       </div>
 
       <div className="course-layout">
