@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
 
 const exercises = [
@@ -21,13 +21,38 @@ const materials = [
 export function HomePage() {
   const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
   const [activeExercise, setActiveExercise] = useState(0)
+  const [maxExerciseIndex, setMaxExerciseIndex] = useState(exercises.length - 1)
+  const exerciseViewportRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const viewport = exerciseViewportRef.current
+    if (!viewport) return
+
+    const updateCarouselLimit = () => {
+      const track = viewport.querySelector<HTMLElement>('.exercise-carousel__track')
+      const firstCard = track?.querySelector<HTMLElement>('.exercise-card')
+      if (!track || !firstCard) return
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
+      const cardWidth = firstCard.getBoundingClientRect().width
+      const visibleCards = Math.max(1, Math.floor((viewport.clientWidth + gap) / (cardWidth + gap)))
+      const nextMax = Math.max(0, exercises.length - visibleCards)
+      setMaxExerciseIndex(nextMax)
+      setActiveExercise((current) => Math.min(current, nextMax))
+    }
+
+    updateCarouselLimit()
+    const observer = new ResizeObserver(updateCarouselLimit)
+    observer.observe(viewport)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (activeExercise >= maxExerciseIndex) return
     const carouselTimer = window.setInterval(() => {
-      setActiveExercise((current) => (current + 1) % exercises.length)
+      setActiveExercise((current) => Math.min(current + 1, maxExerciseIndex))
     }, 5500)
     return () => window.clearInterval(carouselTimer)
-  }, [])
+  }, [activeExercise, maxExerciseIndex])
 
   useEffect(() => {
     if (!selectedMaterial) return
@@ -66,13 +91,18 @@ export function HomePage() {
           </div>
         </div>
         <div className="welcome-video">
-          <div className="welcome-video__art">
-            <span className="welcome-video__play"><Play size={22} fill="currentColor" /></span>
-            <span className="welcome-video__label">VÍDEO DE BOAS-VINDAS</span>
+          <div className="welcome-video__embed">
+            <iframe
+              src="https://www.youtube.com/embed/RzdsqRHX8Ds"
+              title="Vídeo de boas-vindas"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
           <div className="welcome-video__caption">
             <span>Uma mensagem especial do seu profissional</span>
-            <span className="video-duration">02:35</span>
+            <span className="video-duration">VÍDEO</span>
           </div>
         </div>
       </section>
@@ -86,7 +116,7 @@ export function HomePage() {
           </div>
         </div>
         <div className="exercise-carousel" aria-label="Carrossel de exercícios">
-          <div className="exercise-carousel__viewport">
+          <div className="exercise-carousel__viewport" ref={exerciseViewportRef}>
             <div
               className="exercise-carousel__track"
               style={{ transform: `translateX(calc(${activeExercise} * (var(--exercise-card-width) + var(--exercise-card-gap)) * -1))` }}
@@ -97,7 +127,7 @@ export function HomePage() {
                   type="button"
                   key={exercise.title}
                   aria-label={`Selecionar exercício: ${exercise.title}`}
-                  onClick={() => setActiveExercise(index)}
+                  onClick={() => setActiveExercise(Math.min(index, maxExerciseIndex))}
                 >
                   <div className={`exercise-card__cover ${exercise.tone}`}>
                     <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
@@ -112,22 +142,24 @@ export function HomePage() {
             </div>
           </div>
           <div className="exercise-carousel__controls">
-            <button className="exercise-carousel__arrow" type="button" aria-label="Exercícios anteriores" onClick={() => setActiveExercise((current) => (current - 1 + exercises.length) % exercises.length)}>
+            <button className="exercise-carousel__arrow" type="button" aria-label="Exercícios anteriores" disabled={activeExercise === 0}
+              onClick={() => setActiveExercise((current) => Math.max(0, current - 1))}>
               <ChevronLeft size={18} />
             </button>
             <div className="exercise-carousel__indicators" role="group" aria-label="Selecionar posição do carrossel">
-              {exercises.map((exercise, index) => (
+              {Array.from({ length: maxExerciseIndex + 1 }, (_, index) => index).map((index) => (
                 <button
                   className={`exercise-carousel__dot${activeExercise === index ? ' is-active' : ''}`}
                   type="button"
                   key={exercise.title}
-                  aria-label={`Ir para ${exercise.title}`}
+                  aria-label={`Ir para a posição ${index + 1} do carrossel`}
                   aria-current={activeExercise === index ? 'true' : undefined}
                   onClick={() => setActiveExercise(index)}
                 />
               ))}
             </div>
-            <button className="exercise-carousel__arrow" type="button" aria-label="Próximos exercícios" onClick={() => setActiveExercise((current) => (current + 1) % exercises.length)}>
+            <button className="exercise-carousel__arrow" type="button" aria-label="Próximos exercícios" disabled={activeExercise >= maxExerciseIndex}
+              onClick={() => setActiveExercise((current) => Math.min(maxExerciseIndex, current + 1))}>
               <ChevronRight size={18} />
             </button>
           </div>
