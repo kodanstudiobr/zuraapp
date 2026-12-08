@@ -9,12 +9,10 @@ export function ExerciseCoursePage() {
   const allLessons = useMemo(() => course?.modules.flatMap((module) => module.lessons) ?? [], [course])
   const [activeLessonId, setActiveLessonId] = useState(allLessons[0]?.id ?? '')
   const [completedLessons, setCompletedLessons] = useState<string[]>([])
-  const [openModules, setOpenModules] = useState<string[]>(course ? [course.modules[0].id] : [])
 
   useEffect(() => {
     setActiveLessonId(allLessons[0]?.id ?? '')
     setCompletedLessons([])
-    setOpenModules(course ? [course.modules[0].id] : [])
   }, [slug])
 
   if (!course) {
@@ -30,17 +28,14 @@ export function ExerciseCoursePage() {
   const activeIndex = allLessons.findIndex((lesson) => lesson.id === activeLessonId)
   const activeLesson = allLessons[Math.max(0, activeIndex)]
   const progress = allLessons.length ? Math.round((completedLessons.length / allLessons.length) * 100) : 0
-  const toggleModule = (moduleId: string) => setOpenModules((current) => current.includes(moduleId) ? current.filter((id) => id !== moduleId) : [...current, moduleId])
   const toggleCompleted = () => setCompletedLessons((current) => current.includes(activeLesson.id) ? current.filter((id) => id !== activeLesson.id) : [...current, activeLesson.id])
-  const selectLesson = (lessonId: string, moduleId: string) => {
+  const selectLesson = (lessonId: string) => {
     setActiveLessonId(lessonId)
-    setOpenModules((current) => current.includes(moduleId) ? current : [...current, moduleId])
   }
   const goToLesson = (direction: -1 | 1) => {
     const next = Math.min(allLessons.length - 1, Math.max(0, activeIndex + direction))
     const lesson = allLessons[next]
-    const module = course.modules.find((item) => item.lessons.some((entry) => entry.id === lesson.id))
-    if (module) selectLesson(lesson.id, module.id)
+    selectLesson(lesson.id)
   }
 
   return (
@@ -99,8 +94,7 @@ export function ExerciseCoursePage() {
               const isDone = completedLessons.includes(lesson.id)
               return (
                 <button className={isActive ? 'course-video-item is-active' : 'course-video-item'} type="button" key={lesson.id} onClick={() => {
-                  const module = course.modules.find((item) => item.lessons.some((entry) => entry.id === lesson.id))
-                  if (module) selectLesson(lesson.id, module.id)
+                  selectLesson(lesson.id)
                 }}>
                   <span className="course-video-item__thumb">
                     <span className="course-video-item__thumb-play"><Play size={13} fill="currentColor" /></span>
