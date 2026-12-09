@@ -15,6 +15,10 @@ export function ProfilePage() {
   const navigate = useNavigate()
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [])
+
+  useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') navigate('/')
     }
