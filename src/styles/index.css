@@ -1160,3 +1160,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .profile-dialog__close-action { display: none; }
 }
+
+
+/* Active desktop section and course navigation state. */
+.desktop-navigation__link.is-active {
+  color: #fff;
+}
+.desktop-navigation__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Keep the PDF viewer above page controls and hide the floating mobile bar. */
+.pdf-modal-backdrop {
+  z-index: 110;
+}
+@media (max-width: 560px) {
+  .app-shell:has(.pdf-modal-backdrop) .mobile-navigation {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
