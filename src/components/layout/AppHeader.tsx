@@ -43,16 +43,24 @@ export function AppHeader() {
           </Link>
 
           <nav className="desktop-navigation" aria-label="Navegação principal">
-            {links.map(({ label, to }) => (
-              <Link
-                className="desktop-navigation__link"
-                to={to}
-                key={label}
-                onClick={label === 'Início' ? goToHomeTop : undefined}
-              >
-                {label}
-              </Link>
-            ))}
+            {links.map(({ label, to }) => {
+              const isActive = label === 'Início'
+                ? location.pathname === '/' && !location.hash
+                : label === 'Exercícios'
+                  ? location.pathname.startsWith('/exercicios') || (location.pathname === '/' && location.hash === '#exercicios-titulo')
+                  : location.pathname === '/' && location.hash === '#materiais'
+
+              return (
+                <Link
+                  className={`desktop-navigation__link${isActive ? ' is-active' : ''}`}
+                  to={to}
+                  key={label}
+                  onClick={label === 'Início' ? goToHomeTop : undefined}
+                >
+                  {label}
+                </Link>
+              )
+            })}
           </nav>
 
           <div className="header-actions">
