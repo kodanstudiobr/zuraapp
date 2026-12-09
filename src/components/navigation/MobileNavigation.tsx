@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 const items = [
   { label: 'Início', to: '/', icon: House, isCurrent: (pathname: string, hash: string) => pathname === '/' && !hash },
@@ -11,6 +11,22 @@ const items = [
 
 export function MobileNavigation() {
   const location = useLocation()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (location.pathname === '/' && !location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    }
+  }, [location.pathname])
+
+  const goToHomeTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    if (location.pathname !== '/') {
+      navigate('/')
+      return
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+  }
 
   useEffect(() => {
     if (location.pathname !== '/' || !location.hash) return
@@ -30,6 +46,7 @@ export function MobileNavigation() {
             className={`mobile-navigation__item${active ? ' is-active' : ''}`}
             key={label}
             to={to}
+            onClick={label === 'Início' ? goToHomeTop : undefined}
             aria-label={label}
             aria-current={active ? 'page' : undefined}
           >
