@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, ChevronDown, UserRound } from 'lucide-react'
 
@@ -12,6 +12,22 @@ export function AppHeader() {
   const [profileOpen, setProfileOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (location.pathname === '/' && !location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    }
+  }, [location.pathname])
+
+  const goToHomeTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    setProfileOpen(false)
+    if (location.pathname !== '/') {
+      navigate('/')
+      return
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+  }
 
   const openProfile = () => {
     setProfileOpen(false)
@@ -28,7 +44,14 @@ export function AppHeader() {
 
           <nav className="desktop-navigation" aria-label="Navegação principal">
             {links.map(({ label, to }) => (
-              <Link className="desktop-navigation__link" to={to} key={label}>{label}</Link>
+              <Link
+                className="desktop-navigation__link"
+                to={to}
+                key={label}
+                onClick={label === 'Início' ? goToHomeTop : undefined}
+              >
+                {label}
+              </Link>
             ))}
           </nav>
 
