@@ -1181,3 +1181,49 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     pointer-events: none;
   }
 }
+
+
+/* Desktop footer shared across the application. */
+.app-footer {
+  display: block;
+  width: 100%;
+  margin-top: 64px;
+  border-top: 1px solid #242424;
+  background: #080808;
+}
+.app-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  width: min(calc(100% - 48px), var(--zura-content-width));
+  min-height: 112px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+.app-footer__logo {
+  display: block;
+  width: auto;
+  height: 42px;
+  max-width: 160px;
+  object-fit: contain;
+}
+.app-footer__credits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+}
+.app-footer__credits a {
+  color: #ededed;
+  font-weight: 600;
+  transition: opacity .2s ease;
+}
+.app-footer__credits a:hover { opacity: .72; }
+@media (max-width: 560px) {
+  .app-footer { display: none; }
+}
