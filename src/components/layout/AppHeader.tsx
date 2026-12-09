@@ -10,6 +10,7 @@ const links = [
 
 export function AppHeader() {
   const [profileOpen, setProfileOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -18,6 +19,43 @@ export function AppHeader() {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
     }
   }, [location.pathname])
+
+  // Mantém a navegação do desktop sincronizada com a seção realmente visível,
+  // inclusive ao entrar por link direto, atualizar a página ou rolar manualmente.
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection(location.pathname.startsWith('/exercicios') ? 'Exercícios' : '')
+      return
+    }
+
+    const updateActiveSection = () => {
+      const header = document.querySelector<HTMLElement>('.app-header-shell')
+      const activationLine = (header?.getBoundingClientRect().height ?? 0) + 90
+      const exercises = document.getElementById('exercicios')
+      const materials = document.getElementById('materiais')
+      const pageTop = window.scrollY <= 40
+
+      if (pageTop) {
+        setActiveSection('Início')
+      } else if (materials && materials.getBoundingClientRect().top <= activationLine) {
+        setActiveSection('Material auxiliar')
+      } else if (exercises && exercises.getBoundingClientRect().top <= activationLine) {
+        setActiveSection('Exercícios')
+      } else {
+        setActiveSection('Início')
+      }
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    window.addEventListener('hashchange', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+      window.removeEventListener('hashchange', updateActiveSection)
+    }
+  }, [location.pathname, location.hash])
 
   const goToHomeTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
@@ -44,11 +82,7 @@ export function AppHeader() {
 
           <nav className="desktop-navigation" aria-label="Navegação principal">
             {links.map(({ label, to }) => {
-              const isActive = label === 'Início'
-                ? location.pathname === '/' && !location.hash
-                : label === 'Exercícios'
-                  ? location.pathname.startsWith('/exercicios') || (location.pathname === '/' && location.hash === '#exercicios-titulo')
-                  : location.pathname === '/' && location.hash === '#materiais'
+              const isActive = activeSection === label
 
               return (
                 <Link
