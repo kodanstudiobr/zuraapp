@@ -1,44 +1,57 @@
-import { ArrowLeft, Mail, Phone, ShieldCheck, UserRound } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowLeft, Mail, MapPin, Phone, UserRound, X, Baby, CalendarDays } from 'lucide-react'
+
+const details = [
+  { label: 'Nome completo', value: 'Não informado', icon: UserRound },
+  { label: 'E-mail', value: 'Não informado', icon: Mail },
+  { label: 'Telefone', value: 'Não informado', icon: Phone },
+  { label: 'Endereço', value: 'Não informado', icon: MapPin },
+  { label: 'Nome da criança', value: 'Não informado', icon: Baby },
+  { label: 'Idade da criança', value: 'Não informado', icon: CalendarDays },
+]
 
 export function ProfilePage() {
-  return (
-    <section className="profile-page">
-      <div className="profile-page__top">
-        <Link className="profile-page__back" to="/">
-          <ArrowLeft size={17} /> Voltar ao início
-        </Link>
-        <span className="section-kicker">SUA CONTA</span>
-        <h1>Meus dados</h1>
-        <p>Confira as informações do seu perfil.</p>
-      </div>
+  const navigate = useNavigate()
 
-      <div className="profile-card">
-        <div className="profile-card__identity">
-          <div className="profile-card__avatar"><UserRound size={30} /></div>
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') navigate('/')
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [navigate])
+
+  return (
+    <div className="profile-page">
+      <button className="profile-page__back" type="button" onClick={() => navigate('/')}>
+        <ArrowLeft size={17} /> <span className="profile-page__back-label">Voltar</span>
+      </button>
+      <section className="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+        <header className="profile-dialog__header">
           <div>
-            <span className="section-kicker">PERFIL DO USUÁRIO</span>
-            <h2>Marina</h2>
-            <span className="profile-card__tag"><ShieldCheck size={14} /> Paciente</span>
+            <span className="section-kicker">SUA CONTA</span>
+            <h1 id="profile-title">Meus dados</h1>
+            <p>Informações cadastradas no seu perfil.</p>
           </div>
+          <button className="profile-dialog__close" type="button" aria-label="Fechar meus dados" onClick={() => navigate('/')}>
+            <X size={20} />
+          </button>
+        </header>
+        <div className="profile-dialog__identity">
+          <div className="profile-dialog__avatar"><UserRound size={27} /></div>
+          <div><strong>Marina</strong><span>Perfil do paciente</span></div>
         </div>
-        <div className="profile-card__divider" />
-        <div className="profile-details">
-          <div className="profile-detail">
-            <span className="profile-detail__icon"><UserRound size={18} /></span>
-            <div><span>Nome completo</span><strong>Marina</strong></div>
-          </div>
-          <div className="profile-detail">
-            <span className="profile-detail__icon"><Mail size={18} /></span>
-            <div><span>E-mail</span><strong>Não informado</strong></div>
-          </div>
-          <div className="profile-detail">
-            <span className="profile-detail__icon"><Phone size={18} /></span>
-            <div><span>Telefone</span><strong>Não informado</strong></div>
-          </div>
+        <div className="profile-dialog__details">
+          {details.map(({ label, value, icon: Icon }) => (
+            <div className="profile-dialog__detail" key={label}>
+              <span className="profile-dialog__detail-icon"><Icon size={18} /></span>
+              <div><span>{label}</span><strong>{value}</strong></div>
+            </div>
+          ))}
         </div>
-        <p className="profile-card__note">Essas informações serão preenchidas automaticamente quando o perfil estiver conectado aos dados reais da sua conta.</p>
-      </div>
-    </section>
+        <p className="profile-dialog__note">Os dados serão exibidos conforme estiverem cadastrados na sua conta.</p>
+      </section>
+    </div>
   )
 }
