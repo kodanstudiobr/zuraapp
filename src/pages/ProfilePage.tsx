@@ -27,7 +27,7 @@ export function ProfilePage() {
       <button className="profile-page__back" type="button" onClick={() => navigate('/')}>
         <ArrowLeft size={17} /> <span className="profile-page__back-label">Voltar</span>
       </button>
-      <section className="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <section className="profile-dialog" role="region" aria-labelledby="profile-title">
         <header className="profile-dialog__header">
           <div>
             <span className="section-kicker">SUA CONTA</span>
@@ -40,7 +40,7 @@ export function ProfilePage() {
         </header>
         <div className="profile-dialog__identity">
           <div className="profile-dialog__avatar"><UserRound size={27} /></div>
-          <div><strong>Marina</strong><span>Perfil do paciente</span></div>
+          <div><strong>Marina</strong><span>Perfil do usuário</span></div>
         </div>
         <div className="profile-dialog__details">
           {details.map(({ label, value, icon: Icon }) => (
