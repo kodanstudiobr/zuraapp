@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { AppHeader } from './AppHeader'
 import { MobileNavigation } from '../navigation/MobileNavigation'
+import { AppFooter } from './AppFooter'
 
 export function AppShell() {
   return (
@@ -9,6 +10,7 @@ export function AppShell() {
       <main className="app-main">
         <Outlet />
       </main>
+      <AppFooter />
       <MobileNavigation />
     </div>
   )
