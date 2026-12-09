@@ -6,6 +6,7 @@ const links = [
   { label: 'Início', to: '/' },
   { label: 'Exercícios', to: '/#exercicios-titulo' },
   { label: 'Material auxiliar', to: '/#materiais' },
+  { label: 'Documentos', to: '/documentos' },
 ]
 
 export function AppHeader() {
@@ -24,7 +25,7 @@ export function AppHeader() {
   // inclusive ao entrar por link direto, atualizar a página ou rolar manualmente.
   useEffect(() => {
     if (location.pathname !== '/') {
-      setActiveSection(location.pathname.startsWith('/exercicios') ? 'Exercícios' : '')
+      setActiveSection(location.pathname.startsWith('/exercicios') ? 'Exercícios' : location.pathname === '/documentos' ? 'Documentos' : '')
       return
     }
 
