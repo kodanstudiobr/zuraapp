@@ -84,7 +84,7 @@ export function MobileNavigation() {
 
   return (
     <nav className="mobile-navigation" aria-label="Navegação principal">
-      {items.map(({ label, to, icon: Icon, isCurrent }) => {
+      {items.map(({ label, to, icon: Icon }) => {
         const active = activeSection === label
 
         return (
