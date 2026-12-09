@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Mail, MapPin, Phone, UserRound, X, Baby, CalendarDays } from 'lucide-react'
+import { Mail, MapPin, Phone, UserRound, X, Baby, CalendarDays } from 'lucide-react'
 
 const details = [
   { label: 'Nome completo', value: 'Não informado', icon: UserRound },
@@ -24,9 +24,6 @@ export function ProfilePage() {
 
   return (
     <div className="profile-page">
-      <button className="profile-page__back" type="button" onClick={() => navigate('/')}>
-        <ArrowLeft size={17} /> <span className="profile-page__back-label">Voltar</span>
-      </button>
       <section className="profile-dialog" role="region" aria-labelledby="profile-title">
         <header className="profile-dialog__header">
           <div>
@@ -51,6 +48,7 @@ export function ProfilePage() {
           ))}
         </div>
         <p className="profile-dialog__note">Os dados serão exibidos conforme estiverem cadastrados na sua conta.</p>
+        <button className="profile-dialog__close-action" type="button" onClick={() => navigate('/')}>Fechar</button>
       </section>
     </div>
   )
