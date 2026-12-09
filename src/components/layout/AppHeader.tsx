@@ -109,7 +109,10 @@ export function AppHeader() {
                 aria-label="Abrir menu do perfil"
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
-                onClick={() => setProfileOpen((open) => !open)}
+                onClick={() => {
+                  if (window.matchMedia('(max-width: 560px)').matches) openProfile()
+                  else setProfileOpen((open) => !open)
+                }}
               >
                 <UserRound className="profile-button__user" size={18} />
                 <span className="profile-name">Marina</span>
