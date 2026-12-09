@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock3, Play, Video } from 'lucide-react'
+import { Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock3, Play, Video } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
 
 export function ExerciseCoursePage() {
@@ -44,10 +44,6 @@ export function ExerciseCoursePage() {
 
   return (
     <main className="course-page">
-      <div className="course-topline">
-        <Link className="course-back-link" to="/"><ArrowLeft size={16} /> Tela de início</Link>
-      </div>
-
       <div className="course-layout">
         <section className="course-main">
           <div className="course-player">
