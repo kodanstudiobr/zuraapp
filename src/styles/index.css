@@ -807,3 +807,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     display: none;
   }
 }
+
+
+/* Keep the selected mobile navigation indicator perfectly circular */
+@media (max-width: 560px) {
+  .mobile-navigation {
+    right: auto;
+    left: 50%;
+    width: 260px;
+    grid-template-columns: repeat(4, 56px);
+    justify-content: space-between;
+    padding: 6px 8px;
+    transform: translateX(-50%);
+  }
+  .mobile-navigation__item {
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    padding: 4px 0;
+  }
+  .mobile-navigation__item.is-active {
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    border-radius: 50%;
+  }
+}
