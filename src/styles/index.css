@@ -1147,11 +1147,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   background: #eaeaea;
   transform: translateY(-1px);
 }
+/* Shared clearance for the fixed mobile navigation on every route. */
 @media (max-width: 560px) {
+  .app-shell {
+    --mobile-navigation-clearance: 112px;
+    padding-bottom: var(--mobile-navigation-clearance);
+  }
+  .home-page { padding-bottom: 0; }
   .profile-page {
     min-height: auto;
     padding: 22px 16px 24px;
   }
   .profile-dialog__close-action { display: none; }
-  .app-shell { padding-bottom: 112px; }
 }
