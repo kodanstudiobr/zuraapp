@@ -1249,3 +1249,135 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (min-width: 761px) {
   .hero-banner__image { object-position: center 16%; }
 }
+
+
+/* Documents page and reusable document preview. */
+.documents-page {
+  width: min(calc(100% - 48px), var(--zura-content-width));
+  min-height: calc(100vh - var(--zura-header-height) - 170px);
+  margin: 0 auto;
+  padding: 54px 0 72px;
+}
+.documents-page__heading { margin-bottom: 30px; }
+.documents-page__heading h1 {
+  margin: 9px 0 8px;
+  color: #f7f7f7;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+.documents-page__heading p { margin: 0; color: #999; font-size: 14px; line-height: 1.6; }
+.documents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.document-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #292929;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #151515, #0d0d0d);
+}
+.document-card__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  background: #202020;
+  color: #e5e5e5;
+}
+.document-card__body { flex: 1; min-width: 0; }
+.document-card__category { color: #888; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.document-card__body h2 { margin: 6px 0; color: #f1f1f1; font-size: 15px; font-weight: 600; }
+.document-card__body p { margin: 0; color: #999; font-size: 12px; line-height: 1.55; }
+.document-card__actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: 8px; align-items: stretch; }
+.document-card__preview, .document-card__download, .documents-modal__download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #383838;
+  border-radius: 999px;
+  background: #1b1b1b;
+  color: #eee;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.document-card__preview:hover, .document-card__download:hover, .documents-modal__download:hover {
+  border-color: #777;
+  background: #252525;
+}
+.documents-modal-backdrop {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 78%);
+  backdrop-filter: blur(8px);
+}
+.documents-modal {
+  width: min(620px, 100%);
+  max-height: min(84vh, 760px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid #333;
+  border-radius: 18px;
+  background: #111;
+  box-shadow: 0 24px 90px rgb(0 0 0 / 55%);
+}
+.documents-modal__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.documents-modal__header h2 { margin: 7px 0 0; color: #f5f5f5; font-size: 20px; }
+.documents-modal__close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background: #1b1b1b;
+  color: #eee;
+  cursor: pointer;
+}
+.documents-modal__preview {
+  overflow: auto;
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  background: #090909;
+  color: #d0d0d0;
+  font: 12px/1.8 'Roboto', sans-serif;
+  white-space: pre-wrap;
+}
+.documents-modal__download { min-height: 42px; padding: 0 18px; }
+@media (max-width: 760px) {
+  .documents-grid { grid-template-columns: 1fr; }
+  .document-card { flex-wrap: wrap; }
+  .document-card__body { flex-basis: calc(100% - 60px); }
+  .document-card__actions { flex-direction: row; width: 100%; }
+  .document-card__actions > * { flex: 1; }
+}
+@media (max-width: 560px) {
+  .documents-page { width: min(calc(100% - 32px), 460px); min-height: calc(100dvh - var(--zura-header-height)); padding: 30px 0 28px; }
+  .documents-page__heading { margin-bottom: 24px; }
+  .documents-page__heading p { font-size: 13px; }
+  .document-card { gap: 12px; padding: 16px; border-radius: 13px; }
+  .document-card__actions { gap: 7px; }
+  .document-card__preview, .document-card__download { min-height: 40px; padding: 0 8px; font-size: 10px; }
+  .documents-modal-backdrop { padding: 14px; }
+  .documents-modal { max-height: 88dvh; padding: 18px; border-radius: 15px; }
+  .documents-modal__header h2 { font-size: 17px; }
+  .documents-modal__preview { padding: 14px; font-size: 11px; }
+  .profile-button__chevron { display: none; }
+}
