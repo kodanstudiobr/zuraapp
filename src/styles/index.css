@@ -1243,3 +1243,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     text-align: center;
   }
 }
+
+
+/* Desktop banner framing: lower the image slightly to reveal more of the face. */
+@media (min-width: 761px) {
+  .hero-banner__image { object-position: center 16%; }
+}
