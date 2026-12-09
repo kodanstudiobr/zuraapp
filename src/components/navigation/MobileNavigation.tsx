@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
@@ -12,6 +12,7 @@ const items = [
 export function MobileNavigation() {
   const location = useLocation()
   const navigate = useNavigate()
+  const [activeSection, setActiveSection] = useState('Início')
 
   useEffect(() => {
     if (location.pathname === '/' && !location.hash) {
@@ -32,6 +33,44 @@ export function MobileNavigation() {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
   }
 
+  // Atualiza a aba selecionada conforme a seção visível, não apenas pelo hash.
+  useEffect(() => {
+    if (location.pathname === '/perfil') {
+      setActiveSection('Perfil')
+      return
+    }
+    if (location.pathname.startsWith('/exercicios')) {
+      setActiveSection('Exercícios')
+      return
+    }
+    if (location.pathname !== '/') {
+      setActiveSection('')
+      return
+    }
+
+    const updateActiveSection = () => {
+      const header = document.querySelector<HTMLElement>('.app-header-shell')
+      const activationLine = (header?.getBoundingClientRect().height ?? 0) + 90
+      const exercises = document.getElementById('exercicios')
+      const materials = document.getElementById('materiais')
+
+      if (window.scrollY <= 40) setActiveSection('Início')
+      else if (materials && materials.getBoundingClientRect().top <= activationLine) setActiveSection('Material')
+      else if (exercises && exercises.getBoundingClientRect().top <= activationLine) setActiveSection('Exercícios')
+      else setActiveSection('Início')
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    window.addEventListener('hashchange', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+      window.removeEventListener('hashchange', updateActiveSection)
+    }
+  }, [location.pathname, location.hash])
+
   useEffect(() => {
     if (location.pathname !== '/' || !location.hash) return
 
@@ -46,7 +85,7 @@ export function MobileNavigation() {
   return (
     <nav className="mobile-navigation" aria-label="Navegação principal">
       {items.map(({ label, to, icon: Icon, isCurrent }) => {
-        const active = isCurrent(location.pathname, location.hash)
+        const active = activeSection === label
 
         return (
           <Link
