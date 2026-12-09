@@ -54,9 +54,8 @@ export function HomePage() {
   }, [])
 
   useEffect(() => {
-    if (activeExercise >= maxExerciseIndex) return
     const carouselTimer = window.setInterval(() => {
-      setActiveExercise((current) => Math.min(current + 1, maxExerciseIndex))
+      setActiveExercise((current) => current >= maxExerciseIndex ? 0 : current + 1)
     }, 5500)
     return () => window.clearInterval(carouselTimer)
   }, [activeExercise, maxExerciseIndex])
