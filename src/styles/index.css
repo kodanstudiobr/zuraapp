@@ -759,3 +759,51 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .app-shell { padding-bottom: 94px; }
 }
+
+
+/* Refined floating nav sizing and smooth active indicator transitions */
+@media (max-width: 560px) {
+  .mobile-navigation {
+    right: 22px;
+    left: 22px;
+    min-height: 68px;
+    padding: 6px;
+    gap: 2px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+    transition: box-shadow .28s ease;
+  }
+  .mobile-navigation__item {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    gap: 4px;
+    padding: 5px 2px;
+    border-radius: 999px;
+    transition:
+      color .28s ease,
+      background-color .28s ease,
+      transform .28s cubic-bezier(.22,.8,.25,1);
+  }
+  .mobile-navigation__item svg {
+    transition: transform .28s cubic-bezier(.22,.8,.25,1);
+  }
+  .mobile-navigation__item.is-active {
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    padding: 0;
+    border-radius: 999px;
+    background: #050505;
+    color: #fff;
+    transform: scale(1);
+  }
+  .mobile-navigation__item.is-active svg {
+    transform: scale(1.04);
+  }
+  .mobile-navigation__item.is-active span {
+    display: none;
+  }
+}
