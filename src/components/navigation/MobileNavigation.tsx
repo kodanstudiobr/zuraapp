@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
@@ -5,10 +6,20 @@ const items = [
   { label: 'Início', to: '/', icon: House, isCurrent: (pathname: string, hash: string) => pathname === '/' && !hash },
   { label: 'Exercícios', to: '/#exercicios-titulo', icon: Dumbbell, isCurrent: (pathname: string, hash: string) => pathname.startsWith('/exercicios') || hash === '#exercicios-titulo' },
   { label: 'Material', to: '/#materiais', icon: BookOpen, isCurrent: (_pathname: string, hash: string) => hash === '#materiais' },
+  { label: 'Perfil', to: '/perfil', icon: UserRound, isCurrent: (pathname: string) => pathname === '/perfil' },
 ]
 
 export function MobileNavigation() {
   const location = useLocation()
+
+  useEffect(() => {
+    if (location.pathname !== '/' || !location.hash) return
+    const targetId = decodeURIComponent(location.hash.slice(1))
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.pathname, location.hash])
 
   return (
     <nav className="mobile-navigation" aria-label="Navegação principal">
@@ -27,10 +38,6 @@ export function MobileNavigation() {
           </Link>
         )
       })}
-      <button className="mobile-navigation__item" type="button" aria-label="Perfil">
-        <UserRound size={21} strokeWidth={1.9} />
-        <span>Perfil</span>
-      </button>
     </nav>
   )
 }
