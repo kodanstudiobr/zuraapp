@@ -833,3 +833,28 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     border-radius: 50%;
   }
 }
+
+
+/* Larger circular active tab and higher floating mobile bar */
+@media (max-width: 560px) {
+  .mobile-navigation {
+    bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px));
+    width: 280px;
+    min-height: 72px;
+    padding: 6px 8px;
+    grid-template-columns: repeat(4, 60px);
+  }
+  .mobile-navigation__item {
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+    padding: 4px 0;
+  }
+  .mobile-navigation__item.is-active {
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+    border-radius: 50%;
+  }
+  .app-shell { padding-bottom: 112px; }
+}
