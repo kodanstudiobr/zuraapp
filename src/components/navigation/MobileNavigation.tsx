@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, Dumbbell, House, UserRound } from 'lucide-react'
+import { BookOpen, Dumbbell, FileText, House } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 const items = [
   { label: 'Início', to: '/', icon: House, isCurrent: (pathname: string, hash: string) => pathname === '/' && !hash },
   { label: 'Exercícios', to: '/#exercicios-titulo', icon: Dumbbell, isCurrent: (pathname: string, hash: string) => pathname.startsWith('/exercicios') || (pathname === '/' && hash === '#exercicios-titulo') },
   { label: 'Material', to: '/#materiais', icon: BookOpen, isCurrent: (pathname: string, hash: string) => pathname === '/' && hash === '#materiais' },
-  { label: 'Perfil', to: '/perfil', icon: UserRound, isCurrent: (pathname: string) => pathname === '/perfil' },
+  { label: 'Documentos', to: '/documentos', icon: FileText },
 ]
 
 export function MobileNavigation() {
@@ -35,8 +35,8 @@ export function MobileNavigation() {
 
   // Atualiza a aba selecionada conforme a seção visível, não apenas pelo hash.
   useEffect(() => {
-    if (location.pathname === '/perfil') {
-      setActiveSection('Perfil')
+    if (location.pathname === '/documentos') {
+      setActiveSection('Documentos')
       return
     }
     if (location.pathname.startsWith('/exercicios')) {
