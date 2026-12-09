@@ -1227,3 +1227,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (max-width: 560px) {
   .app-footer { display: none; }
 }
+
+
+/* Center desktop footer content in a vertical stack. */
+@media (min-width: 561px) {
+  .app-footer__inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-height: 150px;
+    text-align: center;
+  }
+  .app-footer__credits {
+    align-items: center;
+    text-align: center;
+  }
+}
