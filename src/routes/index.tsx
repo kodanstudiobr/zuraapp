@@ -21,11 +21,15 @@ export function AppRoutes() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-    {backgroundLocation && (
-      <Routes>
-        <Route path="/perfil" element={<div className="account-route-overlay app-shell--immersive-mobile"><ProfilePage /></div>} />
-        <Route path="/documentos" element={<div className="account-route-overlay app-shell--immersive-mobile"><DocumentsPage /></div>} />
-      </Routes>
+    {backgroundLocation && location.pathname === '/perfil' && (
+      <div className="account-route-overlay app-shell--immersive-mobile">
+        <ProfilePage />
+      </div>
+    )}
+    {backgroundLocation && location.pathname === '/documentos' && (
+      <div className="account-route-overlay app-shell--immersive-mobile">
+        <DocumentsPage />
+      </div>
     )}
     </>
   )
