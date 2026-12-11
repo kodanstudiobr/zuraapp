@@ -2158,3 +2158,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     padding-bottom: 18px;
   }
 }
+
+
+/* Keep the account sheet mounted while navigating to its child pages. */
+@media (max-width: 560px) {
+  .mobile-account-layer.is-away { display: none !important; }
+  .mobile-account-sheet.is-dragging { transition: none !important; }
+  .mobile-account-sheet:not(.is-dragging) { transition: transform 260ms cubic-bezier(.22,.75,.25,1); }
+}
