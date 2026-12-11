@@ -1389,3 +1389,157 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .documents-modal__header h2 { font-size: 17px; }
   .documents-modal__preview { padding: 14px; font-size: 11px; }
 }
+
+
+/* Shared notifications drawer used by the common AppHeader. */
+.notifications-trigger { flex: 0 0 auto; }
+.notifications-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(0 0 0 / 58%);
+  animation: notifications-backdrop-in .22s ease both;
+}
+.notifications-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 92vw);
+  height: 100%;
+  overflow: hidden;
+  border-left: 1px solid #292929;
+  background: #090909;
+  box-shadow: -24px 0 70px rgb(0 0 0 / 45%);
+  animation: notifications-drawer-in .28s cubic-bezier(.2,.8,.2,1) both;
+}
+.notifications-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 26px 24px;
+  border-bottom: 1px solid #202020;
+  background: linear-gradient(145deg, #141414, #090909);
+}
+.notifications-drawer__eyebrow {
+  color: #858585;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+.notifications-drawer__header h2 {
+  margin: 9px 0 5px;
+  color: #f7f7f7;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
+.notifications-drawer__header p {
+  margin: 0;
+  color: #929292;
+  font-size: 12px;
+}
+.notifications-drawer__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid #292929;
+  border-radius: 50%;
+  background: #151515;
+  color: #e8e8e8;
+  transition: background .2s ease, transform .2s ease;
+}
+.notifications-drawer__close:hover { background: #242424; transform: rotate(90deg); }
+.notifications-drawer__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 19px 26px 12px;
+}
+.notifications-drawer__toolbar > span {
+  color: #e9e9e9;
+  font-size: 12px;
+  font-weight: 600;
+}
+.notifications-drawer__toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #a8a8a8;
+  font-size: 10px;
+  transition: color .2s ease;
+}
+.notifications-drawer__toolbar button:hover { color: #fff; }
+.notifications-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 16px 18px;
+}
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px 10px;
+  border-bottom: 1px solid #1d1d1d;
+  border-radius: 10px;
+  transition: background .2s ease;
+}
+.notification-card.is-unread { background: linear-gradient(90deg, rgb(255 255 255 / 5%), transparent); }
+.notification-card__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  background: #171717;
+  color: #e4e4e4;
+}
+.notification-card__content { min-width: 0; flex: 1; }
+.notification-card__title-row { display: flex; align-items: center; gap: 8px; }
+.notification-card h3 {
+  margin: 1px 0 5px;
+  color: #f1f1f1;
+  font-size: 12px;
+  font-weight: 600;
+}
+.notification-card p {
+  margin: 0 0 8px;
+  color: #a0a0a0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.notification-card time { color: #707070; font-size: 10px; }
+.notification-card__dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #f4f4f4;
+}
+.notifications-drawer__footer {
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid #202020;
+  color: #777;
+  font-size: 10px;
+  text-align: center;
+}
+@keyframes notifications-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes notifications-drawer-in { from { opacity: .7; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+@media (max-width: 560px) {
+  .notifications-drawer { width: min(390px, 92vw); }
+  .notifications-drawer__header { padding: 25px 20px 20px; }
+  .notifications-drawer__toolbar { padding-right: 20px; padding-left: 20px; }
+  .notifications-list { padding-right: 12px; padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notifications-layer, .notifications-drawer { animation: none; }
+}
