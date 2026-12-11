@@ -22,7 +22,10 @@ export function ProfilePage() {
   }
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    // Account destinations opened as overlays must not reset the preserved page behind them.
+    if (window.matchMedia('(min-width: 561px)').matches) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
   }, [])
 
   useEffect(() => {
