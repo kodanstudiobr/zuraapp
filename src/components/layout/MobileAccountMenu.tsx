@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { UserRound, X, FileText, LogOut } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
@@ -6,6 +6,8 @@ import { NotificationsPanel } from './NotificationsPanel'
 export function MobileAccountMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
+  const touchStartY = useRef<number | null>(null)
+  const [dragOffset, setDragOffset] = useState(0)
 
   useEffect(() => {
     if (!isOpen) return
@@ -20,6 +22,22 @@ export function MobileAccountMenu() {
       document.body.style.overflow = previousOverflow
     }
   }, [isOpen])
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+    touchStartY.current = event.touches[0]?.clientY ?? null
+  }
+
+  const handleTouchMove = (event: React.TouchEvent<HTMLElement>) => {
+    if (touchStartY.current === null) return
+    const delta = event.touches[0].clientY - touchStartY.current
+    if (delta > 0) setDragOffset(Math.min(delta, 260))
+  }
+
+  const handleTouchEnd = () => {
+    if (dragOffset > 100) setIsOpen(false)
+    setDragOffset(0)
+    touchStartY.current = null
+  }
 
   const openPage = (path: string) => {
     setIsOpen(false)
@@ -36,7 +54,7 @@ export function MobileAccountMenu() {
         <div className="mobile-account-layer" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
-          <section className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Menu da conta">
+          <section className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Menu da conta" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{ transform: `translateY(${dragOffset}px)` }}>\n            <div className="mobile-account-sheet__handle" aria-hidden="true" />
             <header className="mobile-account-sheet__header">
               <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={() => setIsOpen(false)}>
                 <X size={25} />
