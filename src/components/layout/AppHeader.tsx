@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, UserRound } from 'lucide-react'
+import { ChevronDown, UserRound } from 'lucide-react'
+import { NotificationsPanel } from './NotificationsPanel'
 
 const links = [
   { label: 'Início', to: '/' },
@@ -98,10 +99,7 @@ export function AppHeader() {
           </nav>
 
           <div className="header-actions">
-            <button className="icon-button" type="button" aria-label="Notificações">
-              <Bell size={19} />
-              <span className="notification-indicator" />
-            </button>
+            <NotificationsPanel />
             <div className="profile-menu">
               <button
                 className="profile-button"
