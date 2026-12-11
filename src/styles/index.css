@@ -2212,3 +2212,50 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .mobile-account-sheet__header { touch-action: none; user-select: none; cursor: grab; }
   .mobile-account-sheet__header:active { cursor: grabbing; }
 }
+
+
+/* Keep the previous screen mounted beneath account destinations opened from the sheet. */
+.account-route-overlay {
+  position: fixed;
+  z-index: 700;
+  inset: var(--zura-header-height) 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--zura-color-bg);
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 560px) {
+  .account-route-overlay {
+    z-index: 900;
+    inset: 0;
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    background: #000;
+  }
+  .account-route-overlay .documents-page {
+    min-height: 100dvh;
+    padding: 0 0 calc(28px + env(safe-area-inset-bottom));
+  }
+  .account-route-overlay .profile-page {
+    min-height: 100dvh;
+    padding: 0 0 calc(28px + env(safe-area-inset-bottom));
+  }
+  .account-route-overlay .mobile-fullscreen-header {
+    margin-top: 0;
+  }
+}
+@media (min-width: 561px) {
+  .account-route-overlay .documents-page,
+  .account-route-overlay .profile-page {
+    width: min(calc(100% - 48px), var(--zura-content-width));
+    margin: 0 auto;
+  }
+}
+@media (max-width: 560px) {
+  .mobile-account-sheet__header {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
