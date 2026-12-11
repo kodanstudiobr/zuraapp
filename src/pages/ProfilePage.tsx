@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Mail, MapPin, Phone, UserRound, X, Baby, CalendarDays } from 'lucide-react'
 import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
@@ -14,8 +14,9 @@ const details = [
 
 export function ProfilePage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const returnToAccount = () => {
-    const origin = window.history.state?.usr?.accountMenuOrigin
+    const origin = location.state?.accountMenuOrigin
     if (typeof origin === 'string') navigate(origin, { replace: true })
     else navigate(-1)
   }
@@ -30,7 +31,7 @@ export function ProfilePage() {
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [navigate])
+  }, [navigate, location.state])
 
   return (
     <div className="profile-page">
