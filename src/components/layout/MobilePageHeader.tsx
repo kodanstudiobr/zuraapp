@@ -7,7 +7,7 @@ export function MobilePageHeader({ title, onBack }: MobilePageHeaderProps) {
   const navigate = useNavigate()
   return (
     <header className="mobile-fullscreen-header">
-      <button type="button" aria-label="Voltar" onClick={onBack ?? (() => navigate(-1))}>
+      <button type="button" aria-label="Voltar" onClick={onBack ?? (() => navigate('/', { state: { openAccountMenu: true } }))}>
         <ArrowLeft size={23} />
       </button>
       <h1>{title}</h1>
