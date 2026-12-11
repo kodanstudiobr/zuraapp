@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bell, CheckCheck, X, CalendarDays, FileText, Info } from 'lucide-react'
+import { Bell, CheckCheck, ArrowLeft, CalendarDays, FileText, Info } from 'lucide-react'
 
 type NotificationItem = {
   id: number
@@ -43,7 +43,7 @@ const notificationIcons = {
   info: Info,
 }
 
-export function NotificationsPanel() {
+export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName?: string }) {
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState(initialNotifications)
   const unreadCount = notifications.filter((item) => item.unread).length
@@ -70,7 +70,7 @@ export function NotificationsPanel() {
   return (
     <>
       <button
-        className="icon-button notifications-trigger"
+        className={`icon-button notifications-trigger ${triggerClassName}`}
         type="button"
         aria-label={`Notificações${unreadCount ? `, ${unreadCount} não lidas` : ''}`}
         aria-expanded={isOpen}
@@ -86,24 +86,19 @@ export function NotificationsPanel() {
         }}>
           <aside className="notifications-drawer" role="dialog" aria-modal="true" aria-labelledby="notifications-title">
             <header className="notifications-drawer__header">
-              <div>
-                <span className="notifications-drawer__eyebrow">CENTRAL DO ZURA</span>
+              <button className="notifications-drawer__back" type="button" aria-label="Voltar" onClick={() => setIsOpen(false)}>
+                <ArrowLeft size={22} />
+              </button>
+              <div className="notifications-drawer__heading">
                 <h2 id="notifications-title">Notificações</h2>
                 <p>{unreadCount ? `Você tem ${unreadCount} novidades` : 'Você está em dia por aqui.'}</p>
               </div>
-              <button className="notifications-drawer__close" type="button" aria-label="Fechar notificações" onClick={() => setIsOpen(false)}>
-                <X size={19} />
-              </button>
-            </header>
-
-            <div className="notifications-drawer__toolbar">
-              <span>Recentes</span>
               {unreadCount > 0 && (
-                <button type="button" onClick={markAllAsRead}>
-                  <CheckCheck size={14} /> Marcar todas como lidas
+                <button className="notifications-drawer__mark" type="button" aria-label="Marcar todas como lidas" onClick={markAllAsRead}>
+                  <CheckCheck size={18} />
                 </button>
               )}
-            </div>
+            </header>
 
             <div className="notifications-list">
               {notifications.map((item) => {
