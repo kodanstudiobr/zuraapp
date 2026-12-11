@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDown, UserRound } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
+import { MobileAccountMenu } from './MobileAccountMenu'
 
 const links = [
   { label: 'Início', to: '/' },
@@ -122,6 +123,7 @@ export function AppHeader() {
                 </div>
               )}
             </div>
+            <MobileAccountMenu />
           </div>
         </header>
       </div>
