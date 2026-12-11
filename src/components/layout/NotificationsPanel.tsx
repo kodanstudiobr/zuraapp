@@ -55,11 +55,12 @@ export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName
       if (event.key === 'Escape') setIsOpen(false)
     }
 
+    const previousOverflow = document.body.style.overflow
     document.addEventListener('keydown', closeOnEscape)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', closeOnEscape)
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
     }
   }, [isOpen])
 
