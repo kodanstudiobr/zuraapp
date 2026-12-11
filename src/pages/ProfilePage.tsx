@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Mail, MapPin, Phone, UserRound, X, Baby, CalendarDays } from 'lucide-react'
+import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
 const details = [
   { label: 'Nome completo', value: 'Não informado', icon: UserRound },
@@ -28,6 +29,7 @@ export function ProfilePage() {
 
   return (
     <div className="profile-page">
+      <MobilePageHeader title="Minhas Informações" />
       <section className="profile-dialog" role="region" aria-labelledby="profile-title">
         <header className="profile-dialog__header">
           <div>
