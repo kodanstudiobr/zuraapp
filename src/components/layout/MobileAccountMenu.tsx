@@ -54,7 +54,6 @@ export function MobileAccountMenu() {
   }
 
   const handleTouchEnd = () => {
-    const now = Date.now()
     const last = lastTouch.current
     const velocity = last ? Math.max(0, (last.y - (touchStartY.current ?? last.y)) / Math.max(1, last.time - touchStartTime.current)) : 0
     setIsDragging(false)
