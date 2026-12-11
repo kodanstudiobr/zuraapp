@@ -36,6 +36,11 @@ export function ProfilePage() {
   return (
     <div className="profile-page">
       <MobilePageHeader title="Minhas Informações" />
+      <header className="documents-page__heading profile-page__heading">
+        <span className="section-kicker">SUA CONTA</span>
+        <h1>Minhas Informações</h1>
+        <p>Informações cadastradas no seu perfil.</p>
+      </header>
       <section className="profile-dialog" role="region" aria-labelledby="profile-title">
         <header className="profile-dialog__header">
           <div>
