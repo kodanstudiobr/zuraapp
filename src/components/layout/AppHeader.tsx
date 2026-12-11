@@ -6,7 +6,6 @@ const links = [
   { label: 'Início', to: '/' },
   { label: 'Exercícios', to: '/#exercicios-titulo' },
   { label: 'Material auxiliar', to: '/#materiais' },
-  { label: 'Documentos', to: '/documentos' },
 ]
 
 export function AppHeader() {
@@ -25,7 +24,7 @@ export function AppHeader() {
   // inclusive ao entrar por link direto, atualizar a página ou rolar manualmente.
   useEffect(() => {
     if (location.pathname !== '/') {
-      setActiveSection(location.pathname.startsWith('/exercicios') ? 'Exercícios' : location.pathname === '/documentos' ? 'Documentos' : '')
+      setActiveSection(location.pathname.startsWith('/exercicios') ? 'Exercícios' : '')
       return
     }
 
@@ -110,10 +109,7 @@ export function AppHeader() {
                 aria-label="Abrir menu do perfil"
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
-                onClick={() => {
-                  if (window.matchMedia('(max-width: 560px)').matches) openProfile()
-                  else setProfileOpen((open) => !open)
-                }}
+                onClick={() => setProfileOpen((open) => !open)}
               >
                 <UserRound className="profile-button__user" size={18} />
                 <span className="profile-name">Marina</span>
@@ -122,6 +118,7 @@ export function AppHeader() {
               {profileOpen && (
                 <div className="profile-dropdown" role="menu">
                   <button type="button" role="menuitem" onClick={openProfile}>Meus dados</button>
+                  <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); navigate('/documentos') }}>Meus Documentos</button>
                   <span className="profile-dropdown__divider" />
                   <button type="button" role="menuitem" className="profile-dropdown__logout" onClick={() => setProfileOpen(false)}>Sair</button>
                 </div>
