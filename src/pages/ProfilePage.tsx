@@ -14,6 +14,11 @@ const details = [
 
 export function ProfilePage() {
   const navigate = useNavigate()
+  const returnToAccount = () => {
+    const origin = window.history.state?.usr?.accountMenuOrigin
+    if (typeof origin === 'string') navigate(origin, { replace: true })
+    else navigate(-1)
+  }
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
@@ -21,7 +26,7 @@ export function ProfilePage() {
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') navigate('/')
+      if (event.key === 'Escape') returnToAccount()
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
@@ -37,7 +42,7 @@ export function ProfilePage() {
             <h1 id="profile-title">Meus dados</h1>
             <p>Informações cadastradas no seu perfil.</p>
           </div>
-          <button className="profile-dialog__close" type="button" aria-label="Fechar meus dados" onClick={() => navigate('/')}>
+          <button className="profile-dialog__close" type="button" aria-label="Fechar meus dados" onClick={returnToAccount}>
             <X size={20} />
           </button>
         </header>
