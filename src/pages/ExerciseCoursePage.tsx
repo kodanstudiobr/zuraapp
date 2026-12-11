@@ -16,18 +16,6 @@ export function ExerciseCoursePage() {
   }, [slug])
 
   useEffect(() => {
-    if (window.matchMedia('(max-width: 560px)').matches) {
-      const page = document.querySelector<HTMLElement>('.course-page')
-      const header = document.querySelector<HTMLElement>('.app-header-shell')
-      const offset = (header?.getBoundingClientRect().height ?? 0) + 90
-
-      if (page) {
-        const pageTop = page.getBoundingClientRect().top + window.scrollY
-        window.scrollTo({ top: Math.max(0, pageTop - offset), left: 0, behavior: 'auto' })
-        return
-      }
-    }
-
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [slug])
 
