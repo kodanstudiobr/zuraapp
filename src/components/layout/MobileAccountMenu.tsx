@@ -62,7 +62,7 @@ export function MobileAccountMenu() {
         <div className="mobile-account-layer" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
-          <section className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Menu da conta" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{ transform: `translateY(${dragOffset}px)` }}>\n            <div className="mobile-account-sheet__handle" aria-hidden="true" />
+          <section className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Menu da conta" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{ transform: `translateY(${dragOffset}px)` }}>
             <header className="mobile-account-sheet__header">
               <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={() => setIsOpen(false)}>
                 <X size={25} />
