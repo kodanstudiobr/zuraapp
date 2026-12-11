@@ -2259,3 +2259,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     -webkit-user-select: none;
   }
 }
+
+
+/* The sheet stays mounted in the background but is hidden while its destination is open. */
+@media (max-width: 560px) {
+  body:has(.account-route-overlay) .mobile-account-layer {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
