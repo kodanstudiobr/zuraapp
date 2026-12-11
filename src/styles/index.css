@@ -2003,3 +2003,103 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .documents-modal__close { grid-column: 1; grid-row: 1; justify-self: start; }
   .documents-modal__preview { flex: 1; margin: 18px 0; overflow: auto; }
 }
+
+
+
+/* Final mobile account-sheet refinements. */
+@media (max-width: 560px) {
+  .mobile-account-layer {
+    z-index: 2147483000;
+    align-items: flex-end;
+  }
+  .mobile-account-sheet {
+    padding: 8px 22px calc(18px + env(safe-area-inset-bottom));
+    min-height: min(74dvh, 680px);
+    border-top: 0;
+    border-radius: 26px 26px 0 0;
+  }
+  .mobile-account-sheet__handle { display: none !important; }
+  .mobile-account-sheet__header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 10px;
+    min-height: 94px;
+    padding: 34px 0 14px;
+  }
+  .mobile-account-sheet__close {
+    position: absolute;
+    top: -2px;
+    left: -8px;
+    width: 34px;
+    height: 30px;
+    margin: 0;
+    justify-content: start;
+  }
+  .mobile-account-sheet__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .mobile-account-sheet__avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .mobile-account-sheet__header > strong { flex: initial; }
+  .mobile-account-sheet__bell {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: 2px;
+  }
+  .mobile-account-sheet__cards {
+    gap: 9px;
+    padding-top: 18px;
+  }
+  .mobile-account-card {
+    min-height: 64px;
+    padding: 11px 14px;
+    border-radius: 14px;
+  }
+  .mobile-account-card__icon {
+    width: 38px;
+    height: 38px;
+  }
+  .mobile-account-sheet__logout {
+    min-height: 46px;
+    padding-top: 14px;
+  }
+
+  /* The notifications screen overlays the account sheet and returns to it. */
+  .notifications-layer {
+    z-index: 2147483640;
+    background: #000;
+  }
+  .notifications-drawer {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+  }
+  .notifications-drawer__header {
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    padding-top: calc(8px + env(safe-area-inset-top));
+    min-height: calc(66px + env(safe-area-inset-top));
+  }
+  .notifications-drawer__heading { text-align: center; }
+  .notifications-list {
+    flex: 1;
+    overflow-y: auto;
+    border-top: 0;
+  }
+  .notification-card {
+    border-bottom: 1px solid #292929;
+    background: transparent !important;
+  }
+  .mobile-navigation { z-index: 20 !important; }
+}
