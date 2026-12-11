@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Download, FileText, X } from 'lucide-react'
+import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
 const documents = [
   {
@@ -49,6 +50,7 @@ export function DocumentsPage() {
 
   return (
     <div className="documents-page">
+      <MobilePageHeader title="Documentos" />
       <header className="documents-page__heading">
         <span className="section-kicker">SEU ESPAÇO DE CUIDADO</span>
         <h1>Meus Documentos</h1>
