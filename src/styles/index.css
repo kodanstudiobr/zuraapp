@@ -2051,8 +2051,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .mobile-account-sheet__bell {
     grid-column: 2;
     grid-row: 1;
-    align-self: end;
-    margin-bottom: 2px;
+    align-self: center;
+    margin: 0;
   }
   .mobile-account-sheet__cards {
     gap: 9px;
@@ -2116,9 +2116,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     transform: translateY(100%) !important;
   }
   .mobile-account-sheet__header {
-    min-height: 190px;
-    margin-top: 10px;
-    padding-top: 112px;
+    min-height: 132px;
+    margin-top: 8px;
+    padding-top: 58px;
   }
   .mobile-account-sheet__close {
     top: 0;
@@ -2134,20 +2134,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     color: #f4f4f4;
   }
   .mobile-account-card--logout {
-    display: grid;
-    place-items: center;
-    align-self: flex-start;
-    width: 58px;
-    min-height: 58px;
-    margin-top: 9px;
-    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+    min-height: 64px;
+    margin-top: auto;
+    padding: 11px 14px;
     border: 0;
-    border-radius: 50%;
-    background: #222;
+    border-radius: 14px;
+    background: #202020;
     color: #e9a0a0;
+    font-size: 16px;
+    font-weight: 600;
   }
   .mobile-account-card--logout svg {
+    flex: 0 0 auto;
     color: #e9a0a0;
     stroke-width: 2;
+  }
+  .mobile-account-sheet__cards {
+    padding-bottom: 18px;
   }
 }
