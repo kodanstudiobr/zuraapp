@@ -1777,3 +1777,229 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (prefers-reduced-motion: reduce) {
   .mobile-account-layer, .mobile-account-sheet, .notifications-drawer { animation: none !important; }
 }
+
+
+
+/* Reusable full-screen mobile page heading shared by account destinations. */
+.mobile-fullscreen-header { display: none; }
+
+@media (max-width: 560px) {
+  /* Account sheet spans the viewport and sits above the floating mobile nav. */
+  .mobile-account-layer {
+    z-index: 1000;
+    align-items: flex-end;
+    padding: 0;
+  }
+  .mobile-account-sheet {
+    width: 100vw;
+    min-height: min(78dvh, 720px);
+    max-height: 94dvh;
+    margin: 0;
+    padding: 10px 22px calc(24px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid #292929;
+    border-radius: 26px 26px 0 0;
+    touch-action: pan-y;
+    transition: transform .12s ease-out;
+  }
+  .mobile-account-sheet__handle {
+    width: 38px;
+    height: 4px;
+    flex: 0 0 auto;
+    margin: 0 auto 22px;
+    border-radius: 99px;
+    background: #555;
+  }
+
+  /* Shared title/back layout matching the full-screen notifications view. */
+  .mobile-fullscreen-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: calc(62px + env(safe-area-inset-top));
+    margin: calc(-1 * (24px + env(safe-area-inset-top))) 0 18px;
+    padding: env(safe-area-inset-top) 18px 0;
+    border-bottom: 1px solid #222;
+    background: #000;
+  }
+  .mobile-fullscreen-header button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: #f2f2f2;
+  }
+  .mobile-fullscreen-header h1 {
+    margin: 0;
+    color: #f4f4f4;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Documents become simple divider-separated rows, not cards. */
+  .app-shell--immersive-mobile .documents-page {
+    width: 100%;
+    min-height: 100dvh;
+    padding: calc(24px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+    background: #000;
+  }
+  .app-shell--immersive-mobile .documents-page__heading { display: none; }
+  .app-shell--immersive-mobile .documents-grid {
+    display: block;
+    gap: 0;
+    margin: 0;
+    padding: 0 20px;
+  }
+  .app-shell--immersive-mobile .document-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 13px;
+    padding: 19px 2px;
+    border: 0;
+    border-bottom: 1px solid #242424;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .app-shell--immersive-mobile .document-card__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #242424;
+  }
+  .app-shell--immersive-mobile .document-card__body { min-width: 0; }
+  .app-shell--immersive-mobile .document-card__category { display: none; }
+  .app-shell--immersive-mobile .document-card__body h2 {
+    margin: 0 0 5px;
+    color: #f3f3f3;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .app-shell--immersive-mobile .document-card__body p {
+    margin: 0;
+    color: #a5a5a5;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .app-shell--immersive-mobile .document-card__actions {
+    grid-column: 2;
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 8px 0 0;
+  }
+  .app-shell--immersive-mobile .document-card__preview,
+  .app-shell--immersive-mobile .document-card__download {
+    min-height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #d7d7d7;
+    font-size: 11px;
+  }
+
+  /* My information uses the same simple list and thin separators. */
+  .app-shell--immersive-mobile .profile-page {
+    min-height: 100dvh;
+    padding: calc(24px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+    background: #000;
+  }
+  .app-shell--immersive-mobile .profile-dialog {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .app-shell--immersive-mobile .profile-dialog__header,
+  .app-shell--immersive-mobile .profile-dialog__identity,
+  .app-shell--immersive-mobile .profile-dialog__note,
+  .app-shell--immersive-mobile .profile-dialog__close-action { display: none !important; }
+  .app-shell--immersive-mobile .profile-dialog__details {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .app-shell--immersive-mobile .profile-dialog__detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 70px;
+    padding: 12px 2px;
+    border: 0;
+    border-bottom: 1px solid #242424;
+    border-radius: 0;
+    background: transparent;
+  }
+  .app-shell--immersive-mobile .profile-dialog__detail-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #242424;
+    color: #eee;
+  }
+  .app-shell--immersive-mobile .profile-dialog__detail div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .app-shell--immersive-mobile .profile-dialog__detail div span {
+    color: #a0a0a0;
+    font-size: 11px;
+  }
+  .app-shell--immersive-mobile .profile-dialog__detail div strong {
+    color: #f2f2f2;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* Preview also fills the screen on mobile instead of opening a centered modal. */
+  .documents-modal-backdrop {
+    z-index: 1100;
+    align-items: stretch;
+    padding: 0;
+    background: #000;
+  }
+  .documents-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    min-height: 100dvh;
+    padding: calc(12px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    background: #000;
+  }
+  .documents-modal__header {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid #242424;
+  }
+  .documents-modal__header > div { grid-column: 2; text-align: center; }
+  .documents-modal__header .section-kicker { display: none; }
+  .documents-modal__header h2 { margin: 0; color: #f4f4f4; font-size: 17px; }
+  .documents-modal__close { grid-column: 1; grid-row: 1; justify-self: start; }
+  .documents-modal__preview { flex: 1; margin: 18px 0; overflow: auto; }
+}
