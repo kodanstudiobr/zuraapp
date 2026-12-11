@@ -101,6 +101,7 @@ export function MobileAccountMenu() {
 
             <button type="button" className="mobile-account-card mobile-account-card--logout" aria-label="Sair" title="Sair" onClick={closeSheet}>
               <Undo2 size={24} />
+              <span>Sair do aplicativo</span>
             </button>
           </section>
         </div>
