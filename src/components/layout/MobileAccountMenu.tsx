@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { UserRound, X, FileText, LogOut } from 'lucide-react'
+import { UserRound, X, FileText, Undo2 } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 
 export function MobileAccountMenu() {
@@ -99,8 +99,8 @@ export function MobileAccountMenu() {
               </button>
             </div>
 
-            <button type="button" className="mobile-account-card mobile-account-card--logout" onClick={closeSheet}>
-              <LogOut size={18} /> Sair
+            <button type="button" className="mobile-account-card mobile-account-card--logout" aria-label="Sair" title="Sair" onClick={closeSheet}>
+              <Undo2 size={24} />
             </button>
           </section>
         </div>
