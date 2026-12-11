@@ -644,12 +644,43 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 }
 
 
-/* Shared profile control: circular avatar with the chevron beside it. */
-.profile-menu { display: flex; align-items: center; margin-right: 16px; }
+/* Profile control: desktop pill; mobile circle containing both icons. */
+.profile-menu { display: flex; align-items: center; margin-right: 0; }
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 999px;
+  background: var(--zura-color-surface);
+  color: var(--zura-color-text);
+}
 .profile-button__user { flex: 0 0 auto; }
 .profile-name { color: #f2f2f2; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.profile-button__chevron {
+  position: static;
+  flex: 0 0 auto;
+  transform: none;
+  transition: transform .2s ease;
+}
+.profile-button__chevron.is-open { transform: rotate(180deg); }
 @media (max-width: 560px) {
+  .profile-menu { margin-right: 0; }
+  .profile-button {
+    gap: 3px;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+  }
   .profile-name { display: none; }
+  .profile-button__chevron { position: static; }
 }
 
 
