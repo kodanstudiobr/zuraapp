@@ -483,7 +483,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .course-sidebar { top: 120px; }
 }
 @media (max-width: 700px) {
-  .course-page { width: min(calc(100% - 28px), 620px); padding: 16px 0 var(--mobile-navigation-clearance, 112px); }
+  .course-page { width: min(calc(100% - 28px), 620px); padding: 16px 0 0; }
   .course-topline { margin-bottom: 13px; }
   .course-topline__brand { font-size: 8px; }
   .course-layout { display: flex; flex-direction: column; gap: 18px; }
