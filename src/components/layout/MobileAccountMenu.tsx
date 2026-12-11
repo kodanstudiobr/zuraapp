@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { UserRound, X, FileText, LogOut } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 
 export function MobileAccountMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
   const touchStartY = useRef<number | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
+
+  useEffect(() => {
+    if (location.state?.openAccountMenu) {
+      setIsOpen(true)
+      navigate(location.pathname, { replace: true, state: null })
+    }
+  }, [location.pathname, location.state, navigate])
 
   useEffect(() => {
     if (!isOpen) return
@@ -41,7 +49,7 @@ export function MobileAccountMenu() {
 
   const openPage = (path: string) => {
     setIsOpen(false)
-    navigate(path)
+    navigate(path, { state: { fromAccountMenu: true } })
   }
 
   return (
@@ -59,8 +67,10 @@ export function MobileAccountMenu() {
               <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={() => setIsOpen(false)}>
                 <X size={25} />
               </button>
-              <span className="mobile-account-sheet__avatar"><UserRound size={22} /></span>
-              <strong>Marina</strong>
+              <div className="mobile-account-sheet__identity">
+                <span className="mobile-account-sheet__avatar"><UserRound size={22} /></span>
+                <strong>Marina</strong>
+              </div>
               <NotificationsPanel triggerClassName="mobile-account-sheet__bell" />
             </header>
 
