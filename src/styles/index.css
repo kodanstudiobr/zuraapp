@@ -644,7 +644,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 }
 
 
-/* Profile control: desktop pill; mobile circle containing both icons. */
+/* Shared profile control: same capsule shape on desktop and mobile. */
 .profile-menu { display: flex; align-items: center; margin-right: 0; }
 .profile-button {
   display: inline-flex;
@@ -672,12 +672,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (max-width: 560px) {
   .profile-menu { margin-right: 0; }
   .profile-button {
-    gap: 3px;
-    width: 48px;
-    min-width: 48px;
-    height: 48px;
-    padding: 0;
-    border-radius: 50%;
+    gap: 8px;
+    width: auto;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 999px;
   }
   .profile-name { display: none; }
   .profile-button__chevron { position: static; }
