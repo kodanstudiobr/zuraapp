@@ -2103,3 +2103,42 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .mobile-navigation { z-index: 20 !important; }
 }
+
+
+
+/* Account sheet interaction polish, shared by all mobile entry points. */
+@media (max-width: 560px) {
+  .mobile-account-sheet {
+    transition: transform 260ms cubic-bezier(.22,.75,.25,1);
+    will-change: transform;
+  }
+  .mobile-account-sheet.is-closing {
+    transform: translateY(100%) !important;
+  }
+  .mobile-account-sheet__header {
+    margin-top: 10px;
+    padding-top: 38px;
+  }
+  .mobile-account-sheet__close {
+    top: 0;
+    left: -2px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #343434;
+    border-radius: 50%;
+    background: #171717;
+    color: #f4f4f4;
+  }
+  .mobile-account-card--logout {
+    margin-top: 9px;
+    border-color: rgb(185 75 75 / 28%);
+    background: rgb(130 37 37 / 22%);
+    color: #e9a0a0;
+  }
+  .mobile-account-card--logout .mobile-account-card__icon {
+    background: rgb(150 48 48 / 28%);
+    color: #e9a0a0;
+  }
+}
