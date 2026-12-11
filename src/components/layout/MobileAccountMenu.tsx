@@ -10,6 +10,7 @@ export function MobileAccountMenu() {
   const location = useLocation()
   const touchStartY = useRef<number | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
+  const dragOffsetRef = useRef(0)
   const [isClosing, setIsClosing] = useState(false)
   const [originPath, setOriginPath] = useState(location.pathname)
   const touchStartTime = useRef<number>(0)
@@ -35,6 +36,7 @@ export function MobileAccountMenu() {
     window.setTimeout(() => {
       setIsOpen(false)
       setIsClosing(false)
+      dragOffsetRef.current = 0
       setDragOffset(0)
     }, 260)
   }
@@ -43,22 +45,31 @@ export function MobileAccountMenu() {
     touchStartY.current = event.touches[0]?.clientY ?? null
     touchStartTime.current = Date.now()
     lastTouch.current = { y: event.touches[0]?.clientY ?? 0, time: Date.now() }
+    dragOffsetRef.current = 0
+    setDragOffset(0)
     setIsDragging(true)
   }
 
   const handleTouchMove = (event: React.TouchEvent<HTMLElement>) => {
     if (touchStartY.current === null) return
     const delta = event.touches[0].clientY - touchStartY.current
-    if (delta > 0) setDragOffset(Math.min(delta, 500))
+    const nextOffset = Math.max(0, Math.min(delta, 520))
+    dragOffsetRef.current = nextOffset
+    setDragOffset(nextOffset)
     lastTouch.current = { y: event.touches[0].clientY, time: Date.now() }
   }
 
   const handleTouchEnd = () => {
     const last = lastTouch.current
-    const velocity = last ? Math.max(0, (last.y - (touchStartY.current ?? last.y)) / Math.max(1, last.time - touchStartTime.current)) : 0
+    const elapsed = last ? Math.max(1, last.time - touchStartTime.current) : 1
+    const velocity = last ? Math.max(0, (last.y - (touchStartY.current ?? last.y)) / elapsed) : 0
+    const shouldClose = dragOffsetRef.current > 160 || (dragOffsetRef.current > 45 && velocity > 1.15)
     setIsDragging(false)
-    if (dragOffset > 100 || velocity > 0.55) closeSheet()
-    else setDragOffset(0)
+    if (shouldClose) closeSheet()
+    else {
+      dragOffsetRef.current = 0
+      setDragOffset(0)
+    }
     touchStartY.current = null
     lastTouch.current = null
   }
@@ -77,8 +88,8 @@ export function MobileAccountMenu() {
         <div className={`mobile-account-layer${location.pathname !== originPath ? ' is-away' : ''}`} onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
-          <section className={`mobile-account-sheet${isClosing ? " is-closing" : ""}${isDragging ? " is-dragging" : ""}`} role="dialog" aria-modal="true" aria-label="Menu da conta" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{ transform: `translateY(${dragOffset}px)` }}>
-            <header className="mobile-account-sheet__header">
+          <section className={`mobile-account-sheet${isClosing ? " is-closing" : ""}${isDragging ? " is-dragging" : ""}`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: `translateY(${dragOffset}px)` }}>
+            <header className="mobile-account-sheet__header" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
               <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={closeSheet}>
                 <X size={25} />
               </button>
