@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { UserRound, X, FileText, Undo2 } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
@@ -14,13 +15,6 @@ export function MobileAccountMenu() {
   const touchStartTime = useRef<number>(0)
   const lastTouch = useRef<{ y: number; time: number } | null>(null)
   const [isDragging, setIsDragging] = useState(false)
-
-  useEffect(() => {
-    if (location.state?.openAccountMenu) {
-      setIsOpen(true)
-      navigate(location.pathname, { replace: true, state: null })
-    }
-  }, [location.pathname, location.state, navigate])
 
   useEffect(() => {
     if (!isOpen) return
@@ -62,9 +56,9 @@ export function MobileAccountMenu() {
   const handleTouchEnd = () => {
     const now = Date.now()
     const last = lastTouch.current
-    const velocity = last ? Math.max(0, (last.y - (touchStartY.current ?? last.y)) / Math.max(1, now - touchStartTime.current)) : 0
+    const velocity = last ? Math.max(0, (last.y - (touchStartY.current ?? last.y)) / Math.max(1, last.time - touchStartTime.current)) : 0
     setIsDragging(false)
-    if (dragOffset > 110 || velocity > 0.7) closeSheet()
+    if (dragOffset > 100 || velocity > 0.55) closeSheet()
     else setDragOffset(0)
     touchStartY.current = null
     lastTouch.current = null
@@ -80,7 +74,7 @@ export function MobileAccountMenu() {
         <UserRound size={20} />
       </button>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div className={`mobile-account-layer${location.pathname !== originPath ? ' is-away' : ''}`} onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
@@ -112,7 +106,8 @@ export function MobileAccountMenu() {
               <span>Sair do aplicativo</span>
             </button>
           </section>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )
