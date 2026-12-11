@@ -1543,3 +1543,237 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (prefers-reduced-motion: reduce) {
   .notifications-layer, .notifications-drawer { animation: none; }
 }
+
+
+
+/* Shared mobile account sheet and immersive account destinations. */
+.mobile-account-trigger { display: none; }
+.mobile-account-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 62%);
+  animation: mobile-account-backdrop .2s ease both;
+}
+.mobile-account-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: min(82dvh, 760px);
+  max-height: 94dvh;
+  padding: 28px 22px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border: 1px solid #242424;
+  border-bottom: 0;
+  border-radius: 25px 25px 0 0;
+  background: #000;
+  box-shadow: 0 -20px 70px rgb(0 0 0 / 42%);
+  animation: mobile-account-sheet-in .3s cubic-bezier(.2,.8,.2,1) both;
+}
+.mobile-account-sheet__header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 54px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #252525;
+}
+.mobile-account-sheet__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  margin-right: 1px;
+  border: 0;
+  background: transparent;
+  color: #f3f3f3;
+}
+.mobile-account-sheet__avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #222;
+  color: #f3f3f3;
+}
+.mobile-account-sheet__header > strong {
+  flex: 1;
+  color: #f4f4f4;
+  font-size: 18px;
+  font-weight: 600;
+}
+.mobile-account-sheet__bell {
+  display: grid !important;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #f3f3f3;
+}
+.mobile-account-sheet__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+}
+.mobile-account-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 78px;
+  padding: 16px;
+  border: 1px solid #282828;
+  border-radius: 16px;
+  background: #202020;
+  color: #f4f4f4;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background .2s ease, transform .2s ease;
+}
+.mobile-account-card:active { background: #2a2a2a; transform: scale(.99); }
+.mobile-account-card__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #303030;
+  color: #ededed;
+}
+.mobile-account-sheet__logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: auto;
+  padding-top: 20px;
+  border: 0;
+  background: transparent;
+  color: #e5a1a1;
+  font-size: 14px;
+  font-weight: 600;
+}
+@keyframes mobile-account-backdrop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mobile-account-sheet-in { from { opacity: .8; transform: translateY(35px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Notifications use a simple title and unread summary above the full list. */
+.notifications-drawer__header {
+  align-items: center;
+}
+.notifications-drawer__eyebrow { display: none; }
+.notifications-drawer__heading { flex: 1; }
+.notifications-drawer__heading h2 {
+  margin: 0 0 6px;
+  color: #f7f7f7;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
+.notifications-drawer__heading p {
+  margin: 0;
+  color: #929292;
+  font-size: 12px;
+}
+.notifications-drawer__back {
+  display: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #eee;
+}
+.notifications-drawer__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid #292929;
+  border-radius: 50%;
+  background: #151515;
+  color: #eee;
+}
+@media (min-width: 561px) {
+  .mobile-account-trigger, .mobile-account-layer { display: none !important; }
+}
+@media (max-width: 560px) {
+  .profile-menu, .header-actions > .notifications-trigger { display: none !important; }
+  .mobile-account-trigger {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #292929;
+    border-radius: 50%;
+    background: #101010;
+    color: #f4f4f4;
+  }
+  .notifications-layer {
+    z-index: 510;
+    background: #000;
+    animation: notifications-backdrop-in .18s ease both;
+  }
+  .notifications-drawer {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    box-shadow: none;
+    animation: notifications-mobile-in .28s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .notifications-drawer__header {
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    gap: 8px;
+    min-height: 82px;
+    padding: calc(12px + env(safe-area-inset-top)) 18px 14px;
+    border-bottom: 1px solid #222;
+    background: #000;
+  }
+  .notifications-drawer__back { display: grid; }
+  .notifications-drawer__heading { text-align: center; }
+  .notifications-drawer__heading h2 { margin: 0 0 4px; font-size: 18px; }
+  .notifications-drawer__heading p { font-size: 11px; }
+  .notifications-drawer__mark { width: 36px; height: 36px; }
+  .notifications-list { padding: 8px 18px calc(22px + env(safe-area-inset-bottom)); }
+  .notification-card { gap: 14px; padding: 19px 4px; border-radius: 0; }
+  .notification-card__icon { width: 44px; height: 44px; border-radius: 50%; }
+  .notification-card h3 { font-size: 14px; }
+  .notification-card p { font-size: 13px; line-height: 1.55; }
+  .notification-card time { font-size: 11px; }
+  .notifications-drawer__footer { display: none; }
+  .app-shell--immersive-mobile .app-header-shell,
+  .app-shell--immersive-mobile .mobile-greeting,
+  .app-shell--immersive-mobile .mobile-navigation,
+  .app-shell--immersive-mobile .app-footer { display: none !important; }
+  .app-shell--immersive-mobile .app-main { padding-top: 0; }
+  .app-shell--immersive-mobile { padding-bottom: 0 !important; }
+  .app-shell--immersive-mobile .documents-page {
+    width: 100%;
+    min-height: 100dvh;
+    padding: calc(24px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+  }
+  .app-shell--immersive-mobile .profile-page {
+    min-height: 100dvh;
+    padding-top: calc(24px + env(safe-area-inset-top));
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+}
+@keyframes notifications-mobile-in { from { opacity: .8; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-account-layer, .mobile-account-sheet, .notifications-drawer { animation: none !important; }
+}
