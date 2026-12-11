@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bell, CheckCheck, ArrowLeft, CalendarDays, FileText, Info } from 'lucide-react'
+import { Bell, ArrowLeft, CalendarDays, FileText, Info } from 'lucide-react'
 
 type NotificationItem = {
   id: number
@@ -64,10 +64,6 @@ export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName
     }
   }, [isOpen])
 
-  const markAllAsRead = () => {
-    setNotifications((items) => items.map((item) => ({ ...item, unread: false })))
-  }
-
   return (
     <>
       <button
@@ -94,11 +90,7 @@ export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName
                 <h2 id="notifications-title">Notificações</h2>
                 <p>{unreadCount ? `Você tem ${unreadCount} novidades` : 'Você está em dia por aqui.'}</p>
               </div>
-              {unreadCount > 0 && (
-                <button className="notifications-drawer__mark" type="button" aria-label="Marcar todas como lidas" onClick={markAllAsRead}>
-                  <CheckCheck size={18} />
-                </button>
-              )}
+              <span aria-hidden="true" />
             </header>
 
             <div className="notifications-list">
