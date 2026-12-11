@@ -8,13 +8,11 @@ export function MobileAccountMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
-  const touchStartY = useRef<number | null>(null)
+  const pointerStart = useRef<{ y: number; time: number; pointerId: number } | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
   const dragOffsetRef = useRef(0)
   const [isClosing, setIsClosing] = useState(false)
   const [originPath, setOriginPath] = useState(location.pathname)
-  const touchStartTime = useRef<number>(0)
-  const lastTouch = useRef<{ y: number; time: number } | null>(null)
   const [isDragging, setIsDragging] = useState(false)
 
   useEffect(() => {
@@ -41,41 +39,47 @@ export function MobileAccountMenu() {
     }, 260)
   }
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLElement>) => {
-    touchStartY.current = event.touches[0]?.clientY ?? null
-    touchStartTime.current = Date.now()
-    lastTouch.current = { y: event.touches[0]?.clientY ?? 0, time: Date.now() }
+  const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    if (!event.isPrimary || event.button !== 0) return
+    pointerStart.current = { y: event.clientY, time: performance.now(), pointerId: event.pointerId }
+    event.currentTarget.setPointerCapture(event.pointerId)
     dragOffsetRef.current = 0
     setDragOffset(0)
     setIsDragging(true)
   }
 
-  const handleTouchMove = (event: React.TouchEvent<HTMLElement>) => {
-    if (touchStartY.current === null) return
-    const delta = event.touches[0].clientY - touchStartY.current
-    const nextOffset = Math.max(0, Math.min(delta, 520))
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (!pointerStart.current || pointerStart.current.pointerId !== event.pointerId) return
+    const delta = event.clientY - pointerStart.current.y
+    const nextOffset = Math.max(0, Math.min(delta, 600))
     dragOffsetRef.current = nextOffset
     setDragOffset(nextOffset)
-    lastTouch.current = { y: event.touches[0].clientY, time: Date.now() }
   }
 
-  const handleTouchEnd = () => {
-    const last = lastTouch.current
-    const elapsed = last ? Math.max(1, last.time - touchStartTime.current) : 1
-    const velocity = last ? Math.max(0, (last.y - (touchStartY.current ?? last.y)) / elapsed) : 0
-    const shouldClose = dragOffsetRef.current > 160 || (dragOffsetRef.current > 45 && velocity > 1.15)
+  const handlePointerEnd = (event: React.PointerEvent<HTMLElement>) => {
+    const start = pointerStart.current
+    if (!start || start.pointerId !== event.pointerId) return
+    const elapsed = Math.max(1, performance.now() - start.time)
+    const velocity = Math.max(0, (event.clientY - start.y) / elapsed)
+    const shouldClose = dragOffsetRef.current > 135 || (dragOffsetRef.current > 35 && velocity > 0.85)
+    pointerStart.current = null
     setIsDragging(false)
     if (shouldClose) closeSheet()
     else {
       dragOffsetRef.current = 0
       setDragOffset(0)
     }
-    touchStartY.current = null
-    lastTouch.current = null
+  }
+
+  const handlePointerCancel = () => {
+    pointerStart.current = null
+    setIsDragging(false)
+    dragOffsetRef.current = 0
+    setDragOffset(0)
   }
 
   const openPage = (path: string) => {
-    navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath } })
+    navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath, backgroundLocation: location } })
   }
 
   return (
@@ -89,7 +93,7 @@ export function MobileAccountMenu() {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
           <section className={`mobile-account-sheet${isClosing ? " is-closing" : ""}${isDragging ? " is-dragging" : ""}`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: `translateY(${dragOffset}px)` }}>
-            <header className="mobile-account-sheet__header" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
+            <header className="mobile-account-sheet__header" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerCancel}>
               <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={closeSheet}>
                 <X size={25} />
               </button>
