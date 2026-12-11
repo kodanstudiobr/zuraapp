@@ -2116,29 +2116,38 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     transform: translateY(100%) !important;
   }
   .mobile-account-sheet__header {
+    min-height: 190px;
     margin-top: 10px;
-    padding-top: 38px;
+    padding-top: 112px;
   }
   .mobile-account-sheet__close {
     top: 0;
     left: -2px;
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid #343434;
-    border-radius: 50%;
-    background: #171717;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: #f4f4f4;
   }
   .mobile-account-card--logout {
+    display: grid;
+    place-items: center;
+    align-self: flex-start;
+    width: 58px;
+    min-height: 58px;
     margin-top: 9px;
-    border-color: rgb(185 75 75 / 28%);
-    background: rgb(130 37 37 / 22%);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #222;
     color: #e9a0a0;
   }
-  .mobile-account-card--logout .mobile-account-card__icon {
-    background: rgb(150 48 48 / 28%);
+  .mobile-account-card--logout svg {
     color: #e9a0a0;
+    stroke-width: 2;
   }
 }
