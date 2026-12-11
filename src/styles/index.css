@@ -1696,7 +1696,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   color: #eee;
 }
 .notifications-drawer__mark {
-  display: grid;
+  display: none;
   place-items: center;
   width: 38px;
   height: 38px;
@@ -1748,7 +1748,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .notifications-drawer__heading { text-align: center; }
   .notifications-drawer__heading h2 { margin: 0 0 4px; font-size: 18px; }
   .notifications-drawer__heading p { font-size: 11px; }
-  .notifications-drawer__mark { width: 36px; height: 36px; }
+  .notifications-drawer__mark { display: grid; width: 36px; height: 36px; }
   .notifications-list { padding: 8px 18px calc(22px + env(safe-area-inset-bottom)); }
   .notification-card { gap: 14px; padding: 19px 4px; border-radius: 0; }
   .notification-card__icon { width: 44px; height: 44px; border-radius: 50%; }
