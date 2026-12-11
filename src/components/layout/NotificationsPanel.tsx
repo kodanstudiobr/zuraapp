@@ -45,7 +45,7 @@ const notificationIcons = {
 
 export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName?: string }) {
   const [isOpen, setIsOpen] = useState(false)
-  const [notifications, setNotifications] = useState(initialNotifications)
+  const notifications = initialNotifications
   const unreadCount = notifications.filter((item) => item.unread).length
 
   useEffect(() => {
