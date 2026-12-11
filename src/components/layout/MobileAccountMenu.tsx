@@ -9,6 +9,9 @@ export function MobileAccountMenu() {
   const location = useLocation()
   const touchStartY = useRef<number | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
+  const [isClosing, setIsClosing] = useState(false)
+  const [originPath, setOriginPath] = useState(location.pathname)
+  const touchStartTime = useRef<number>(0)
 
   useEffect(() => {
     if (location.state?.openAccountMenu) {
@@ -31,8 +34,18 @@ export function MobileAccountMenu() {
     }
   }, [isOpen])
 
+  const closeSheet = () => {
+    setIsClosing(true)
+    window.setTimeout(() => {
+      setIsOpen(false)
+      setIsClosing(false)
+      setDragOffset(0)
+    }, 260)
+  }
+
   const handleTouchStart = (event: React.TouchEvent<HTMLElement>) => {
     touchStartY.current = event.touches[0]?.clientY ?? null
+    touchStartTime.current = Date.now()
   }
 
   const handleTouchMove = (event: React.TouchEvent<HTMLElement>) => {
@@ -42,29 +55,30 @@ export function MobileAccountMenu() {
   }
 
   const handleTouchEnd = () => {
-    if (dragOffset > 100) setIsOpen(false)
-    setDragOffset(0)
+    const elapsed = Math.max(1, Date.now() - touchStartTime.current)
+    const velocity = dragOffset / elapsed
+    if (dragOffset > 120 || velocity > 0.65) closeSheet()
+    else setDragOffset(0)
     touchStartY.current = null
   }
 
   const openPage = (path: string) => {
-    setIsOpen(false)
-    navigate(path, { state: { fromAccountMenu: true } })
+    navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath } })
   }
 
   return (
     <>
-      <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => setIsOpen(true)}>
+      <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { setOriginPath(location.pathname); setIsClosing(false); setIsOpen(true) }}>
         <UserRound size={20} />
       </button>
 
-      {isOpen && (
+      {isOpen && location.pathname === originPath && (
         <div className="mobile-account-layer" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
-          <section className="mobile-account-sheet" role="dialog" aria-modal="true" aria-label="Menu da conta" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{ transform: `translateY(${dragOffset}px)` }}>
+          <section className={`mobile-account-sheet${isClosing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Menu da conta" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} style={{ transform: `translateY(${dragOffset}px)` }}>
             <header className="mobile-account-sheet__header">
-              <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={() => setIsOpen(false)}>
+              <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={closeSheet}>
                 <X size={25} />
               </button>
               <div className="mobile-account-sheet__identity">
@@ -85,7 +99,7 @@ export function MobileAccountMenu() {
               </button>
             </div>
 
-            <button type="button" className="mobile-account-sheet__logout" onClick={() => setIsOpen(false)}>
+            <button type="button" className="mobile-account-card mobile-account-card--logout" onClick={closeSheet}>
               <LogOut size={18} /> Sair
             </button>
           </section>
