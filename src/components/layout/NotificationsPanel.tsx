@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Bell, ArrowLeft, CalendarDays, FileText, Info } from 'lucide-react'
 
 type NotificationItem = {
@@ -77,7 +78,7 @@ export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName
         {unreadCount > 0 && <span className="notification-indicator" />}
       </button>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div className="notifications-layer" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
@@ -113,7 +114,8 @@ export function NotificationsPanel({ triggerClassName = '' }: { triggerClassName
             </div>
             <footer className="notifications-drawer__footer">As notificações importantes aparecem aqui.</footer>
           </aside>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )
