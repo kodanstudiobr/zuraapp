@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { exerciseCourses } from '../data/exerciseCourses'
-import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
 
 const exercises = [
   { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue' },
@@ -22,6 +22,12 @@ const materials = [
 
 export function HomePage() {
   const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
+  const [libraryQuery, setLibraryQuery] = useState('')
+  const normalizedLibraryQuery = libraryQuery.trim().toLocaleLowerCase('pt-BR')
+  const filteredExercises = exercises
+    .map((exercise, index) => ({ ...exercise, slug: exerciseCourses[index]?.slug }))
+    .filter((exercise) => exercise.title.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery))
+  const filteredMaterials = materials.filter((material) => material.title.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery))
   const [activeExercise, setActiveExercise] = useState(0)
   const [maxExerciseIndex, setMaxExerciseIndex] = useState(exercises.length - 1)
   const [exerciseStep, setExerciseStep] = useState(267)
@@ -111,6 +117,58 @@ export function HomePage() {
             <span className="video-duration">VÍDEO</span>
           </div>
         </div>
+      </section>
+
+      <section className="library-search" aria-label="Buscar na biblioteca">
+        <label className="library-search__field">
+          <Search size={19} aria-hidden="true" />
+          <input
+            type="search"
+            value={libraryQuery}
+            onChange={(event) => setLibraryQuery(event.target.value)}
+            placeholder="Buscar exercícios ou materiais..."
+            aria-label="Buscar exercícios ou materiais"
+          />
+          {libraryQuery && (
+            <button type="button" aria-label="Limpar busca" onClick={() => setLibraryQuery('')}>
+              <X size={17} />
+            </button>
+          )}
+        </label>
+        {normalizedLibraryQuery && (
+          <div className="library-search__results" role="region" aria-live="polite" aria-label="Resultados da busca">
+            <div className="library-search__results-heading">
+              <strong>Resultados da busca</strong>
+              <span>{filteredExercises.length + filteredMaterials.length} encontrados</span>
+            </div>
+            {filteredExercises.length === 0 && filteredMaterials.length === 0 ? (
+              <p className="library-search__empty">Nenhum exercício ou material encontrado com esse nome.</p>
+            ) : (
+              <div className="library-search__list">
+                {filteredExercises.map((exercise) => (
+                  <Link className="library-search__item" key={exercise.title} to={exercise.slug ? `/exercicios/${exercise.slug}` : '/'} onClick={() => setLibraryQuery('')}>
+                    <span className="library-search__item-icon"><Search size={17} /></span>
+                    <span className="library-search__item-copy">
+                      <strong>{exercise.title}</strong>
+                      <small>Exercício · {exercise.category}</small>
+                    </span>
+                    <ArrowRight size={17} />
+                  </Link>
+                ))}
+                {filteredMaterials.map((material) => (
+                  <button className="library-search__item" key={material.title} type="button" onClick={() => { setSelectedMaterial(material); setLibraryQuery('') }}>
+                    <span className="library-search__item-icon"><Search size={17} /></span>
+                    <span className="library-search__item-copy">
+                      <strong>{material.title}</strong>
+                      <small>Material auxiliar · {material.detail}</small>
+                    </span>
+                    <ArrowRight size={17} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       <section className="content-section" id="exercicios">
