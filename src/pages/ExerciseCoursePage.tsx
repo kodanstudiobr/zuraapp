@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock3, Play, Video } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock3, Play, Video } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
 
 export function ExerciseCoursePage() {
@@ -8,11 +8,9 @@ export function ExerciseCoursePage() {
   const course = exerciseCourses.find((item) => item.slug === slug)
   const allLessons = useMemo(() => course?.modules.flatMap((module) => module.lessons) ?? [], [course])
   const [activeLessonId, setActiveLessonId] = useState(allLessons[0]?.id ?? '')
-  const [completedLessons, setCompletedLessons] = useState<string[]>([])
 
   useEffect(() => {
     setActiveLessonId(allLessons[0]?.id ?? '')
-    setCompletedLessons([])
   }, [slug])
 
   useEffect(() => {
@@ -31,8 +29,6 @@ export function ExerciseCoursePage() {
 
   const activeIndex = allLessons.findIndex((lesson) => lesson.id === activeLessonId)
   const activeLesson = allLessons[Math.max(0, activeIndex)]
-  const progress = allLessons.length ? Math.round((completedLessons.length / allLessons.length) * 100) : 0
-  const toggleCompleted = () => setCompletedLessons((current) => current.includes(activeLesson.id) ? current.filter((id) => id !== activeLesson.id) : [...current, activeLesson.id])
   const selectLesson = (lessonId: string) => {
     setActiveLessonId(lessonId)
   }
@@ -48,12 +44,13 @@ export function ExerciseCoursePage() {
         <section className="course-main">
           <div className="course-player">
             <div className="course-player__visual">
-              <div className="course-player__visual-content">
-                <span className="course-player__eyebrow"><Video size={14} /> {course.category}</span>
-                <span className="course-player__play"><Play size={25} fill="currentColor" /></span>
-                <strong>Vídeo da aula</strong>
-                <p>O profissional poderá adicionar o vídeo desta atividade aqui.</p>
-              </div>
+              <iframe
+                src="https://www.youtube.com/embed/RzdsqRHX8Ds"
+                title={`Vídeo de exemplo: ${activeLesson.title}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
           </div>
 
@@ -67,10 +64,6 @@ export function ExerciseCoursePage() {
           </div>
 
           <div className="course-lesson-actions">
-            <button className={completedLessons.includes(activeLesson.id) ? 'course-complete-button is-complete' : 'course-complete-button'} type="button" onClick={toggleCompleted}>
-              {completedLessons.includes(activeLesson.id) ? <Check size={15} /> : <Circle size={15} />}
-              {completedLessons.includes(activeLesson.id) ? 'Concluída' : 'Marcar como concluída'}
-            </button>
             <div className="course-prev-next">
               <button type="button" onClick={() => goToLesson(-1)} disabled={activeIndex <= 0}><ChevronLeft size={15} /> Anterior</button>
               <button type="button" onClick={() => goToLesson(1)} disabled={activeIndex >= allLessons.length - 1}>Próxima <ChevronRight size={15} /></button>
@@ -82,15 +75,12 @@ export function ExerciseCoursePage() {
           <div className="course-sidebar__header">
             <div>
               <h2>{course.title}</h2>
-              <p>{allLessons.length} vídeos · {progress}% concluído</p>
+              <p>{allLessons.length} vídeos disponíveis</p>
             </div>
-            <span className="course-sidebar__progress-label">{progress}%</span>
           </div>
-          <div className="course-progress"><span style={{ width: progress + '%' }} /></div>
           <div className="course-video-list">
             {course.modules.flatMap((module) => module.lessons).map((lesson, lessonIndex) => {
               const isActive = activeLesson.id === lesson.id
-              const isDone = completedLessons.includes(lesson.id)
               return (
                 <button className={isActive ? 'course-video-item is-active' : 'course-video-item'} type="button" key={lesson.id} onClick={() => {
                   selectLesson(lesson.id)
@@ -101,10 +91,9 @@ export function ExerciseCoursePage() {
                   </span>
                   <span className="course-video-item__content">
                     <strong>{lesson.title}</strong>
-                    <small><Clock3 size={11} /> {lesson.duration}{isDone ? ' · Concluído' : ''}</small>
+                    <small><Clock3 size={11} /> {lesson.duration}</small>
                   </span>
                   {isActive && <span className="course-video-item__active" />}
-                  {isDone && <CheckCircle2 className="course-video-item__done" size={15} />}
                 </button>
               )
             })}
