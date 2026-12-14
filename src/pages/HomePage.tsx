@@ -116,7 +116,6 @@ export function HomePage() {
       <section className="content-section" id="exercicios">
         <div className="section-heading section-heading--row">
           <div>
-            <span className="section-kicker">NO SEU RITMO</span>
             <h2 id="exercicios-titulo">Exercícios</h2>
             <p>Atividades selecionadas para você.</p>
           </div>
@@ -174,7 +173,6 @@ export function HomePage() {
       <section className="content-section materials-section" id="materiais">
         <div className="section-heading section-heading--row">
           <div>
-            <span className="section-kicker">PARA CONSULTAR QUANDO QUISER</span>
             <h2>Material auxiliar</h2>
             <p>Informações e orientações para ter sempre por perto.</p>
           </div>
