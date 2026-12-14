@@ -86,6 +86,7 @@ export function ExerciseCoursePage() {
                   selectLesson(lesson.id)
                 }}>
                   <span className="course-video-item__thumb">
+                    <img src="https://img.youtube.com/vi/RzdsqRHX8Ds/hqdefault.jpg" alt="" loading="lazy" />
                     <span className="course-video-item__thumb-play"><Play size={13} fill="currentColor" /></span>
                     <small>{String(lessonIndex + 1).padStart(2, '0')}</small>
                   </span>
