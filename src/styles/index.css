@@ -2014,7 +2014,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .mobile-account-sheet {
     padding: 8px 22px calc(18px + env(safe-area-inset-bottom));
-    min-height: min(74dvh, 680px);
+    min-height: min(90dvh, 820px);
+    max-height: 96dvh;
     border-top: 0;
     border-radius: 26px 26px 0 0;
   }
