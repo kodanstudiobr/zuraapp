@@ -26,10 +26,12 @@ export function HomePage() {
   const normalizedLibraryQuery = libraryQuery.trim().toLocaleLowerCase('pt-BR')
   const filteredExercises = exercises
     .map((exercise, index) => ({ ...exercise, slug: exerciseCourses[index]?.slug }))
-    .filter((exercise) => exercise.title.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery))
-  const filteredMaterials = materials.filter((material) => material.title.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery))
+    .filter((exercise) => !normalizedLibraryQuery || `${exercise.title} ${exercise.category}`.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery))
+  const filteredMaterials = materials.filter((material) =>
+    !normalizedLibraryQuery || `${material.title} ${material.detail}`.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery),
+  )
   const [activeExercise, setActiveExercise] = useState(0)
-  const [maxExerciseIndex, setMaxExerciseIndex] = useState(exercises.length - 1)
+  const [maxExerciseIndex, setMaxExerciseIndex] = useState(0)
   const [exerciseStep, setExerciseStep] = useState(267)
   const [maxExerciseOffset, setMaxExerciseOffset] = useState(0)
   const exerciseViewportRef = useRef<HTMLDivElement>(null)
@@ -57,14 +59,19 @@ export function HomePage() {
     const observer = new ResizeObserver(updateCarouselLimit)
     observer.observe(viewport)
     return () => observer.disconnect()
-  }, [])
+  }, [filteredExercises.length])
 
   useEffect(() => {
+    setActiveExercise(0)
+  }, [normalizedLibraryQuery])
+
+  useEffect(() => {
+    if (normalizedLibraryQuery) return
     const carouselTimer = window.setInterval(() => {
       setActiveExercise((current) => current >= maxExerciseIndex ? 0 : current + 1)
     }, 5500)
     return () => window.clearInterval(carouselTimer)
-  }, [activeExercise, maxExerciseIndex])
+  }, [activeExercise, maxExerciseIndex, normalizedLibraryQuery])
 
   useEffect(() => {
     if (!selectedMaterial) return
@@ -138,7 +145,7 @@ export function HomePage() {
         {normalizedLibraryQuery && (
           <div className="library-search__results" role="region" aria-live="polite" aria-label="Resultados da busca">
             <div className="library-search__results-heading">
-              <strong>Resultados da busca</strong>
+              <strong>Resultados para “{libraryQuery.trim()}”</strong>
               <span>{filteredExercises.length + filteredMaterials.length} encontrados</span>
             </div>
             {filteredExercises.length === 0 && filteredMaterials.length === 0 ? (
@@ -184,11 +191,11 @@ export function HomePage() {
               className="exercise-carousel__track"
               style={{ transform: `translateX(-${Math.min(activeExercise * exerciseStep, maxExerciseOffset)}px)` }}
             >
-              {exercises.map((exercise, index) => (
+              {filteredExercises.map((exercise, index) => (
                 <Link
                   className="exercise-card exercise-card--clickable"
                   key={exercise.title}
-                  to={`/exercicios/${exerciseCourses[index].slug}`}
+                  to={`/exercicios/${exercise.slug}`}
                   aria-label={`Abrir trilha: ${exercise.title}`}
                 >
                   <div className={`exercise-card__cover ${exercise.tone}`}>
@@ -203,6 +210,9 @@ export function HomePage() {
               ))}
             </div>
           </div>
+          {filteredExercises.length === 0 && normalizedLibraryQuery ? (
+            <p className="library-search__empty">Nenhum exercício corresponde à sua busca.</p>
+          ) : (
           <div className="exercise-carousel__controls">
             <button className="exercise-carousel__arrow" type="button" aria-label="Exercícios anteriores" disabled={activeExercise === 0}
               onClick={() => setActiveExercise((current) => Math.max(0, current - 1))}>
@@ -225,6 +235,7 @@ export function HomePage() {
               <ChevronRight size={18} />
             </button>
           </div>
+          )}
         </div>
       </section>
 
@@ -236,7 +247,7 @@ export function HomePage() {
           </div>
         </div>
         <div className="material-grid">
-          {materials.map((material) => (
+          {filteredMaterials.map((material) => (
             <button className="material-card material-card--button" key={material.title} type="button" onClick={() => setSelectedMaterial(material)}>
               <div className={`material-card__cover ${material.tone}`}>
                 <span className="material-card__brand">ZURA <span>•</span> MATERIAL DE APOIO</span>
@@ -249,6 +260,7 @@ export function HomePage() {
               </div>
             </button>
           ))}
+          {filteredMaterials.length === 0 && normalizedLibraryQuery && <p className="library-search__empty">Nenhum material corresponde à sua busca.</p>}
         </div>
       </section>
 
