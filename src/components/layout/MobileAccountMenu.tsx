@@ -40,6 +40,7 @@ export function MobileAccountMenu() {
   }
 
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return
     if (!event.isPrimary || event.button !== 0) return
     pointerStart.current = { y: event.clientY, time: performance.now(), pointerId: event.pointerId }
     event.currentTarget.setPointerCapture(event.pointerId)
