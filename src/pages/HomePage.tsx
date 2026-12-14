@@ -191,7 +191,7 @@ export function HomePage() {
               className="exercise-carousel__track"
               style={{ transform: `translateX(-${Math.min(activeExercise * exerciseStep, maxExerciseOffset)}px)` }}
             >
-              {filteredExercises.map((exercise, index) => (
+              {filteredExercises.map((exercise) => (
                 <Link
                   className="exercise-card exercise-card--clickable"
                   key={exercise.title}
