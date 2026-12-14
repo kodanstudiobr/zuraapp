@@ -142,40 +142,7 @@ export function HomePage() {
             </button>
           )}
         </label>
-        {normalizedLibraryQuery && (
-          <div className="library-search__results" role="region" aria-live="polite" aria-label="Resultados da busca">
-            <div className="library-search__results-heading">
-              <strong>Resultados para “{libraryQuery.trim()}”</strong>
-              <span>{filteredExercises.length + filteredMaterials.length} encontrados</span>
-            </div>
-            {filteredExercises.length === 0 && filteredMaterials.length === 0 ? (
-              <p className="library-search__empty">Nenhum exercício ou material encontrado com esse nome.</p>
-            ) : (
-              <div className="library-search__list">
-                {filteredExercises.map((exercise) => (
-                  <Link className="library-search__item" key={exercise.title} to={exercise.slug ? `/exercicios/${exercise.slug}` : '/'} onClick={() => setLibraryQuery('')}>
-                    <span className="library-search__item-icon"><Search size={17} /></span>
-                    <span className="library-search__item-copy">
-                      <strong>{exercise.title}</strong>
-                      <small>Exercício · {exercise.category}</small>
-                    </span>
-                    <ArrowRight size={17} />
-                  </Link>
-                ))}
-                {filteredMaterials.map((material) => (
-                  <button className="library-search__item" key={material.title} type="button" onClick={() => { setSelectedMaterial(material); setLibraryQuery('') }}>
-                    <span className="library-search__item-icon"><Search size={17} /></span>
-                    <span className="library-search__item-copy">
-                      <strong>{material.title}</strong>
-                      <small>Material auxiliar · {material.detail}</small>
-                    </span>
-                    <ArrowRight size={17} />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+
       </section>
 
       <section className="content-section" id="exercicios">
