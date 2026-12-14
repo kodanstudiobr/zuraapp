@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ChevronLeft, ChevronRight, Clock3, Play, Video } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock3, Play } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
 
 export function ExerciseCoursePage() {
