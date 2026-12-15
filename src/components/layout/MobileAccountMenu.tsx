@@ -86,7 +86,7 @@ export function MobileAccountMenu() {
   return (
     <>
       <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { setOriginPath(location.pathname); setIsClosing(false); setIsOpen(true) }}>
-        <UserRound size={20} />
+        <img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" />
       </button>
 
       {isOpen && createPortal(
@@ -99,7 +99,7 @@ export function MobileAccountMenu() {
                 <X size={25} />
               </button>
               <div className="mobile-account-sheet__identity">
-                <span className="mobile-account-sheet__avatar"><UserRound size={22} /></span>
+                <span className="mobile-account-sheet__avatar"><img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" /></span>
                 <strong>Marina</strong>
               </div>
               <NotificationsPanel triggerClassName="mobile-account-sheet__bell" />
