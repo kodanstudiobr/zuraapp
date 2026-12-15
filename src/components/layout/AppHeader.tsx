@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, UserRound } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 import { MobileAccountMenu } from './MobileAccountMenu'
 
@@ -110,7 +110,7 @@ export function AppHeader() {
                 aria-haspopup="menu"
                 onClick={() => setProfileOpen((open) => !open)}
               >
-                <UserRound className="profile-button__user" size={18} />
+                <img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" />
                 <span className="profile-name">Marina</span>
                 <ChevronDown className={profileOpen ? 'profile-button__chevron is-open' : 'profile-button__chevron'} size={14} />
               </button>
