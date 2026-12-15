@@ -2415,3 +2415,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .library-search__item { min-height: 62px; }
 }
+
+
+/* Temporary profile photo for the Zura demo account. */
+.profile-avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile-button .profile-avatar-image { width: 28px; height: 28px; }
+.mobile-account-trigger { overflow: hidden; padding: 0; }
+.mobile-account-sheet__avatar { overflow: hidden; padding: 0; }
