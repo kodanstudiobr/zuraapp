@@ -2053,6 +2053,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     width: 40px;
     height: 40px;
   }
+  .mobile-account-sheet__user-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+  }
+  .mobile-account-sheet__user-copy strong {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .mobile-account-sheet__email {
+    color: #929292;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
   .mobile-account-sheet__header > strong { flex: initial; }
   .mobile-account-sheet__bell {
     grid-column: 2;
