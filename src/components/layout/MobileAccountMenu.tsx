@@ -100,7 +100,7 @@ export function MobileAccountMenu() {
               </button>
               <div className="mobile-account-sheet__identity">
                 <span className="mobile-account-sheet__avatar"><img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" /></span>
-                <strong>Marina</strong>
+                <span className="mobile-account-sheet__user-copy"><strong>Marina</strong><span className="mobile-account-sheet__email">usuario@email.com</span></span>
               </div>
               <NotificationsPanel triggerClassName="mobile-account-sheet__bell" />
             </header>
