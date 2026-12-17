@@ -1,10 +1,10 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowRight, BookOpen, CalendarDays,
-  Check, CheckCircle2, Clock3, Download, FileText, Filter, Mail, MapPin, Phone,
+  Activity, ArrowUpDown, ArrowRight, BookOpen, CalendarDays,
+  Check, CheckCircle2, Download, FileText, Filter, Mail, Phone,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
-  ClipboardList, FolderOpen, FileCheck2, BadgeCheck, CircleAlert
+  FolderOpen, FileCheck2, BadgeCheck, CircleAlert
 } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
 
@@ -56,7 +56,7 @@ function downloadExample(title: string, body: string) {
   URL.revokeObjectURL(url)
 }
 
-function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: React.ReactNode }) {
+function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: ReactNode }) {
   return (
     <header className="pro-page-heading">
       <div>
@@ -281,7 +281,7 @@ export function ProfessionalExercisesPage() {
     <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar exercício..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label><label className="pro-select"><Video size={16} /><select value={type} onChange={(event) => setType(event.target.value)}><option>Todos</option><option>Vídeo</option></select></label></section>
     <div className="pro-result-count">{filtered.length} exercício(s) disponível(is)</div>
     <section className="pro-library-grid">
-      {filtered.map((item, index) => <button className="pro-exercise-card" type="button" key={item.slug} onClick={() => setSelected(item)}>
+      {filtered.map((item) => <button className="pro-exercise-card" type="button" key={item.slug} onClick={() => setSelected(item)}>
         <div className={'pro-exercise-cover ' + item.tone}><span className="pro-exercise-cover__brand">ZURA · BIBLIOTECA</span><span className="pro-exercise-cover__title">{item.title}</span><span className="pro-exercise-cover__type"><Video size={13} /> Vídeo demonstrativo</span></div>
         <div className="pro-exercise-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><span className="pro-text-link">Visualizar exercício <ArrowRight size={14} /></span></div>
       </button>)}
@@ -302,7 +302,7 @@ export function ProfessionalMaterialsPage() {
     <PageHeading eyebrow="BIBLIOTECA ZURA" title="Materiais de apoio" description="Acesse conteúdos e materiais disponibilizados pelo Zura para apoiar sua prática profissional." />
     <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar material..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label></section>
     <div className="pro-result-count">{filtered.length} material(is) encontrado(s)</div>
-    <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><div className="pro-material-meta"><span>{item.date}</span><span>{item.size} · {item.pages} páginas</span></div><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar</button></div></div></article>)}</section>
+    <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><div className="pro-material-meta"><span>{item.date}</span><span>{item.size} · {item.pages} páginas</span></div><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar exemplo</button></div></div></article>)}</section>
     {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-material-title"><header className="pro-modal__header"><div><span className="section-kicker">MATERIAL DE APOIO · EXEMPLO</span><h2 id="pro-material-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Prévia demonstrativa · PDF real será conectado posteriormente</span></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, makeContent(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
   </main>
 }
