@@ -272,7 +272,7 @@ export function ProfessionalPatientsPage() {
         )}
       </section>
 
-      {formOpen && (
+      {formOpen && createPortal(
         (
 
         <div className="pro-modal-backdrop pro-patient-editor-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false) }}>
@@ -305,12 +305,11 @@ export function ProfessionalPatientsPage() {
             </form>
           </section>
         </div>
-      )}
         ),
         document.body,
       )}
 
-      {mobileActions && (
+      {mobileActions && createPortal(
         (
 
         <div className="pro-action-sheet-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileActions(null) }}>
@@ -322,12 +321,11 @@ export function ProfessionalPatientsPage() {
             <button className="pro-action-sheet__cancel" type="button" onClick={() => setMobileActions(null)}>Cancelar</button>
           </section>
         </div>
-      )}
         ),
         document.body,
       )}
 
-      {deleting && (
+      {deleting && createPortal(
         (
 
         <div className="pro-modal-backdrop pro-delete-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setDeleting(null) }}>
@@ -342,7 +340,6 @@ export function ProfessionalPatientsPage() {
             </div>
           </section>
         </div>
-      )}
         ),
         document.body,
       )}
