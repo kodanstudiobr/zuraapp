@@ -14,12 +14,15 @@ export function MobilePageHeader({ title, onBack }: MobilePageHeaderProps) {
     }
     navigate(-1)
   }
+
   return (
-    <header className="mobile-fullscreen-header">
-      <button type="button" aria-label="Voltar" onClick={onBack ?? returnToAccount}>
-        <ArrowLeft size={23} />
+    <header className="notifications-drawer__header mobile-fullscreen-header">
+      <button className="notifications-drawer__back" type="button" aria-label="Voltar" onClick={onBack ?? returnToAccount}>
+        <ArrowLeft size={22} />
       </button>
-      <h1>{title}</h1>
+      <div className="notifications-drawer__heading">
+        <h2>{title}</h2>
+      </div>
       <span aria-hidden="true" />
     </header>
   )
