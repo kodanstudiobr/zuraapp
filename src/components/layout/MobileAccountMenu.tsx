@@ -123,7 +123,7 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
                 <span className="mobile-account-sheet__avatar"><img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" /></span>
                 <span className="mobile-account-sheet__user-copy"><strong>{userName}</strong><span className="mobile-account-sheet__email">{userEmail || 'Conta autenticada'}</span></span>
               </div>
-              <NotificationsPanel triggerClassName="mobile-account-sheet__bell" />
+              <NotificationsPanel triggerClassName="mobile-account-sheet__bell" role={role} />
             </header>
 
             <div className="mobile-account-sheet__cards">
