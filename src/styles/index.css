@@ -3198,3 +3198,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .zura-confirm-modal__actions { flex-direction: column-reverse; }
   .zura-confirm-modal__actions button { width: 100%; }
 }
+
+
+.pro-patient-list-heading__desktop { width: calc(100% - 58px); grid-template-columns: minmax(0, 1fr) 100px 160px; gap: 14px; text-align: center; }
+.pro-patient-list-heading__desktop > :first-child { text-align: left; }
+.pro-patient-editor__mobile-back { display: none; }
+@media (max-width: 760px) {
+  .pro-patient-editor__desktop-close { display: none; }
+  .pro-patient-editor__mobile-back { display: block; }
+  .pro-patient-editor__close { width: 40px; height: 40px; border-radius: 12px; }
+}
