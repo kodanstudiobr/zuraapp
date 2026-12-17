@@ -1816,38 +1816,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     background: #555;
   }
 
-  /* Shared title/back layout matching the full-screen notifications view. */
-  .mobile-fullscreen-header {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 42px 1fr 42px;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    min-height: calc(62px + env(safe-area-inset-top));
-    margin: calc(-1 * (24px + env(safe-area-inset-top))) 0 18px;
-    padding: env(safe-area-inset-top) 18px 0;
-    border-bottom: 1px solid #222;
-    background: #000;
-  }
-  .mobile-fullscreen-header button {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 0;
-    background: transparent;
-    color: #f2f2f2;
-  }
-  .mobile-fullscreen-header h1 {
-    margin: 0;
-    color: #f4f4f4;
-    font-size: 18px;
-    font-weight: 600;
-    text-align: center;
-  }
+  /* Full-screen account destinations reuse the notifications header directly. */
+  .mobile-fullscreen-header { display: grid; }
 
   /* Documents become simple divider-separated rows, not cards. */
   .app-shell--immersive-mobile .documents-page {
@@ -2255,7 +2225,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     z-index: 2147483500;
     inset: 0;
     min-height: 100dvh;
-    padding-top: env(safe-area-inset-top);
+    padding-top: 0;
     background: #000;
   }
   .account-route-overlay .documents-page {
@@ -2265,9 +2235,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .account-route-overlay .profile-page {
     min-height: 100dvh;
     padding: 0 0 calc(28px + env(safe-area-inset-bottom));
-  }
-  .account-route-overlay .mobile-fullscreen-header {
-    margin-top: 0;
   }
 }
 @media (min-width: 561px) {
@@ -3141,7 +3108,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-patient-editor__header { position: sticky; top: 0; z-index: 2; align-items: center; margin: -2px -2px 0; padding: 6px 2px 16px; background: #0d0d0d; }
   .pro-patient-editor__header h2 { font-size: 21px; }
   .pro-patient-editor__form { gap: 17px; }
-  .pro-patient-editor__actions { position: sticky; bottom: -22px; z-index: 2; margin: auto -18px -22px; padding: 13px 18px max(14px, env(safe-area-inset-bottom)); background: #0d0d0d; border-top: 1px solid #292929; }
   .pro-patient-editor__actions button { flex: 1; }
   .pro-delete-backdrop { align-items: flex-end; padding: 0; }
   .pro-delete-modal { width: 100%; max-width: none; margin: 0; padding: 25px 20px max(24px, env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; }
@@ -3422,14 +3388,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     height: 100dvh;
     min-height: 100dvh;
     margin: 0;
-    padding: calc(24px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+    padding: 0 0 calc(28px + env(safe-area-inset-bottom));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     background: #000;
     -webkit-overflow-scrolling: touch;
   }
-  .pro-profile-page > .mobile-fullscreen-header { display: grid; }
+  .pro-profile-page > .mobile-fullscreen-header { display: grid; margin: 0; }
   .pro-profile-page > .pro-page-heading { display: none; }
   .pro-profile-page .pro-profile-card {
     margin: 0;
@@ -3537,12 +3503,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     -webkit-overflow-scrolling: touch;
   }
   .pro-patient-editor__actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    margin: 8px -20px 0;
-    padding: 13px 20px calc(14px + env(safe-area-inset-bottom));
-    background: #000;
+    position: static;
+    margin: 5px 0 0;
+    padding: 15px 0 0;
+    background: transparent;
     border-top: 1px solid #292929;
   }
   .pro-patient-editor__actions button { flex: 1; }
