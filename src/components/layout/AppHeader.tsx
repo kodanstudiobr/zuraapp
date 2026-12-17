@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 import { MobileAccountMenu } from './MobileAccountMenu'
 import { supabase } from '../../lib/supabase'
-import { confirmAndSignOut } from '../../lib/confirmAndSignOut'
+import { SignOutModal } from '../ui/SignOutModal'
 
 type AppHeaderProps = { role?: 'patient' | 'professional' }
 
@@ -23,6 +23,7 @@ const professionalLinks = [
 
 export function AppHeader({ role = 'patient' }: AppHeaderProps) {
   const [profileOpen, setProfileOpen] = useState(false)
+  const [logoutOpen, setLogoutOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [userName, setUserName] = useState(role === 'professional' ? 'Profissional' : 'Marina')
   const location = useLocation()
@@ -112,7 +113,7 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
 
   const handleLogout = () => {
     setProfileOpen(false)
-    void confirmAndSignOut(() => navigate('/', { replace: true }))
+    setLogoutOpen(true)
   }
 
   return (
@@ -167,6 +168,7 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
           </div>
         </header>
       </div>
+      <SignOutModal isOpen={logoutOpen} onCancel={() => setLogoutOpen(false)} onSignedOut={() => navigate('/', { replace: true })} />
       {(location.pathname === homePath) && (
         <div className="mobile-greeting" aria-label="Saudação">
           <div className="mobile-greeting__copy">
