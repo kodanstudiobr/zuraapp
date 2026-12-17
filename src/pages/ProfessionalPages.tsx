@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Activity, ArrowUpDown, ArrowRight, ChevronRight, BookOpen, CalendarDays,
-  Check, CheckCircle2, Download, FileText, Filter, Mail, Phone,
+  Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
 } from 'lucide-react'
