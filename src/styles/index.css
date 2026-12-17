@@ -2997,6 +2997,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-update time { display: none; }
   .pro-page-heading { gap: 15px; margin-bottom: 20px; }
   .pro-page-heading h1 { font-size: 28px; }
+  .pro-page-heading__action { align-self: flex-end; }
   .pro-page-heading p { font-size: 11px; }
   .pro-toolbar { gap: 8px; }
   .pro-patient-grid { grid-template-columns: 1fr; }
@@ -3232,7 +3233,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 }
 @media (max-width: 560px) {
   .app-shell { padding-bottom: 0 !important; }
-  .app-main { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .app-main { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
   .app-footer { display: none; }
   .app-shell--immersive-mobile .app-main { padding-bottom: 0; }
   .app-shell--immersive-mobile .documents-page,
@@ -3339,12 +3340,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     gap: 9px;
   }
   .pro-welcome__mobile-content h1 {
-    margin: 0;
-    color: #f7f7f7;
-    font-size: 27px;
-    font-weight: 600;
-    letter-spacing: -.8px;
-    line-height: 1.15;
+    margin: 7px 0 0;
+    color: #f5f5f5;
+    font-size: 18px;
+    font-weight: 550;
+    letter-spacing: -.5px;
+    line-height: 1.25;
   }
   .pro-welcome__mobile-content p {
     max-width: 360px;
@@ -3354,7 +3355,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     line-height: 1.65;
   }
   .pro-welcome__mobile-action {
-    align-self: stretch;
+    align-self: flex-start;
+    min-width: 150px;
     min-height: 46px;
     margin-top: 7px;
     border-radius: 12px;
@@ -3460,52 +3462,118 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
-/* Patient editor follows the same full-screen mobile header pattern as account details. */
-@media (max-width: 760px) {
-  .pro-patient-editor {
+/* User create/edit: the notifications screen pattern on mobile, centered modal on desktop. */
+@media (max-width: 560px) {
+  .pro-patient-editor-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 2147483600;
+    inset: 0;
+    width: 100vw;
     height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+    backdrop-filter: none;
+  }
+  .pro-patient-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
     max-height: 100dvh;
-    padding: calc(24px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    box-shadow: none;
   }
   .pro-patient-editor > .mobile-fullscreen-header {
-    display: grid;
-    margin: calc(-1 * (24px + env(safe-area-inset-top))) 0 18px;
-  }
-  .pro-patient-editor__header { display: none; }
-  .pro-patient-editor__form { padding: 0 18px; }
-}
-
-
-/* Keep the shared back/title header aligned on narrow tablet-sized screens too. */
-@media (min-width: 561px) and (max-width: 760px) {
-  .pro-patient-editor > .mobile-fullscreen-header {
+    position: relative;
+    top: auto;
+    z-index: 2;
     display: grid;
     grid-template-columns: 42px minmax(0, 1fr) 42px;
     align-items: center;
     gap: 8px;
     width: 100%;
-    min-height: 62px;
-    padding: 0 18px;
+    min-height: calc(66px + env(safe-area-inset-top));
+    margin: 0;
+    padding: calc(8px + env(safe-area-inset-top)) 18px 14px;
     border-bottom: 1px solid #222;
-    background: #0d0d0d;
+    background: #000;
   }
-  .pro-patient-editor > .mobile-fullscreen-header button {
+  .pro-patient-editor > .mobile-fullscreen-header .notifications-drawer__back {
     display: grid;
     place-items: center;
     width: 40px;
     height: 40px;
     border: 0;
     background: transparent;
-    color: #f2f2f2;
+    color: #eee;
   }
-  .pro-patient-editor > .mobile-fullscreen-header h1 {
+  .pro-patient-editor > .mobile-fullscreen-header .notifications-drawer__heading {
+    grid-column: 2;
+    text-align: center;
+  }
+  .pro-patient-editor > .mobile-fullscreen-header .notifications-drawer__heading h2 {
     margin: 0;
     color: #f4f4f4;
     font-size: 18px;
     font-weight: 600;
-    text-align: center;
   }
+  .pro-patient-editor__header { display: none; }
+  .pro-patient-editor__form {
+    flex: 1;
+    min-height: 0;
+    gap: 17px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+  .pro-patient-editor__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 8px -20px 0;
+    padding: 13px 20px calc(14px + env(safe-area-inset-bottom));
+    background: #000;
+    border-top: 1px solid #292929;
+  }
+  .pro-patient-editor__actions button { flex: 1; }
+}
+
+@media (min-width: 561px) {
+  .pro-patient-editor-backdrop {
+    display: grid;
+    position: fixed;
+    z-index: 1700;
+    inset: 0;
+    place-items: center;
+    padding: 22px;
+    background: rgb(0 0 0 / 78%);
+    backdrop-filter: blur(8px);
+  }
+  .pro-patient-editor {
+    display: flex;
+    width: min(620px, 100%);
+    height: auto;
+    min-height: 0;
+    max-height: min(88vh, 850px);
+    margin: 0;
+    padding: 22px;
+    overflow: auto;
+    border: 1px solid #393939;
+    border-radius: 18px;
+    background: #111;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 48%);
+  }
+  .pro-patient-editor > .mobile-fullscreen-header { display: none; }
+  .pro-patient-editor__header { display: flex; }
+  .pro-patient-editor__form { flex: initial; overflow: visible; padding: 0; }
 }
