@@ -3305,18 +3305,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     align-items: stretch;
     gap: 0;
   }
-  .pro-welcome__mobile-content p {
-    max-width: 360px;
-    margin: 0;
-    color: #a5a5a5;
-    font-size: 12px;
-    line-height: 1.65;
-  }
   .pro-welcome__mobile-action {
     align-self: flex-start;
     min-width: 150px;
     min-height: 46px;
-    margin-top: 7px;
+    margin-top: 0;
     border-radius: 12px;
     font-size: 12px;
   }
