@@ -5,7 +5,7 @@ import { AppFooter } from './AppFooter'
 
 export function AppShell() {
   const location = useLocation()
-  const immersivePage = location.pathname === '/documentos' || location.pathname === '/perfil'
+  const immersivePage = location.pathname === '/paciente/documentos' || location.pathname === '/paciente/perfil'
 
   return (
     <div className={`app-shell${immersivePage ? ' app-shell--immersive-mobile' : ''}`}>
