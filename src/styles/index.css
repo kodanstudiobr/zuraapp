@@ -3154,3 +3154,47 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-patient-row__mobile-arrow { width: 25px; }
   .pro-patient-editor__actions .pro-primary-button { min-width: 0; }
 }
+
+
+
+/* Branded sign-out confirmation */
+.zura-confirm-backdrop {
+  position: fixed; z-index: 300; inset: 0; display: grid; place-items: center;
+  padding: 22px; background: rgb(0 0 0 / 78%); backdrop-filter: blur(9px);
+  animation: zura-confirm-fade .16s ease-out;
+}
+@keyframes zura-confirm-fade { from { opacity: 0; } to { opacity: 1; } }
+.zura-confirm-modal {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  width: min(430px, 100%); padding: 30px 27px 22px; border: 1px solid #383838;
+  border-radius: 21px; background: linear-gradient(160deg, #191d1e, #101010 48%);
+  box-shadow: 0 25px 90px rgb(0 0 0 / 58%); text-align: center;
+}
+.zura-confirm-modal__close {
+  position: absolute; top: 13px; right: 13px; display: grid; place-items: center;
+  width: 34px; height: 34px; border: 1px solid #373737; border-radius: 50%;
+  background: #171717; color: #aaa;
+}
+.zura-confirm-modal__close:hover { color: #fff; border-color: #666; }
+.zura-confirm-modal__icon {
+  display: grid; place-items: center; width: 55px; height: 55px; margin: 1px 0 18px;
+  border: 1px solid #3b5254; border-radius: 17px; background: #1d2a2b; color: #c7dddf;
+}
+.zura-confirm-modal .section-kicker { color: #8fa9ab; }
+.zura-confirm-modal h2 { max-width: 340px; margin: 10px 0 9px; color: #f5f5f5; font-size: 22px; font-weight: 600; letter-spacing: -.6px; line-height: 1.22; }
+.zura-confirm-modal > p { max-width: 330px; margin: 0; color: #999; font-size: 11px; line-height: 1.7; }
+.zura-confirm-modal__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; width: 100%; margin-top: 22px; }
+.zura-confirm-modal__actions button { flex: 1; min-width: 145px; min-height: 41px; }
+.zura-confirm-modal__danger { border-color: #7c4141; background: #874343; color: #fff; }
+.zura-confirm-modal__danger:hover:not(:disabled) { background: #9c4c4c; opacity: 1; }
+.zura-confirm-modal button:disabled { opacity: .55; cursor: wait; }
+.zura-confirm-modal__error { margin-top: 13px !important; color: #e8a2a2 !important; }
+.zura-confirm-modal__secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 18px; color: #777; font-size: 9px; }
+.zura-confirm-modal__secure svg { color: #8ca7a8; }
+@media (max-width: 560px) {
+  .zura-confirm-backdrop { padding: 18px; }
+  .zura-confirm-modal { padding: 28px 19px 20px; border-radius: 19px; }
+  .zura-confirm-modal h2 { font-size: 20px; }
+  .zura-confirm-modal__actions { flex-direction: column-reverse; }
+  .zura-confirm-modal__actions button { width: 100%; }
+}
