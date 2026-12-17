@@ -105,8 +105,6 @@ export function ProfessionalDashboardPage() {
           <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus usuários.</p>
         </div>
         <div className="pro-welcome__mobile-content">
-          <div className="pro-section-heading"><div><h2>Ambiente Profissional</h2></div></div>
-          <p>Organize seu conteúdo, acessos e controle de materiais no Zura.</p>
           <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
         </div>
         <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
