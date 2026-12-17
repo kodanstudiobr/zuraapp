@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { HomePage } from '../pages/HomePage'
@@ -6,6 +7,79 @@ import { ProfilePage } from '../pages/ProfilePage'
 import { DocumentsPage } from '../pages/DocumentsPage'
 import { LoginPage } from '../pages/LoginPage'
 import { ProfessionalAccessPage } from '../pages/ProfessionalAccessPage'
+import { supabase } from '../lib/supabase'
+
+type ZuraRole = 'patient' | 'professional'
+
+function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; children: ReactNode }) {
+  const [isChecking, setIsChecking] = useState(true)
+  const [redirectTo, setRedirectTo] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+
+    const verifyAccess = async () => {
+      if (!supabase) {
+        if (active) {
+          setRedirectTo('/')
+          setIsChecking(false)
+        }
+        return
+      }
+
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
+        if (sessionError || !sessionData.session) {
+          if (active) {
+            setRedirectTo('/')
+            setIsChecking(false)
+          }
+          return
+        }
+
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', sessionData.session.user.id)
+          .maybeSingle()
+
+        if (profileError || !profile || (profile.role !== 'patient' && profile.role !== 'professional')) {
+          await supabase.auth.signOut()
+          if (active) {
+            setRedirectTo('/')
+            setIsChecking(false)
+          }
+          return
+        }
+
+        if (active) {
+          setRedirectTo(profile.role === requiredRole ? null : profile.role === 'professional' ? '/profissional' : '/paciente')
+          setIsChecking(false)
+        }
+      } catch {
+        if (active) {
+          setRedirectTo('/')
+          setIsChecking(false)
+        }
+      }
+    }
+
+    void verifyAccess()
+    return () => {
+      active = false
+    }
+  }, [requiredRole])
+
+  if (isChecking) {
+    return <div className="auth-checking" role="status">Verificando acesso...</div>
+  }
+
+  if (redirectTo) {
+    return <Navigate to={redirectTo} replace />
+  }
+
+  return <>{children}</>
+}
 
 export function AppRoutes() {
   const location = useLocation()
@@ -17,8 +91,21 @@ export function AppRoutes() {
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/profissional" element={<ProfessionalAccessPage />} />
-        <Route element={<AppShell />}>
+        <Route
+          path="/profissional"
+          element={
+            <RoleGuard requiredRole="professional">
+              <ProfessionalAccessPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          element={
+            <RoleGuard requiredRole="patient">
+              <AppShell />
+            </RoleGuard>
+          }
+        >
           <Route path="/paciente" element={<HomePage />} />
           <Route path="/paciente/exercicios/:slug" element={<ExerciseCoursePage />} />
           <Route path="/paciente/perfil" element={<ProfilePage />} />
