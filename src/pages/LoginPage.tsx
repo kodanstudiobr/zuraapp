@@ -81,7 +81,7 @@ export function LoginPage() {
           <span className="login-field-label">Como deseja acessar?</span>
           <div className="login-role__options">
             <button
-              className={\`login-role__option\${accessRole === 'patient' ? ' is-selected' : ''}\`}
+              className={`login-role__option\${accessRole === 'patient' ? ' is-selected' : ''}`}
               type="button"
               aria-pressed={accessRole === 'patient'}
               onClick={() => { setAccessRole('patient'); setNotice('') }}
@@ -91,7 +91,7 @@ export function LoginPage() {
               <span className="login-role__radio" aria-hidden="true" />
             </button>
             <button
-              className={\`login-role__option\${accessRole === 'professional' ? ' is-selected' : ''}\`}
+              className={`login-role__option\${accessRole === 'professional' ? ' is-selected' : ''}`}
               type="button"
               aria-pressed={accessRole === 'professional'}
               onClick={() => { setAccessRole('professional'); setNotice('') }}
@@ -122,7 +122,7 @@ export function LoginPage() {
 
           <div className="login-form__field">
             <label className="login-field-label" htmlFor="login-password">Senha</label>
-            <div className={\`login-password\${errors.password ? ' has-error' : ''}\`}>
+            <div className={`login-password\${errors.password ? ' has-error' : ''}`}>
               <input
                 id="login-password"
                 type={showPassword ? 'text' : 'password'}
