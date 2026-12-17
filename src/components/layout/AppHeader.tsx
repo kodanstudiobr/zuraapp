@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Plus } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 import { MobileAccountMenu } from './MobileAccountMenu'
 import { supabase } from '../../lib/supabase'
@@ -170,11 +170,16 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
       </div>
       <SignOutModal isOpen={logoutOpen} onCancel={() => setLogoutOpen(false)} onSignedOut={() => navigate('/', { replace: true })} />
       {(location.pathname === homePath) && (
-        <div className="mobile-greeting" aria-label="Saudação">
+        <div className={`mobile-greeting${isProfessional ? ' mobile-greeting--professional' : ''}`} aria-label="Saudação">
           <div className="mobile-greeting__copy">
             <h2>Olá, {userName}! <span aria-hidden="true">👋</span></h2>
             <p>Que bom ter você por aqui.</p>
           </div>
+          {isProfessional && (
+            <Link className="mobile-greeting__action" to="/profissional/pacientes">
+              <Plus size={17} /> Novo usuário
+            </Link>
+          )}
         </div>
       )}
     </>
