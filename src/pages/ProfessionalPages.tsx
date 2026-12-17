@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
@@ -101,9 +101,9 @@ export function ProfessionalDashboardPage() {
         <div>
           <span className="section-kicker">AMBIENTE PROFISSIONAL</span>
           <h1>Olá, profissional! <span aria-hidden="true">👋</span></h1>
-          <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus pacientes.</p>
+          <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus usuários.</p>
         </div>
-        <Link className="pro-primary-button" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
+        <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
       </section>
 
       <section className="pro-stats" aria-label="Indicadores">
@@ -218,6 +218,24 @@ export function ProfessionalPatientsPage() {
     setEditing(null)
   }
 
+  useEffect(() => {
+    if (!mobileActions && !formOpen && !deleting) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileActions(null)
+        setFormOpen(false)
+        setDeleting(null)
+      }
+    }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [mobileActions, formOpen, deleting])
+
   const deletePatient = () => {
     if (!deleting) return
     setPatients((current) => current.filter((item) => item.id !== deleting.id))
@@ -241,7 +259,7 @@ export function ProfessionalPatientsPage() {
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca"><X size={16} /></button>}
         </label>
         <label className="pro-select"><Filter size={16} /><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar por status"><option>Todos</option><option>Ativo</option><option>Inativo</option></select></label>
-        <label className="pro-select"><ArrowUpDown size={16} /><select value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Ordenar pacientes"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="alfabetica">Ordem alfabética</option></select></label>
+        <label className="pro-select"><ArrowUpDown size={16} /><select value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Ordenar usuários"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="alfabetica">Ordem alfabética</option></select></label>
       </section>
 
       <div className="pro-patient-list-heading">
@@ -268,7 +286,7 @@ export function ProfessionalPatientsPage() {
           </article>
         ))}
         {!filteredPatients.length && (
-          <div className="pro-empty"><Users size={28} /><strong>Nenhum paciente encontrado</strong><span>Tente alterar a busca ou os filtros.</span></div>
+          <div className="pro-empty"><Users size={28} /><strong>Nenhum usuário encontrado</strong><span>Tente alterar a busca ou os filtros.</span></div>
         )}
       </section>
 
@@ -278,12 +296,12 @@ export function ProfessionalPatientsPage() {
         <div className="pro-modal-backdrop pro-patient-editor-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false) }}>
           <section className="pro-modal pro-patient-editor" role="dialog" aria-modal="true" aria-labelledby="pro-patient-form-title">
             <header className="pro-modal__header pro-patient-editor__header">
-              <div><span className="section-kicker">{editing ? 'EDIÇÃO DE CADASTRO' : 'NOVO CADASTRO'}</span><h2 id="pro-patient-form-title">{editing ? 'Editar paciente' : 'Novo usuário'}</h2></div>
+              <div><span className="section-kicker">{editing ? 'EDIÇÃO DE CADASTRO' : 'NOVO CADASTRO'}</span><h2 id="pro-patient-form-title">{editing ? 'Editar usuário' : 'Novo usuário'}</h2></div>
               <button className="pro-icon-button pro-patient-editor__close" type="button" onClick={() => setFormOpen(false)} aria-label="Voltar para a lista"><X className="pro-patient-editor__desktop-close" size={18} /><ArrowLeft className="pro-patient-editor__mobile-back" size={20} /></button>
             </header>
 
             <form className="pro-form pro-patient-editor__form" onSubmit={savePatient}>
-              <div className="pro-editor-intro"><span className="pro-avatar pro-avatar--large">{editing ? editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('') : <UserRound size={21} />}</span><div><strong>{editing ? editing.childName : 'Cadastro de paciente'}</strong><small>{editing ? 'Atualize as informações abaixo.' : 'Preencha os dados para adicionar à sua carteira.'}</small></div></div>
+              <div className="pro-editor-intro"><span className="pro-avatar pro-avatar--large">{editing ? editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('') : <UserRound size={21} />}</span><div><strong>{editing ? editing.childName : 'Cadastro de usuário'}</strong><small>{editing ? 'Atualize as informações abaixo.' : 'Preencha os dados para adicionar à sua carteira.'}</small></div></div>
               <div className="pro-form-section-title">Dados do responsável</div>
               <label>Nome completo do responsável *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
               <div className="pro-form__row">
@@ -317,7 +335,7 @@ export function ProfessionalPatientsPage() {
             <span className="pro-action-sheet__handle" />
             <header><div><span className="section-kicker">AÇÕES DO USUÁRIO</span><h2 id="pro-patient-actions-title">{mobileActions.childName}</h2><p>{mobileActions.name} · {mobileActions.childAge}</p></div><button className="pro-icon-button" type="button" onClick={() => setMobileActions(null)} aria-label="Fechar ações"><X size={18} /></button></header>
             <button className="pro-action-sheet__item" type="button" onClick={() => openEdit(mobileActions)}><Pencil size={19} /><span>Editar cadastro</span><ChevronRight size={17} /></button>
-            <button className="pro-action-sheet__item is-danger" type="button" onClick={() => { setDeleting(mobileActions); setMobileActions(null) }}><Trash2 size={19} /><span>Excluir paciente</span><ChevronRight size={17} /></button>
+            <button className="pro-action-sheet__item is-danger" type="button" onClick={() => { setDeleting(mobileActions); setMobileActions(null) }}><Trash2 size={19} /><span>Excluir usuário</span><ChevronRight size={17} /></button>
             <button className="pro-action-sheet__cancel" type="button" onClick={() => setMobileActions(null)}>Cancelar</button>
           </section>
         </div>
