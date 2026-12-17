@@ -3,10 +3,10 @@ import { BookOpen, Dumbbell, FileText, House } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 const items = [
-  { label: 'Início', to: '/', icon: House, isCurrent: (pathname: string, hash: string) => pathname === '/' && !hash },
-  { label: 'Exercícios', to: '/#exercicios-titulo', icon: Dumbbell, isCurrent: (pathname: string, hash: string) => pathname.startsWith('/exercicios') || (pathname === '/' && hash === '#exercicios-titulo') },
-  { label: 'Material', to: '/#materiais', icon: BookOpen, isCurrent: (pathname: string, hash: string) => pathname === '/' && hash === '#materiais' },
-  { label: 'Documentos', to: '/documentos', icon: FileText },
+  { label: 'Início', to: '/paciente', icon: House, isCurrent: (pathname: string, hash: string) => pathname === '/paciente' && !hash },
+  { label: 'Exercícios', to: '/paciente#exercicios-titulo', icon: Dumbbell, isCurrent: (pathname: string, hash: string) => pathname.startsWith('/paciente/exercicios') || (pathname === '/paciente' && hash === '#exercicios-titulo') },
+  { label: 'Material', to: '/paciente#materiais', icon: BookOpen, isCurrent: (pathname: string, hash: string) => pathname === '/paciente' && hash === '#materiais' },
+  { label: 'Documentos', to: '/paciente/documentos', icon: FileText },
 ]
 
 export function MobileNavigation() {
@@ -15,7 +15,7 @@ export function MobileNavigation() {
   const [activeSection, setActiveSection] = useState('Início')
 
   useEffect(() => {
-    if (location.pathname === '/' && !location.hash) {
+    if (location.pathname === '/paciente' && !location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
     }
   }, [location.pathname, location.hash])
@@ -23,8 +23,8 @@ export function MobileNavigation() {
   const goToHomeTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
 
-    if (location.pathname !== '/') {
-      navigate('/')
+    if (location.pathname !== '/paciente') {
+      navigate('/paciente')
       return
     }
 
@@ -35,15 +35,15 @@ export function MobileNavigation() {
 
   // Atualiza a aba selecionada conforme a seção visível, não apenas pelo hash.
   useEffect(() => {
-    if (location.pathname === '/documentos') {
+    if (location.pathname === '/paciente/documentos') {
       setActiveSection('Documentos')
       return
     }
-    if (location.pathname.startsWith('/exercicios')) {
+    if (location.pathname.startsWith('/paciente/exercicios')) {
       setActiveSection('Exercícios')
       return
     }
-    if (location.pathname !== '/') {
+    if (location.pathname !== '/paciente') {
       setActiveSection('')
       return
     }
@@ -72,7 +72,7 @@ export function MobileNavigation() {
   }, [location.pathname, location.hash])
 
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return
+    if (location.pathname !== '/paciente' || !location.hash) return
 
     const targetId = decodeURIComponent(location.hash.slice(1))
     const frame = window.requestAnimationFrame(() => {
