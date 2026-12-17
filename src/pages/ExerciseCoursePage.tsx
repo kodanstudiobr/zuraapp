@@ -22,7 +22,7 @@ export function ExerciseCoursePage() {
       <main className="course-page course-page--not-found">
         <h1>Conteúdo não encontrado</h1>
         <p>Este conteúdo não está disponível.</p>
-        <Link className="course-back-link" to="/#exercicios-titulo"><ArrowLeft size={16} /> Voltar aos exercícios</Link>
+        <Link className="course-back-link" to="/paciente#exercicios-titulo"><ArrowLeft size={16} /> Voltar aos exercícios</Link>
       </main>
     )
   }
