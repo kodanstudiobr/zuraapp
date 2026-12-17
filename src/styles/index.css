@@ -3316,3 +3316,164 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-patient-editor-backdrop,
   .pro-delete-backdrop { z-index: 1700; }
 }
+
+
+/* Professional mobile dashboard: unboxed heading and a single prominent CTA. */
+.pro-welcome__mobile-content { display: none; }
+@media (max-width: 560px) {
+  .pro-welcome {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .pro-welcome__desktop-content { display: none; }
+  .pro-welcome__mobile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .pro-welcome__mobile-content h1 {
+    margin: 0;
+    color: #f7f7f7;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -.8px;
+    line-height: 1.15;
+  }
+  .pro-welcome__mobile-content p {
+    max-width: 360px;
+    margin: 0;
+    color: #a5a5a5;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .pro-welcome__mobile-action {
+    align-self: stretch;
+    min-height: 46px;
+    margin-top: 7px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+}
+
+/* The full patient row opens its action sheet on mobile. */
+.pro-patient-row { position: relative; }
+.pro-patient-row__mobile-trigger { display: none; }
+@media (max-width: 760px) {
+  .pro-patient-row { cursor: pointer; }
+  .pro-patient-row__mobile-trigger {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pro-patient-row__mobile-trigger:focus-visible {
+    outline: 2px solid #f2f2f2;
+    outline-offset: -3px;
+  }
+  .pro-patient-row__mobile-arrow {
+    pointer-events: none;
+    color: #d7d7d7;
+  }
+  .pro-patient-list {
+    max-height: min(52dvh, 480px);
+    min-height: 180px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
+  }
+}
+@media (min-width: 761px) {
+  .pro-patient-list {
+    max-height: min(58vh, 620px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
+  }
+}
+
+/* Professional profile: immersive mobile page with the shared back/title header. */
+@media (max-width: 560px) {
+  .pro-profile-page {
+    position: fixed;
+    z-index: 2147483500;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: calc(24px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #000;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pro-profile-page > .mobile-fullscreen-header { display: grid; }
+  .pro-profile-page > .pro-page-heading { display: none; }
+  .pro-profile-page .pro-profile-card {
+    margin: 0;
+    padding: 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .pro-profile-page .pro-profile-card__identity {
+    padding-bottom: 18px;
+  }
+  .pro-profile-page .pro-detail-grid {
+    display: block;
+  }
+  .pro-profile-page .pro-detail-grid > div {
+    gap: 6px;
+    padding: 14px 2px;
+    border: 0;
+    border-bottom: 1px solid #242424;
+    border-radius: 0;
+    background: transparent;
+  }
+  .pro-profile-page .pro-detail-grid span { font-size: 11px; }
+  .pro-profile-page .pro-detail-grid strong { font-size: 14px; }
+  .pro-profile-page .pro-profile-security {
+    align-items: center;
+    flex-direction: row;
+    margin-top: 18px;
+  }
+}
+
+/* Patient editor follows the same full-screen mobile header pattern as account details. */
+@media (max-width: 760px) {
+  .pro-patient-editor {
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: calc(24px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pro-patient-editor > .mobile-fullscreen-header {
+    display: grid;
+    margin: calc(-1 * (24px + env(safe-area-inset-top))) 0 18px;
+  }
+  .pro-patient-editor__header { display: none; }
+  .pro-patient-editor__form { padding: 0 18px; }
+}
