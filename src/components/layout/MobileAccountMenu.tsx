@@ -3,9 +3,15 @@ import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { UserRound, X, FileText, Undo2 } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
+import { supabase } from '../../lib/supabase'
+import { confirmAndSignOut } from '../../lib/confirmAndSignOut'
 
-export function MobileAccountMenu() {
+type MobileAccountMenuProps = { role?: 'patient' | 'professional' }
+
+export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [userName, setUserName] = useState(role === 'professional' ? 'Profissional' : 'Marina')
+  const [userEmail, setUserEmail] = useState('')
   const navigate = useNavigate()
   const location = useLocation()
   const pointerStart = useRef<{ y: number; time: number; pointerId: number } | null>(null)
@@ -14,6 +20,27 @@ export function MobileAccountMenu() {
   const [isClosing, setIsClosing] = useState(false)
   const [originPath, setOriginPath] = useState(location.pathname)
   const [isDragging, setIsDragging] = useState(false)
+  const homePath = role === 'professional' ? '/profissional' : '/paciente'
+  const profilePath = role === 'professional' ? '/profissional/perfil' : '/paciente/perfil'
+  const documentsPath = role === 'professional' ? '/profissional/documentos' : '/paciente/documentos'
+
+  useEffect(() => {
+    let active = true
+    const loadUser = async () => {
+      if (!supabase) return
+      const { data } = await supabase.auth.getUser()
+      if (!active || !data.user) return
+      const metadata = data.user.user_metadata ?? {}
+      const fullName = metadata.full_name || metadata.name || metadata.nome
+      const email = data.user.email ?? ''
+      setUserName(typeof fullName === 'string' && fullName.trim()
+        ? fullName.trim()
+        : email ? email.split('@')[0] : (role === 'professional' ? 'Profissional' : 'Marina'))
+      setUserEmail(email)
+    }
+    void loadUser()
+    return () => { active = false }
+  }, [role])
 
   useEffect(() => {
     if (!isOpen) return
@@ -48,7 +75,6 @@ export function MobileAccountMenu() {
     setDragOffset(0)
     setIsDragging(true)
   }
-
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (!pointerStart.current || pointerStart.current.pointerId !== event.pointerId) return
     const delta = event.clientY - pointerStart.current.y
@@ -56,7 +82,6 @@ export function MobileAccountMenu() {
     dragOffsetRef.current = nextOffset
     setDragOffset(nextOffset)
   }
-
   const handlePointerEnd = (event: React.PointerEvent<HTMLElement>) => {
     const start = pointerStart.current
     if (!start || start.pointerId !== event.pointerId) return
@@ -66,12 +91,8 @@ export function MobileAccountMenu() {
     pointerStart.current = null
     setIsDragging(false)
     if (shouldClose) closeSheet()
-    else {
-      dragOffsetRef.current = 0
-      setDragOffset(0)
-    }
+    else { dragOffsetRef.current = 0; setDragOffset(0) }
   }
-
   const handlePointerCancel = () => {
     pointerStart.current = null
     setIsDragging(false)
@@ -82,6 +103,9 @@ export function MobileAccountMenu() {
   const openPage = (path: string) => {
     navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath, backgroundLocation: location } })
   }
+  const handleLogout = () => {
+    void confirmAndSignOut(() => navigate('/', { replace: true }))
+  }
 
   return (
     <>
@@ -90,33 +114,31 @@ export function MobileAccountMenu() {
       </button>
 
       {isOpen && createPortal(
-        <div className={`mobile-account-layer${location.pathname !== originPath ? ' is-away' : ''}`} onMouseDown={(event) => {
+        <div className={\`mobile-account-layer\${location.pathname !== originPath ? ' is-away' : ''}\`} onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
-          <section className={`mobile-account-sheet${isClosing ? " is-closing" : ""}${isDragging ? " is-dragging" : ""}`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: `translateY(${dragOffset}px)` }}>
+          <section className={\`mobile-account-sheet\${isClosing ? ' is-closing' : ''}\${isDragging ? ' is-dragging' : ''}\`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: \`translateY(\${dragOffset}px)\` }}>
             <header className="mobile-account-sheet__header" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerCancel}>
-              <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={closeSheet}>
-                <X size={25} />
-              </button>
+              <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={closeSheet}><X size={25} /></button>
               <div className="mobile-account-sheet__identity">
                 <span className="mobile-account-sheet__avatar"><img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" /></span>
-                <span className="mobile-account-sheet__user-copy"><strong>Marina</strong><span className="mobile-account-sheet__email">usuario@email.com</span></span>
+                <span className="mobile-account-sheet__user-copy"><strong>{userName}</strong><span className="mobile-account-sheet__email">{userEmail || 'Conta autenticada'}</span></span>
               </div>
               <NotificationsPanel triggerClassName="mobile-account-sheet__bell" />
             </header>
 
             <div className="mobile-account-sheet__cards">
-              <button type="button" className="mobile-account-card" onClick={() => openPage('/paciente/perfil')}>
+              <button type="button" className="mobile-account-card" onClick={() => openPage(profilePath)}>
                 <span className="mobile-account-card__icon"><UserRound size={21} /></span>
-                <span>Minhas Informações</span>
+                <span>{role === 'professional' ? 'Meu perfil' : 'Minhas Informações'}</span>
               </button>
-              <button type="button" className="mobile-account-card" onClick={() => openPage('/paciente/documentos')}>
+              <button type="button" className="mobile-account-card" onClick={() => openPage(documentsPath)}>
                 <span className="mobile-account-card__icon"><FileText size={21} /></span>
                 <span>Documentos</span>
               </button>
             </div>
 
-            <button type="button" className="mobile-account-card mobile-account-card--logout" aria-label="Sair" title="Sair" onClick={closeSheet}>
+            <button type="button" className="mobile-account-card mobile-account-card--logout" aria-label="Sair" title="Sair" onClick={handleLogout}>
               <Undo2 size={24} />
               <span>Sair do aplicativo</span>
             </button>
