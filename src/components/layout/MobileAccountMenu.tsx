@@ -106,11 +106,11 @@ export function MobileAccountMenu() {
             </header>
 
             <div className="mobile-account-sheet__cards">
-              <button type="button" className="mobile-account-card" onClick={() => openPage('/perfil')}>
+              <button type="button" className="mobile-account-card" onClick={() => openPage('/paciente/perfil')}>
                 <span className="mobile-account-card__icon"><UserRound size={21} /></span>
                 <span>Minhas Informações</span>
               </button>
-              <button type="button" className="mobile-account-card" onClick={() => openPage('/documentos')}>
+              <button type="button" className="mobile-account-card" onClick={() => openPage('/paciente/documentos')}>
                 <span className="mobile-account-card__icon"><FileText size={21} /></span>
                 <span>Documentos</span>
               </button>
