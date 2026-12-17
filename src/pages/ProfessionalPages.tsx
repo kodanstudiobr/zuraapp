@@ -58,7 +58,7 @@ function downloadExample(title: string, body: string) {
   URL.revokeObjectURL(url)
 }
 
-function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: ReactNode }) {
+function PageHeading({ eyebrow, title, description, action, actionClassName }: { eyebrow: string; title: string; description: string; action?: ReactNode; actionClassName?: string }) {
   return (
     <header className="pro-page-heading">
       <div>
@@ -66,7 +66,7 @@ function PageHeading({ eyebrow, title, description, action }: { eyebrow: string;
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
-      {action && <div className="pro-page-heading__action">{action}</div>}
+      {action && <div className={'pro-page-heading__action ' + (actionClassName ?? '')}>{action}</div>}
     </header>
   )
 }
@@ -105,6 +105,12 @@ export function ProfessionalDashboardPage() {
           <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus usuários.</p>
         </div>
         <div className="pro-welcome__mobile-content">
+          <div className="pro-section-heading">
+            <div>
+              <span className="section-kicker">ACESSO RÁPIDO</span>
+              <h2>O que você precisa hoje?</h2>
+            </div>
+          </div>
           <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
         </div>
         <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
@@ -253,7 +259,8 @@ export function ProfessionalPatientsPage() {
         eyebrow="ACOMPANHAMENTO"
         title="Usuários cadastrados"
         description="Gerencie os usuários vinculados à sua conta e consulte suas informações."
-        action={<button className="pro-primary-button" type="button" onClick={openCreate}><Plus size={17} /> Novo usuário</button>}
+        action={<button className="pro-primary-button pro-patients-create-button" type="button" onClick={openCreate}><Plus size={17} /> Novo usuário</button>}
+        actionClassName="pro-patients-create-action"
       />
 
       <section className="pro-toolbar">
