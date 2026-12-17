@@ -1,10 +1,10 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Activity, ArrowUpDown, ArrowRight, BookOpen, CalendarDays,
+  Activity, ArrowUpDown, ArrowRight, ChevronRight, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter, Mail, Phone,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
-  FolderOpen, FileCheck2, BadgeCheck, CircleAlert
+  FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
 } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
 
@@ -158,9 +158,11 @@ export function ProfessionalPatientsPage() {
   const [sortBy, setSortBy] = useState('recentes')
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<Patient | null>(null)
-  const [selected, setSelected] = useState<Patient | null>(null)
+  const [mobileActions, setMobileActions] = useState<Patient | null>(null)
+  const [deleting, setDeleting] = useState<Patient | null>(null)
   const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', childName: '', childAge: '' })
   const [formError, setFormError] = useState('')
+
   const filteredPatients = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase('pt-BR')
     const result = patients.filter((patient) => {
@@ -168,7 +170,9 @@ export function ProfessionalPatientsPage() {
       const matchesStatus = statusFilter === 'Todos' || patient.status === statusFilter
       return matchesText && matchesStatus
     })
-    return result.sort((a, b) => sortBy === 'alfabetica' ? a.name.localeCompare(b.name, 'pt-BR') : sortBy === 'antigos' ? a.id - b.id : b.id - a.id)
+    return result.sort((a, b) => sortBy === 'alfabetica'
+      ? a.name.localeCompare(b.name, 'pt-BR')
+      : sortBy === 'antigos' ? a.id - b.id : b.id - a.id)
   }, [patients, query, statusFilter, sortBy])
 
   const openCreate = () => {
@@ -177,13 +181,15 @@ export function ProfessionalPatientsPage() {
     setFormError('')
     setFormOpen(true)
   }
+
   const openEdit = (patient: Patient) => {
     setEditing(patient)
     setForm({ name: patient.name, email: patient.email, phone: patient.phone, address: patient.address, childName: patient.childName, childAge: patient.childAge })
     setFormError('')
+    setMobileActions(null)
     setFormOpen(true)
-    setSelected(null)
   }
+
   const savePatient = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.childName.trim() || !form.childAge.trim()) {
@@ -194,69 +200,136 @@ export function ProfessionalPatientsPage() {
       setFormError('Informe um e-mail válido.')
       return
     }
+
     if (editing) {
-      const updated = { ...editing, ...form }
+      const updated: Patient = { ...editing, ...form }
       setPatients((current) => current.map((item) => item.id === editing.id ? updated : item))
     } else {
-      const created = { id: Date.now(), ...form, status: 'Ativo' as PatientStatus, createdAt: new Date().toLocaleDateString('pt-BR') }
+      const created: Patient = {
+        id: Date.now(),
+        ...form,
+        status: 'Ativo',
+        createdAt: new Date().toLocaleDateString('pt-BR'),
+      }
       setPatients((current) => [created, ...current])
     }
     setFormOpen(false)
+    setEditing(null)
   }
-  const toggleStatus = (patient: Patient) => {
-    const nextStatus: PatientStatus = patient.status === 'Ativo' ? 'Inativo' : 'Ativo'
-    setPatients((current) => current.map((item) => item.id === patient.id ? { ...item, status: nextStatus } : item))
-    setSelected((current) => current?.id === patient.id ? { ...current, status: nextStatus } : current)
+
+  const deletePatient = () => {
+    if (!deleting) return
+    setPatients((current) => current.filter((item) => item.id !== deleting.id))
+    setDeleting(null)
+    setMobileActions(null)
   }
 
   return (
     <main className="pro-page">
-      <PageHeading eyebrow="ACOMPANHAMENTO" title="Meus pacientes" description="Organize sua carteira e consulte as informações dos pacientes." action={<button className="pro-primary-button" type="button" onClick={openCreate}><Plus size={17} /> Novo paciente</button>} />
+      <PageHeading
+        eyebrow="ACOMPANHAMENTO"
+        title="Meus pacientes"
+        description="Organize sua carteira e consulte as informações dos pacientes."
+        action={<button className="pro-primary-button" type="button" onClick={openCreate}><Plus size={17} /> Novo paciente</button>}
+      />
+
       <section className="pro-toolbar">
-        <label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por nome, responsável ou e-mail..." aria-label="Buscar pacientes" />{query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca"><X size={16} /></button>}</label>
+        <label className="pro-search">
+          <Search size={18} />
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar paciente..." aria-label="Buscar pacientes" />
+          {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca"><X size={16} /></button>}
+        </label>
         <label className="pro-select"><Filter size={16} /><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar por status"><option>Todos</option><option>Ativo</option><option>Inativo</option></select></label>
         <label className="pro-select"><ArrowUpDown size={16} /><select value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Ordenar pacientes"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="alfabetica">Ordem alfabética</option></select></label>
       </section>
-      <div className="pro-result-count">{filteredPatients.length} paciente(s) encontrado(s)</div>
-      <section className="pro-patient-grid">
+
+      <div className="pro-patient-list-heading">
+        <span>{filteredPatients.length} paciente(s)</span>
+        <span className="pro-patient-list-heading__desktop">Paciente <span>Status</span><span>Ações</span></span>
+      </div>
+
+      <section className="pro-patient-list" aria-label="Lista de pacientes">
         {filteredPatients.map((patient) => (
-          <article className="pro-patient-card" key={patient.id}>
-            <div className="pro-patient-card__top"><span className="pro-avatar">{patient.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><StatusPill status={patient.status} /></div>
-            <h2>{patient.name}</h2>
-            <p className="pro-patient-card__child">Paciente: <strong>{patient.childName}</strong> · {patient.childAge}</p>
-            <div className="pro-patient-card__meta"><span><Mail size={14} />{patient.email}</span><span><Phone size={14} />{patient.phone}</span><span><CalendarDays size={14} />Cadastro em {patient.createdAt}</span></div>
-            <div className="pro-card-actions">
-              <button className="pro-secondary-button" type="button" onClick={() => setSelected(patient)}><Eye size={15} /> Visualizar</button>
-              <button className="pro-icon-button" type="button" onClick={() => openEdit(patient)} aria-label={'Editar ' + patient.name}><Pencil size={16} /></button>
+          <article className="pro-patient-row" key={patient.id}>
+            <span className="pro-avatar pro-patient-row__avatar">{patient.childName.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span>
+            <div className="pro-patient-row__identity">
+              <strong>{patient.childName}</strong>
+              <span>{patient.name} · {patient.childAge}</span>
             </div>
+            <div className="pro-patient-row__status"><StatusPill status={patient.status} /></div>
+            <div className="pro-patient-row__desktop-actions">
+              <button className="pro-row-action" type="button" onClick={() => openEdit(patient)} aria-label={'Editar ' + patient.childName}><Pencil size={16} /><span>Editar</span></button>
+              <button className="pro-row-action is-danger" type="button" onClick={() => setDeleting(patient)} aria-label={'Excluir ' + patient.childName}><Trash2 size={16} /><span>Excluir</span></button>
+            </div>
+            <button className="pro-patient-row__mobile-arrow" type="button" onClick={() => setMobileActions(patient)} aria-label={'Abrir ações de ' + patient.childName}>
+              <ChevronRight size={20} />
+            </button>
           </article>
         ))}
-        {!filteredPatients.length && <div className="pro-empty"><Users size={28} /><strong>Nenhum paciente encontrado</strong><span>Tente alterar a busca ou os filtros.</span></div>}
+        {!filteredPatients.length && (
+          <div className="pro-empty"><Users size={28} /><strong>Nenhum paciente encontrado</strong><span>Tente alterar a busca ou os filtros.</span></div>
+        )}
       </section>
 
-      {formOpen && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false) }}>
-        <section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-patient-form-title">
-          <header className="pro-modal__header"><div><span className="section-kicker">CADASTRO DEMONSTRATIVO</span><h2 id="pro-patient-form-title">{editing ? 'Editar paciente' : 'Novo paciente'}</h2></div><button className="pro-icon-button" type="button" onClick={() => setFormOpen(false)} aria-label="Fechar"><X size={18} /></button></header>
-          <form className="pro-form" onSubmit={savePatient}>
-            <label>Nome completo do responsável *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
-            <div className="pro-form__row"><label>E-mail *<input type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></label><label>Telefone *<input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label></div>
-            <label>Endereço<input value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} placeholder="Rua, número, cidade" /></label>
-            <div className="pro-form__row"><label>Nome da criança *<input value={form.childName} onChange={(event) => setForm({ ...form, childName: event.target.value })} required /></label><label>Idade da criança *<input value={form.childAge} onChange={(event) => setForm({ ...form, childAge: event.target.value })} required placeholder="Ex.: 6 anos" /></label></div>
-            {formError && <p className="pro-form__error" role="alert">{formError}</p>}
-            <div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setFormOpen(false)}>Cancelar</button><button className="pro-primary-button" type="submit"><Check size={16} /> Salvar paciente</button></div>
-            <p className="pro-form__hint">Os dados ficam somente nesta sessão e não são enviados ao banco de dados.</p>
-          </form>
-        </section>
-      </div>}
+      {formOpen && (
+        <div className="pro-modal-backdrop pro-patient-editor-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false) }}>
+          <section className="pro-modal pro-patient-editor" role="dialog" aria-modal="true" aria-labelledby="pro-patient-form-title">
+            <header className="pro-modal__header pro-patient-editor__header">
+              <div><span className="section-kicker">{editing ? 'EDIÇÃO DE CADASTRO' : 'NOVO CADASTRO'}</span><h2 id="pro-patient-form-title">{editing ? 'Editar paciente' : 'Novo paciente'}</h2></div>
+              <button className="pro-icon-button" type="button" onClick={() => setFormOpen(false)} aria-label="Fechar edição"><X size={18} /></button>
+            </header>
 
-      {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
-        <section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-patient-detail-title">
-          <header className="pro-modal__header"><div><span className="section-kicker">DETALHES DO PACIENTE</span><h2 id="pro-patient-detail-title">{selected.name}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header>
-          <div className="pro-detail-identity"><span className="pro-avatar pro-avatar--large">{selected.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><div><strong>{selected.childName}</strong><small>{selected.childAge} · Paciente</small></div><StatusPill status={selected.status} /></div>
-          <div className="pro-detail-grid"><div><span>Responsável</span><strong>{selected.name}</strong></div><div><span>E-mail</span><strong>{selected.email}</strong></div><div><span>Telefone</span><strong>{selected.phone}</strong></div><div><span>Endereço</span><strong>{selected.address || 'Não informado'}</strong></div><div><span>Data de cadastro</span><strong>{selected.createdAt}</strong></div><div><span>Profissional responsável</span><strong>Você</strong></div></div>
-          <div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => toggleStatus(selected)}>{selected.status === 'Ativo' ? 'Desativar paciente' : 'Ativar paciente'}</button><button className="pro-primary-button" type="button" onClick={() => openEdit(selected)}><Pencil size={15} /> Editar cadastro</button></div>
-        </section>
-      </div>}
+            <form className="pro-form pro-patient-editor__form" onSubmit={savePatient}>
+              <div className="pro-editor-intro"><span className="pro-avatar pro-avatar--large">{editing ? editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('') : <UserRound size={21} />}</span><div><strong>{editing ? editing.childName : 'Cadastro de paciente'}</strong><small>{editing ? 'Atualize as informações abaixo.' : 'Preencha os dados para adicionar à sua carteira.'}</small></div></div>
+              <div className="pro-form-section-title">Dados do responsável</div>
+              <label>Nome completo do responsável *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
+              <div className="pro-form__row">
+                <label>E-mail *<input type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></label>
+                <label>Telefone *<input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label>
+              </div>
+              <label>Endereço<input value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} placeholder="Rua, número, cidade" /></label>
+              <div className="pro-form-section-title">Dados da criança</div>
+              <div className="pro-form__row">
+                <label>Nome da criança *<input value={form.childName} onChange={(event) => setForm({ ...form, childName: event.target.value })} required /></label>
+                <label>Idade da criança *<input value={form.childAge} onChange={(event) => setForm({ ...form, childAge: event.target.value })} required placeholder="Ex.: 6 anos" /></label>
+              </div>
+              {formError && <p className="pro-form__error" role="alert">{formError}</p>}
+              <div className="pro-modal__actions pro-patient-editor__actions">
+                <button className="pro-secondary-button" type="button" onClick={() => setFormOpen(false)}>Cancelar</button>
+                <button className="pro-primary-button" type="submit"><Check size={16} /> {editing ? 'Salvar alterações' : 'Cadastrar paciente'}</button>
+              </div>
+              <p className="pro-form__hint">Esta demonstração mantém os dados somente na sessão atual, sem persistência no banco de dados.</p>
+            </form>
+          </section>
+        </div>
+      )}
+
+      {mobileActions && (
+        <div className="pro-action-sheet-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileActions(null) }}>
+          <section className="pro-action-sheet" role="dialog" aria-modal="true" aria-labelledby="pro-patient-actions-title">
+            <span className="pro-action-sheet__handle" />
+            <header><div><span className="section-kicker">AÇÕES DO PACIENTE</span><h2 id="pro-patient-actions-title">{mobileActions.childName}</h2><p>{mobileActions.name} · {mobileActions.childAge}</p></div><button className="pro-icon-button" type="button" onClick={() => setMobileActions(null)} aria-label="Fechar ações"><X size={18} /></button></header>
+            <button className="pro-action-sheet__item" type="button" onClick={() => openEdit(mobileActions)}><Pencil size={19} /><span>Editar cadastro</span><ChevronRight size={17} /></button>
+            <button className="pro-action-sheet__item is-danger" type="button" onClick={() => { setDeleting(mobileActions); setMobileActions(null) }}><Trash2 size={19} /><span>Excluir paciente</span><ChevronRight size={17} /></button>
+            <button className="pro-action-sheet__cancel" type="button" onClick={() => setMobileActions(null)}>Cancelar</button>
+          </section>
+        </div>
+      )}
+
+      {deleting && (
+        <div className="pro-modal-backdrop pro-delete-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setDeleting(null) }}>
+          <section className="pro-modal pro-delete-modal" role="alertdialog" aria-modal="true" aria-labelledby="pro-delete-title">
+            <span className="pro-delete-modal__icon"><Trash2 size={22} /></span>
+            <span className="section-kicker">EXCLUIR CADASTRO</span>
+            <h2 id="pro-delete-title">Excluir paciente?</h2>
+            <p>Tem certeza de que deseja excluir <strong>{deleting.childName}</strong> da sua lista? Essa ação não poderá ser desfeita nesta demonstração.</p>
+            <div className="pro-modal__actions">
+              <button className="pro-secondary-button" type="button" onClick={() => setDeleting(null)}>Cancelar</button>
+              <button className="pro-primary-button pro-danger-button" type="button" onClick={deletePatient}><Trash2 size={15} /> Excluir paciente</button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   )
 }
