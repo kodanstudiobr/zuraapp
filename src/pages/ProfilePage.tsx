@@ -68,7 +68,7 @@ export function ProfilePage() {
           ))}
         </div>
         <p className="profile-dialog__note">Os dados serão exibidos conforme estiverem cadastrados na sua conta.</p>
-        <button className="profile-dialog__close-action" type="button" onClick={() => navigate('/')}>Fechar</button>
+        <button className="profile-dialog__close-action" type="button" onClick={() => navigate('/paciente')}>Fechar</button>
       </section>
     </div>
   )
