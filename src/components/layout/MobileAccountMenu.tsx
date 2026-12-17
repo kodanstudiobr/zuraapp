@@ -20,7 +20,6 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
   const [isClosing, setIsClosing] = useState(false)
   const [originPath, setOriginPath] = useState(location.pathname)
   const [isDragging, setIsDragging] = useState(false)
-  const homePath = role === 'professional' ? '/profissional' : '/paciente'
   const profilePath = role === 'professional' ? '/profissional/perfil' : '/paciente/perfil'
   const documentsPath = role === 'professional' ? '/profissional/documentos' : '/paciente/documentos'
 
