@@ -4,12 +4,13 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { UserRound, X, FileText, Undo2 } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 import { supabase } from '../../lib/supabase'
-import { confirmAndSignOut } from '../../lib/confirmAndSignOut'
+import { SignOutModal } from '../ui/SignOutModal'
 
 type MobileAccountMenuProps = { role?: 'patient' | 'professional' }
 
 export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [logoutOpen, setLogoutOpen] = useState(false)
   const [userName, setUserName] = useState(role === 'professional' ? 'Profissional' : 'Marina')
   const [userEmail, setUserEmail] = useState('')
   const navigate = useNavigate()
@@ -103,7 +104,7 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
     navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath, backgroundLocation: location } })
   }
   const handleLogout = () => {
-    void confirmAndSignOut(() => navigate('/', { replace: true }))
+    setLogoutOpen(true)
   }
 
   return (
@@ -111,6 +112,8 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
       <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { setOriginPath(location.pathname); setIsClosing(false); setIsOpen(true) }}>
         <img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" />
       </button>
+
+      <SignOutModal isOpen={logoutOpen} onCancel={() => setLogoutOpen(false)} onSignedOut={() => navigate('/', { replace: true })} />
 
       {isOpen && createPortal(
         <div className={`mobile-account-layer${location.pathname !== originPath ? ' is-away' : ''}`} onMouseDown={(event) => {
