@@ -3030,3 +3030,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-select select { font-size: 9px; }
   .pro-modal__actions > button { flex: 1; }
 }
+
+
+
+/* Notification actions */
+.notification-card__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 9px; }
+.notification-card__actions button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #b8cacc; font-size: 9px; }
+.notification-card__actions button:hover { color: #fff; }
+@media (max-width: 760px) {
+  .pro-app-shell .desktop-navigation { gap: 11px; }
+  .pro-app-shell .desktop-navigation__link { font-size: 9px; }
+}
