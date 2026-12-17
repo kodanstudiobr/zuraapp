@@ -101,6 +101,11 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
   }
 
   const openPage = (path: string) => {
+    if (role === 'professional') {
+      closeSheet()
+      navigate(path)
+      return
+    }
     navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath, backgroundLocation: location } })
   }
   const handleLogout = () => {
