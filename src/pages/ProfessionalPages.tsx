@@ -105,7 +105,7 @@ export function ProfessionalDashboardPage() {
           <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus usuários.</p>
         </div>
         <div className="pro-welcome__mobile-content">
-          <h1>Ambiente Profissional</h1>
+          <div className="pro-section-heading"><div><h2>Ambiente Profissional</h2></div></div>
           <p>Organize seu conteúdo, acessos e controle de materiais no Zura.</p>
           <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
         </div>
@@ -327,11 +327,11 @@ export function ProfessionalPatientsPage() {
                 <label>Idade da criança *<input value={form.childAge} onChange={(event) => setForm({ ...form, childAge: event.target.value })} required placeholder="Ex.: 6 anos" /></label>
               </div>
               {formError && <p className="pro-form__error" role="alert">{formError}</p>}
+              <p className="pro-form__hint">Esta demonstração mantém os dados somente na sessão atual, sem persistência no banco de dados.</p>
               <div className="pro-modal__actions pro-patient-editor__actions">
                 <button className="pro-secondary-button" type="button" onClick={() => setFormOpen(false)}>Cancelar</button>
                 <button className="pro-primary-button" type="submit"><Check size={16} /> {editing ? 'Salvar alterações' : 'Cadastrar novo usuário'}</button>
               </div>
-              <p className="pro-form__hint">Esta demonstração mantém os dados somente na sessão atual, sem persistência no banco de dados.</p>
             </form>
           </section>
         </div>
