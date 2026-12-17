@@ -162,7 +162,7 @@ export function HomePage() {
                 <Link
                   className="exercise-card exercise-card--clickable"
                   key={exercise.title}
-                  to={`/exercicios/${exercise.slug}`}
+                  to={`/paciente/exercicios/${exercise.slug}`}
                   aria-label={`Abrir trilha: ${exercise.title}`}
                 >
                   <div className={`exercise-card__cover ${exercise.tone}`}>
