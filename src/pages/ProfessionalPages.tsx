@@ -77,7 +77,7 @@ export function ProfessionalDashboardPage() {
   const stats = [
     { label: 'Meus pacientes', value: '24', note: '+3 neste mês', icon: Users },
     { label: 'Pacientes ativos', value: '19', note: '79% da carteira', icon: Activity },
-    { label: 'Exercícios disponíveis', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: DumbbellIcon },
+    { label: 'Exercícios disponíveis', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: Activity },
     { label: 'Materiais disponíveis', value: String(demoMaterials.length), note: 'Conteúdos de apoio', icon: BookOpen },
     { label: 'Documentos recebidos', value: String(demoDocuments.length), note: '2 não lidos', icon: FileText },
   ]
@@ -150,9 +150,6 @@ export function ProfessionalDashboardPage() {
   )
 }
 
-function DumbbellIcon({ size = 20 }: { size?: number }) {
-  return <Activity size={size} />
-}
 
 export function ProfessionalPatientsPage() {
   const [patients, setPatients] = useState<Patient[]>(initialPatients)
