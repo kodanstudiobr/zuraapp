@@ -97,7 +97,7 @@ export function MobileNavigation({ role = 'patient' }: MobileNavigationProps) {
         const active = activeSection === label
         return (
           <Link
-            className={\`mobile-navigation__item\${active ? ' is-active' : ''}\`}
+            className={`mobile-navigation__item${active ? ' is-active' : ''}`}
             key={label}
             to={to}
             onClick={label === 'Início' ? goToHomeTop : undefined}
