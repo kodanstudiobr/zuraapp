@@ -5,9 +5,9 @@ import { NotificationsPanel } from './NotificationsPanel'
 import { MobileAccountMenu } from './MobileAccountMenu'
 
 const links = [
-  { label: 'Início', to: '/' },
-  { label: 'Exercícios', to: '/#exercicios-titulo' },
-  { label: 'Material auxiliar', to: '/#materiais' },
+  { label: 'Início', to: '/paciente' },
+  { label: 'Exercícios', to: '/paciente#exercicios-titulo' },
+  { label: 'Material auxiliar', to: '/paciente#materiais' },
 ]
 
 export function AppHeader() {
@@ -17,7 +17,7 @@ export function AppHeader() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    if (location.pathname === '/' && !location.hash) {
+    if (location.pathname === '/paciente' && !location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
     }
   }, [location.pathname])
@@ -25,8 +25,8 @@ export function AppHeader() {
   // Mantém a navegação do desktop sincronizada com a seção realmente visível,
   // inclusive ao entrar por link direto, atualizar a página ou rolar manualmente.
   useEffect(() => {
-    if (location.pathname !== '/') {
-      setActiveSection(location.pathname.startsWith('/exercicios') ? 'Exercícios' : '')
+    if (location.pathname !== '/paciente') {
+      setActiveSection(location.pathname.startsWith('/paciente/exercicios') ? 'Exercícios' : '')
       return
     }
 
@@ -62,8 +62,8 @@ export function AppHeader() {
   const goToHomeTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
     setProfileOpen(false)
-    if (location.pathname !== '/') {
-      navigate('/')
+    if (location.pathname !== '/paciente') {
+      navigate('/paciente')
       return
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
@@ -71,14 +71,14 @@ export function AppHeader() {
 
   const openProfile = () => {
     setProfileOpen(false)
-    navigate('/perfil')
+    navigate('/paciente/perfil')
   }
 
   return (
     <>
       <div className="app-header-shell">
         <header className="app-header">
-          <Link className="brand" to="/" aria-label="Zura - início">
+          <Link className="brand" to="/paciente" aria-label="Zura - início">
             <img className="brand-logo" src="/images/logo-zura.png" alt="Zura" />
           </Link>
 
@@ -117,7 +117,7 @@ export function AppHeader() {
               {profileOpen && (
                 <div className="profile-dropdown" role="menu">
                   <button type="button" role="menuitem" onClick={openProfile}>Meus dados</button>
-                  <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); navigate('/documentos') }}>Meus Documentos</button>
+                  <button type="button" role="menuitem" onClick={() => { setProfileOpen(false); navigate('/paciente/documentos') }}>Meus Documentos</button>
                   <span className="profile-dropdown__divider" />
                   <button type="button" role="menuitem" className="profile-dropdown__logout" onClick={() => setProfileOpen(false)}>Sair</button>
                 </div>
@@ -127,7 +127,7 @@ export function AppHeader() {
           </div>
         </header>
       </div>
-      {location.pathname === '/' && (
+      {location.pathname === '/paciente' && (
         <div className="mobile-greeting" aria-label="Saudação">
           <div className="mobile-greeting__copy">
             <h2>Olá, Marina! <span aria-hidden="true">👋</span></h2>
