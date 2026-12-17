@@ -3208,3 +3208,111 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-patient-editor__mobile-back { display: block; }
   .pro-patient-editor__close { width: 40px; height: 40px; border-radius: 12px; }
 }
+
+
+
+/* Consistent page-to-footer / page-to-mobile-navigation spacing */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.app-main {
+  flex: 1 0 auto;
+  padding-bottom: 48px;
+}
+.app-footer { margin-top: 0; }
+.app-main > .home-page,
+.app-main > .course-page,
+.app-main > .pro-page,
+.app-main > .documents-page,
+.app-main > .profile-page {
+  padding-bottom: 0 !important;
+}
+@media (max-width: 560px) {
+  .app-shell { padding-bottom: 0 !important; }
+  .app-main { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .app-footer { display: none; }
+  .app-shell--immersive-mobile .app-main { padding-bottom: 0; }
+  .app-shell--immersive-mobile .documents-page,
+  .app-shell--immersive-mobile .profile-page { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+}
+
+/* Professional greeting action: visible only on mobile, directly below the welcome copy. */
+@media (max-width: 560px) {
+  .mobile-greeting--professional {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    padding: 16px 20px 18px;
+  }
+  .mobile-greeting--professional .mobile-greeting__copy { width: 100%; }
+  .mobile-greeting__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 16px;
+    border: 1px solid #f3f3f3;
+    border-radius: 13px;
+    background: #f3f3f3;
+    color: #080808;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+  }
+  .mobile-greeting__action:active { transform: scale(.99); }
+  .pro-welcome__action { display: none !important; }
+}
+
+/* Render the user action sheet above all app layers (it is portaled to document.body). */
+@media (max-width: 760px) {
+  .pro-action-sheet-backdrop {
+    display: flex !important;
+    position: fixed;
+    z-index: 1600;
+    inset: 0;
+    align-items: flex-end;
+    justify-content: stretch;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .pro-action-sheet {
+    position: relative;
+    z-index: 1601;
+    display: block;
+    width: 100%;
+    max-height: min(72dvh, 540px);
+    overflow-y: auto;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    visibility: visible;
+    opacity: 1;
+  }
+  .pro-patient-row__mobile-arrow {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #d7d7d7;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  .pro-patient-row__mobile-arrow:active { background: #252525; }
+}
+.pro-patient-editor-backdrop,
+.pro-delete-backdrop { z-index: 1700; }
+@media (max-width: 760px) {
+  .pro-patient-editor-backdrop,
+  .pro-delete-backdrop { z-index: 1700; }
+}
