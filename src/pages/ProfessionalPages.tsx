@@ -8,6 +8,7 @@ import {
   FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
 } from 'lucide-react'
 import { exerciseCourses } from '../data/exerciseCourses'
+import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
 type PatientStatus = 'Ativo' | 'Inativo'
 type Patient = {
@@ -98,10 +99,15 @@ export function ProfessionalDashboardPage() {
   return (
     <main className="pro-page">
       <section className="pro-welcome">
-        <div>
+        <div className="pro-welcome__desktop-content">
           <span className="section-kicker">AMBIENTE PROFISSIONAL</span>
           <h1>Olá, profissional! <span aria-hidden="true">👋</span></h1>
           <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus usuários.</p>
+        </div>
+        <div className="pro-welcome__mobile-content">
+          <h1>Ambiente Profissional</h1>
+          <p>Organize seu conteúdo, acessos e controle de materiais no Zura.</p>
+          <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
         </div>
         <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
       </section>
@@ -280,9 +286,14 @@ export function ProfessionalPatientsPage() {
               <button className="pro-row-action" type="button" onClick={() => openEdit(patient)} aria-label={'Editar ' + patient.childName}><Pencil size={16} /><span>Editar</span></button>
               <button className="pro-row-action is-danger" type="button" onClick={() => setDeleting(patient)} aria-label={'Excluir ' + patient.childName}><Trash2 size={16} /><span>Excluir</span></button>
             </div>
-            <button className="pro-patient-row__mobile-arrow" type="button" onClick={() => setMobileActions(patient)} aria-label={'Abrir ações do usuário ' + patient.childName}>
-              <ChevronRight size={20} />
-            </button>
+            <button
+              className="pro-patient-row__mobile-trigger"
+              type="button"
+              onClick={() => setMobileActions(patient)}
+              aria-label={'Abrir ações do usuário ' + patient.childName}
+              aria-haspopup="dialog"
+            />
+            <span className="pro-patient-row__mobile-arrow" aria-hidden="true"><ChevronRight size={20} /></span>
           </article>
         ))}
         {!filteredPatients.length && (
@@ -295,6 +306,7 @@ export function ProfessionalPatientsPage() {
 
         <div className="pro-modal-backdrop pro-patient-editor-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false) }}>
           <section className="pro-modal pro-patient-editor" role="dialog" aria-modal="true" aria-labelledby="pro-patient-form-title">
+            <MobilePageHeader title={editing ? 'Editar usuário' : 'Novo usuário'} onBack={() => setFormOpen(false)} />
             <header className="pro-modal__header pro-patient-editor__header">
               <div><span className="section-kicker">{editing ? 'EDIÇÃO DE CADASTRO' : 'NOVO CADASTRO'}</span><h2 id="pro-patient-form-title">{editing ? 'Editar usuário' : 'Novo usuário'}</h2></div>
               <button className="pro-icon-button pro-patient-editor__close" type="button" onClick={() => setFormOpen(false)} aria-label="Voltar para a lista"><X className="pro-patient-editor__desktop-close" size={18} /><ArrowLeft className="pro-patient-editor__mobile-back" size={20} /></button>
@@ -438,7 +450,8 @@ export function ProfessionalProfilePage() {
   const [passwordMessage, setPasswordMessage] = useState('')
   const saveProfile = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setEditing(false); setSaved(true) }
   const changePassword = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setPasswordMessage('Demonstração concluída. A alteração real da senha será conectada ao serviço de autenticação em uma próxima etapa.'); setPasswordOpen(false) }
-  return <main className="pro-page">
+  return <main className="pro-page pro-profile-page">
+    <MobilePageHeader title="Meus dados" />
     <PageHeading eyebrow="SUA CONTA" title="Meu perfil" description="Consulte e atualize suas informações profissionais." action={<button className="pro-secondary-button" type="button" onClick={() => setEditing((value) => !value)}><Pencil size={15} /> {editing ? 'Cancelar edição' : 'Editar perfil'}</button>} />
     <section className="pro-profile-card"><div className="pro-profile-card__identity"><span className="pro-avatar pro-avatar--profile">{name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><div><h2>{name}</h2><p>Conta profissional · <StatusPill status="Ativo" /></p></div></div>
       {saved && <p className="pro-success-message"><CheckCircle2 size={16} /> Informações atualizadas nesta demonstração.</p>}
