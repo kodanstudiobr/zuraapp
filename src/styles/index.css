@@ -3492,3 +3492,42 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-patient-editor__header { display: flex; }
   .pro-patient-editor__form { flex: initial; overflow: visible; padding: 0; }
 }
+
+/* Mobile professional dashboard and directory primary actions */
+@media (max-width: 560px) {
+  .pro-welcome__mobile-content {
+    width: 100%;
+  }
+  .pro-welcome__mobile-content .pro-section-heading {
+    margin-bottom: 15px;
+  }
+  .pro-welcome__mobile-action,
+  .pro-patients-create-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    padding: 0 18px;
+    border: 1px solid #f3f3f3;
+    border-radius: 13px;
+    background: #f3f3f3;
+    color: #080808;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  }
+  .pro-welcome__mobile-action {
+    align-self: stretch;
+    margin-top: 0;
+  }
+  .pro-page-heading__action.pro-patients-create-action {
+    align-self: stretch;
+    width: 100%;
+  }
+  .pro-patients-create-button:active,
+  .pro-welcome__mobile-action:active {
+    transform: scale(.99);
+  }
+}
+
