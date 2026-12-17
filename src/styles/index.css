@@ -3096,8 +3096,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-patient-row__desktop-actions { display: none; }
   .pro-patient-row__mobile-arrow { display: grid; place-items: center; width: 32px; height: 36px; padding: 0; border: 0; background: transparent; color: #9d9d9d; }
   .pro-patient-list-heading__desktop { display: none; }
-  .pro-patient-row__identity strong { font-size: 11px; }
-  .pro-patient-row__identity span { font-size: 9px; }
+  .pro-patient-row__identity strong { font-size: 13px; }
+  .pro-patient-row__identity span { font-size: 11px; }
   .pro-action-sheet-backdrop { display: flex; }
   .pro-patient-editor-backdrop { align-items: stretch; padding: 0; }
   .pro-patient-editor {
@@ -3115,9 +3115,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
 @media (max-width: 420px) {
   .pro-patient-row { grid-template-columns: 36px minmax(0, 1fr) 65px 25px; gap: 8px; padding: 11px 10px; }
   .pro-patient-row__avatar { width: 36px; height: 36px; font-size: 10px; }
-  .pro-patient-row__identity strong { font-size: 10px; }
-  .pro-patient-row__identity span { font-size: 8px; }
-  .pro-patient-row__status .pro-status { min-height: 19px; padding: 0 6px; font-size: 8px; }
+  .pro-patient-row__identity strong { font-size: 12px; }
+  .pro-patient-row__identity span { font-size: 10px; }
+  .pro-patient-row__status .pro-status { min-height: 19px; padding: 0 6px; font-size: 9px; }
   .pro-patient-row__mobile-arrow { width: 25px; }
   .pro-patient-editor__actions .pro-primary-button { min-width: 0; }
 }
