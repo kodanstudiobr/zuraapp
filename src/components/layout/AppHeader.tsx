@@ -140,7 +140,7 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
           </nav>
 
           <div className="header-actions">
-            <NotificationsPanel />
+            <NotificationsPanel role={role} />
             <div className="profile-menu">
               <button
                 className="profile-button"
