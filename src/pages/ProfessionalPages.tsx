@@ -107,8 +107,7 @@ export function ProfessionalDashboardPage() {
         <div className="pro-welcome__mobile-content">
           <div className="pro-section-heading">
             <div>
-              <span className="section-kicker">ACESSO RÁPIDO</span>
-              <h2>O que você precisa hoje?</h2>
+              <span className="section-kicker">PAINEL ADMINISTRADOR</span>
             </div>
           </div>
           <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
