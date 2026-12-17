@@ -25,7 +25,6 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
   const [profileOpen, setProfileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [userName, setUserName] = useState(role === 'professional' ? 'Profissional' : 'Marina')
-  const [userEmail, setUserEmail] = useState('')
   const location = useLocation()
   const navigate = useNavigate()
   const isProfessional = role === 'professional'
@@ -46,7 +45,6 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
       setUserName(typeof fullName === 'string' && fullName.trim()
         ? fullName.trim().split(/\s+/)[0]
         : email ? email.split('@')[0] : (isProfessional ? 'Profissional' : 'Marina'))
-      setUserEmail(email)
     }
     void loadUser()
     return () => { active = false }
