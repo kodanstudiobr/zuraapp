@@ -1,12 +1,20 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { ProfessionalShell } from '../components/layout/ProfessionalShell'
 import { HomePage } from '../pages/HomePage'
 import { ExerciseCoursePage } from '../pages/ExerciseCoursePage'
 import { ProfilePage } from '../pages/ProfilePage'
 import { DocumentsPage } from '../pages/DocumentsPage'
 import { LoginPage } from '../pages/LoginPage'
-import { ProfessionalAccessPage } from '../pages/ProfessionalAccessPage'
+import {
+  ProfessionalDashboardPage,
+  ProfessionalPatientsPage,
+  ProfessionalExercisesPage,
+  ProfessionalMaterialsPage,
+  ProfessionalDocumentsPage,
+  ProfessionalProfilePage,
+} from '../pages/ProfessionalPages'
 import { supabase } from '../lib/supabase'
 
 type ZuraRole = 'patient' | 'professional'
@@ -91,14 +99,23 @@ export function AppRoutes() {
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
+
         <Route
           path="/profissional"
           element={
             <RoleGuard requiredRole="professional">
-              <ProfessionalAccessPage />
+              <ProfessionalShell />
             </RoleGuard>
           }
-        />
+        >
+          <Route index element={<ProfessionalDashboardPage />} />
+          <Route path="pacientes" element={<ProfessionalPatientsPage />} />
+          <Route path="exercicios" element={<ProfessionalExercisesPage />} />
+          <Route path="materiais" element={<ProfessionalMaterialsPage />} />
+          <Route path="documentos" element={<ProfessionalDocumentsPage />} />
+          <Route path="perfil" element={<ProfessionalProfilePage />} />
+        </Route>
+
         <Route
           element={
             <RoleGuard requiredRole="patient">
@@ -111,6 +128,7 @@ export function AppRoutes() {
           <Route path="/paciente/perfil" element={<ProfilePage />} />
           <Route path="/paciente/documentos" element={<DocumentsPage />} />
         </Route>
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {backgroundLocation && location.pathname === '/paciente/perfil' && (
