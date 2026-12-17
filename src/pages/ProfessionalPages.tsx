@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Activity, ArrowUpDown, ArrowRight, ChevronRight, BookOpen, CalendarDays,
+  Activity, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
@@ -276,7 +276,7 @@ export function ProfessionalPatientsPage() {
           <section className="pro-modal pro-patient-editor" role="dialog" aria-modal="true" aria-labelledby="pro-patient-form-title">
             <header className="pro-modal__header pro-patient-editor__header">
               <div><span className="section-kicker">{editing ? 'EDIÇÃO DE CADASTRO' : 'NOVO CADASTRO'}</span><h2 id="pro-patient-form-title">{editing ? 'Editar paciente' : 'Novo paciente'}</h2></div>
-              <button className="pro-icon-button" type="button" onClick={() => setFormOpen(false)} aria-label="Fechar edição"><X size={18} /></button>
+              <button className="pro-icon-button pro-patient-editor__close" type="button" onClick={() => setFormOpen(false)} aria-label="Voltar para a lista"><X className="pro-patient-editor__desktop-close" size={18} /><ArrowLeft className="pro-patient-editor__mobile-back" size={20} /></button>
             </header>
 
             <form className="pro-form pro-patient-editor__form" onSubmit={savePatient}>
