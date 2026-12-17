@@ -29,7 +29,7 @@ export function MobileNavigation() {
     }
 
     // Clear section hashes so the Home tab becomes active again.
-    navigate('/', { replace: true })
+    navigate('/paciente', { replace: true })
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
   }
 
