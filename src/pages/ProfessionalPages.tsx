@@ -1,0 +1,350 @@
+import { useMemo, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import {
+  Activity, ArrowDown, ArrowUp, ArrowUpDown, ArrowRight, BookOpen, CalendarDays,
+  Check, CheckCircle2, Clock3, Download, FileText, Filter, Mail, MapPin, Phone,
+  Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
+  ClipboardList, FolderOpen, FileCheck2, BadgeCheck, CircleAlert
+} from 'lucide-react'
+import { exerciseCourses } from '../data/exerciseCourses'
+
+type PatientStatus = 'Ativo' | 'Inativo'
+type Patient = {
+  id: number
+  name: string
+  email: string
+  phone: string
+  address: string
+  childName: string
+  childAge: string
+  status: PatientStatus
+  createdAt: string
+}
+
+const initialPatients: Patient[] = [
+  { id: 1, name: 'Ana Clara Oliveira', email: 'familia.ana@email.com', phone: '(83) 98811-2030', address: 'João Pessoa, PB', childName: 'Ana Clara', childAge: '6 anos', status: 'Ativo', createdAt: '12/12/2026' },
+  { id: 2, name: 'Marcos Henrique Souza', email: 'marcos.souza@email.com', phone: '(83) 98732-1150', address: 'Cabedelo, PB', childName: 'Lucas', childAge: '8 anos', status: 'Ativo', createdAt: '08/12/2026' },
+  { id: 3, name: 'Juliana Ferreira Lima', email: 'juliana.lima@email.com', phone: '(83) 99104-8821', address: 'João Pessoa, PB', childName: 'Sofia', childAge: '5 anos', status: 'Ativo', createdAt: '02/12/2026' },
+  { id: 4, name: 'Roberto Alves Costa', email: 'roberto.costa@email.com', phone: '(83) 98850-7741', address: 'Bayeux, PB', childName: 'Miguel', childAge: '9 anos', status: 'Inativo', createdAt: '24/11/2026' },
+  { id: 5, name: 'Camila Santos Ribeiro', email: 'camila.ribeiro@email.com', phone: '(83) 99602-3314', address: 'João Pessoa, PB', childName: 'Helena', childAge: '4 anos', status: 'Ativo', createdAt: '18/11/2026' },
+  { id: 6, name: 'Paulo César Martins', email: 'paulo.martins@email.com', phone: '(83) 98776-5509', address: 'Santa Rita, PB', childName: 'Davi', childAge: '7 anos', status: 'Inativo', createdAt: '10/11/2026' },
+]
+
+const demoMaterials = [
+  { id: 1, title: 'Guia de orientações para famílias', category: 'Orientações', description: 'Recomendações gerais para apoiar a rotina de atividades em casa.', date: '15/12/2026', size: '1,2 MB', pages: 12 },
+  { id: 2, title: 'Caderno de atividades motoras', category: 'Atividades', description: 'Propostas de atividades para trabalhar coordenação e movimento.', date: '10/12/2026', size: '2,4 MB', pages: 18 },
+  { id: 3, title: 'Ficha de acompanhamento', category: 'Formulários', description: 'Modelo demonstrativo para organização do acompanhamento.', date: '04/12/2026', size: '680 KB', pages: 4 },
+  { id: 4, title: 'Orientações sobre postura', category: 'Orientações', description: 'Material de consulta sobre consciência corporal e postura.', date: '28/11/2026', size: '950 KB', pages: 9 },
+]
+
+const demoDocuments = [
+  { id: 1, title: 'Comunicado — atualização da plataforma', description: 'Informações sobre novidades e melhorias disponíveis no Zura.', date: '16/12/2026', audience: 'Todos os profissionais', unread: true },
+  { id: 2, title: 'Termo de uso profissional', description: 'Documento demonstrativo com orientações de utilização da plataforma.', date: '12/12/2026', audience: 'Profissionais específicos', unread: true },
+  { id: 3, title: 'Calendário de conteúdos', description: 'Planejamento de publicações e materiais do próximo período.', date: '05/12/2026', audience: 'Grupo de profissionais', unread: false },
+  { id: 4, title: 'Boas práticas de atendimento', description: 'Comunicado administrativo para consulta.', date: '28/11/2026', audience: 'Todos os profissionais', unread: false },
+]
+
+function downloadExample(title: string, body: string) {
+  const blob = new Blob([body], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.txt'
+  document.body.appendChild(anchor)
+  anchor.click()
+  anchor.remove()
+  URL.revokeObjectURL(url)
+}
+
+function PageHeading({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: React.ReactNode }) {
+  return (
+    <header className="pro-page-heading">
+      <div>
+        <span className="section-kicker">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      {action && <div className="pro-page-heading__action">{action}</div>}
+    </header>
+  )
+}
+
+function StatusPill({ status }: { status: string }) {
+  return <span className={'pro-status ' + (status === 'Ativo' || status === 'Lida' ? 'is-active' : 'is-muted')}>{status}</span>
+}
+
+export function ProfessionalDashboardPage() {
+  const stats = [
+    { label: 'Meus pacientes', value: '24', note: '+3 neste mês', icon: Users },
+    { label: 'Pacientes ativos', value: '19', note: '79% da carteira', icon: Activity },
+    { label: 'Exercícios disponíveis', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: DumbbellIcon },
+    { label: 'Materiais disponíveis', value: String(demoMaterials.length), note: 'Conteúdos de apoio', icon: BookOpen },
+    { label: 'Documentos recebidos', value: String(demoDocuments.length), note: '2 não lidos', icon: FileText },
+  ]
+  const shortcuts = [
+    { title: 'Cadastrar paciente', text: 'Adicione um novo paciente à sua carteira.', to: '/profissional/pacientes', icon: Plus },
+    { title: 'Consultar pacientes', text: 'Pesquise e acompanhe seus pacientes.', to: '/profissional/pacientes', icon: Users },
+    { title: 'Explorar exercícios', text: 'Consulte a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Activity },
+    { title: 'Materiais de apoio', text: 'Acesse guias e conteúdos do Zura.', to: '/profissional/materiais', icon: BookOpen },
+    { title: 'Meus documentos', text: 'Confira comunicados e arquivos recebidos.', to: '/profissional/documentos', icon: FolderOpen },
+  ]
+  const recent = [
+    { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
+    { title: 'Novo material na biblioteca', detail: 'Guia de orientações para famílias', time: 'Ontem', icon: BookOpen, to: '/profissional/materiais' },
+    { title: 'Exercícios atualizados', detail: 'Novos conteúdos na biblioteca de exercícios', time: 'Há 3 dias', icon: Activity, to: '/profissional/exercicios' },
+    { title: 'Paciente cadastrado', detail: 'Ana Clara Oliveira', time: '12 dez', icon: UserRound, to: '/profissional/pacientes' },
+  ]
+  return (
+    <main className="pro-page">
+      <section className="pro-welcome">
+        <div>
+          <span className="section-kicker">AMBIENTE PROFISSIONAL</span>
+          <h1>Olá, profissional! <span aria-hidden="true">👋</span></h1>
+          <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus pacientes.</p>
+        </div>
+        <Link className="pro-primary-button" to="/profissional/pacientes"><Plus size={17} /> Novo paciente</Link>
+      </section>
+
+      <section className="pro-stats" aria-label="Indicadores">
+        {stats.map((stat) => {
+          const Icon = stat.icon
+          return <article className="pro-stat-card" key={stat.label}>
+            <span className="pro-stat-card__icon"><Icon size={20} /></span>
+            <span className="pro-stat-card__label">{stat.label}</span>
+            <strong>{stat.value}</strong>
+            <small>{stat.note}</small>
+          </article>
+        })}
+      </section>
+
+      <section className="pro-section">
+        <div className="pro-section-heading"><div><span className="section-kicker">ACESSO RÁPIDO</span><h2>O que você precisa hoje?</h2></div></div>
+        <div className="pro-shortcuts">
+          {shortcuts.map((item) => {
+            const Icon = item.icon
+            return <Link to={item.to} className="pro-shortcut" key={item.title}>
+              <span className="pro-shortcut__icon"><Icon size={20} /></span>
+              <span><strong>{item.title}</strong><small>{item.text}</small></span>
+              <ArrowRight size={17} />
+            </Link>
+          })}
+        </div>
+      </section>
+
+      <section className="pro-section">
+        <div className="pro-section-heading"><div><span className="section-kicker">ACONTECE NO ZURA</span><h2>Atualizações recentes</h2></div><span className="pro-subtle">Conteúdos demonstrativos</span></div>
+        <div className="pro-updates">
+          {recent.map((item) => {
+            const Icon = item.icon
+            return <Link className="pro-update" to={item.to} key={item.title}>
+              <span className="pro-update__icon"><Icon size={18} /></span>
+              <span className="pro-update__copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
+              <time>{item.time}</time>
+              <ArrowRight size={15} />
+            </Link>
+          })}
+        </div>
+      </section>
+      <p className="pro-demo-note"><ShieldCheck size={15} /> Os indicadores e as atualizações desta etapa utilizam dados demonstrativos.</p>
+    </main>
+  )
+}
+
+function DumbbellIcon({ size = 20 }: { size?: number }) {
+  return <Activity size={size} />
+}
+
+export function ProfessionalPatientsPage() {
+  const [patients, setPatients] = useState<Patient[]>(initialPatients)
+  const [query, setQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState('Todos')
+  const [sortBy, setSortBy] = useState('recentes')
+  const [formOpen, setFormOpen] = useState(false)
+  const [editing, setEditing] = useState<Patient | null>(null)
+  const [selected, setSelected] = useState<Patient | null>(null)
+  const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', childName: '', childAge: '' })
+  const [formError, setFormError] = useState('')
+  const filteredPatients = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase('pt-BR')
+    const result = patients.filter((patient) => {
+      const matchesText = !normalized || (patient.name + ' ' + patient.childName + ' ' + patient.email).toLocaleLowerCase('pt-BR').includes(normalized)
+      const matchesStatus = statusFilter === 'Todos' || patient.status === statusFilter
+      return matchesText && matchesStatus
+    })
+    return result.sort((a, b) => sortBy === 'alfabetica' ? a.name.localeCompare(b.name, 'pt-BR') : sortBy === 'antigos' ? a.id - b.id : b.id - a.id)
+  }, [patients, query, statusFilter, sortBy])
+
+  const openCreate = () => {
+    setEditing(null)
+    setForm({ name: '', email: '', phone: '', address: '', childName: '', childAge: '' })
+    setFormError('')
+    setFormOpen(true)
+  }
+  const openEdit = (patient: Patient) => {
+    setEditing(patient)
+    setForm({ name: patient.name, email: patient.email, phone: patient.phone, address: patient.address, childName: patient.childName, childAge: patient.childAge })
+    setFormError('')
+    setFormOpen(true)
+    setSelected(null)
+  }
+  const savePatient = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.childName.trim() || !form.childAge.trim()) {
+      setFormError('Preencha os campos obrigatórios para continuar.')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setFormError('Informe um e-mail válido.')
+      return
+    }
+    if (editing) {
+      const updated = { ...editing, ...form }
+      setPatients((current) => current.map((item) => item.id === editing.id ? updated : item))
+    } else {
+      const created = { id: Date.now(), ...form, status: 'Ativo' as PatientStatus, createdAt: new Date().toLocaleDateString('pt-BR') }
+      setPatients((current) => [created, ...current])
+    }
+    setFormOpen(false)
+  }
+  const toggleStatus = (patient: Patient) => {
+    const nextStatus: PatientStatus = patient.status === 'Ativo' ? 'Inativo' : 'Ativo'
+    setPatients((current) => current.map((item) => item.id === patient.id ? { ...item, status: nextStatus } : item))
+    setSelected((current) => current?.id === patient.id ? { ...current, status: nextStatus } : current)
+  }
+
+  return (
+    <main className="pro-page">
+      <PageHeading eyebrow="ACOMPANHAMENTO" title="Meus pacientes" description="Organize sua carteira e consulte as informações dos pacientes." action={<button className="pro-primary-button" type="button" onClick={openCreate}><Plus size={17} /> Novo paciente</button>} />
+      <section className="pro-toolbar">
+        <label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por nome, responsável ou e-mail..." aria-label="Buscar pacientes" />{query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca"><X size={16} /></button>}</label>
+        <label className="pro-select"><Filter size={16} /><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar por status"><option>Todos</option><option>Ativo</option><option>Inativo</option></select></label>
+        <label className="pro-select"><ArrowUpDown size={16} /><select value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Ordenar pacientes"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="alfabetica">Ordem alfabética</option></select></label>
+      </section>
+      <div className="pro-result-count">{filteredPatients.length} paciente(s) encontrado(s)</div>
+      <section className="pro-patient-grid">
+        {filteredPatients.map((patient) => (
+          <article className="pro-patient-card" key={patient.id}>
+            <div className="pro-patient-card__top"><span className="pro-avatar">{patient.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><StatusPill status={patient.status} /></div>
+            <h2>{patient.name}</h2>
+            <p className="pro-patient-card__child">Paciente: <strong>{patient.childName}</strong> · {patient.childAge}</p>
+            <div className="pro-patient-card__meta"><span><Mail size={14} />{patient.email}</span><span><Phone size={14} />{patient.phone}</span><span><CalendarDays size={14} />Cadastro em {patient.createdAt}</span></div>
+            <div className="pro-card-actions">
+              <button className="pro-secondary-button" type="button" onClick={() => setSelected(patient)}><Eye size={15} /> Visualizar</button>
+              <button className="pro-icon-button" type="button" onClick={() => openEdit(patient)} aria-label={'Editar ' + patient.name}><Pencil size={16} /></button>
+            </div>
+          </article>
+        ))}
+        {!filteredPatients.length && <div className="pro-empty"><Users size={28} /><strong>Nenhum paciente encontrado</strong><span>Tente alterar a busca ou os filtros.</span></div>}
+      </section>
+
+      {formOpen && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false) }}>
+        <section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-patient-form-title">
+          <header className="pro-modal__header"><div><span className="section-kicker">CADASTRO DEMONSTRATIVO</span><h2 id="pro-patient-form-title">{editing ? 'Editar paciente' : 'Novo paciente'}</h2></div><button className="pro-icon-button" type="button" onClick={() => setFormOpen(false)} aria-label="Fechar"><X size={18} /></button></header>
+          <form className="pro-form" onSubmit={savePatient}>
+            <label>Nome completo do responsável *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
+            <div className="pro-form__row"><label>E-mail *<input type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></label><label>Telefone *<input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label></div>
+            <label>Endereço<input value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} placeholder="Rua, número, cidade" /></label>
+            <div className="pro-form__row"><label>Nome da criança *<input value={form.childName} onChange={(event) => setForm({ ...form, childName: event.target.value })} required /></label><label>Idade da criança *<input value={form.childAge} onChange={(event) => setForm({ ...form, childAge: event.target.value })} required placeholder="Ex.: 6 anos" /></label></div>
+            {formError && <p className="pro-form__error" role="alert">{formError}</p>}
+            <div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setFormOpen(false)}>Cancelar</button><button className="pro-primary-button" type="submit"><Check size={16} /> Salvar paciente</button></div>
+            <p className="pro-form__hint">Os dados ficam somente nesta sessão e não são enviados ao banco de dados.</p>
+          </form>
+        </section>
+      </div>}
+
+      {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
+        <section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-patient-detail-title">
+          <header className="pro-modal__header"><div><span className="section-kicker">DETALHES DO PACIENTE</span><h2 id="pro-patient-detail-title">{selected.name}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header>
+          <div className="pro-detail-identity"><span className="pro-avatar pro-avatar--large">{selected.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><div><strong>{selected.childName}</strong><small>{selected.childAge} · Paciente</small></div><StatusPill status={selected.status} /></div>
+          <div className="pro-detail-grid"><div><span>Responsável</span><strong>{selected.name}</strong></div><div><span>E-mail</span><strong>{selected.email}</strong></div><div><span>Telefone</span><strong>{selected.phone}</strong></div><div><span>Endereço</span><strong>{selected.address || 'Não informado'}</strong></div><div><span>Data de cadastro</span><strong>{selected.createdAt}</strong></div><div><span>Profissional responsável</span><strong>Você</strong></div></div>
+          <div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => toggleStatus(selected)}>{selected.status === 'Ativo' ? 'Desativar paciente' : 'Ativar paciente'}</button><button className="pro-primary-button" type="button" onClick={() => openEdit(selected)}><Pencil size={15} /> Editar cadastro</button></div>
+        </section>
+      </div>}
+    </main>
+  )
+}
+
+export function ProfessionalExercisesPage() {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('Todas')
+  const [type, setType] = useState('Todos')
+  const [selected, setSelected] = useState<(typeof exerciseCourses)[number] | null>(null)
+  const categories = ['Todas', ...Array.from(new Set(exerciseCourses.map((item) => item.category)))]
+  const filtered = exerciseCourses.filter((item) => {
+    const matchesText = !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))
+    const matchesCategory = category === 'Todas' || item.category === category
+    const matchesType = type === 'Todos' || type === 'Vídeo'
+    return matchesText && matchesCategory && matchesType
+  })
+  return <main className="pro-page">
+    <PageHeading eyebrow="CONTEÚDO ZURA" title="Biblioteca de exercícios" description="Explore os exercícios disponíveis para complementar seu trabalho profissional." />
+    <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar exercício..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label><label className="pro-select"><Video size={16} /><select value={type} onChange={(event) => setType(event.target.value)}><option>Todos</option><option>Vídeo</option></select></label></section>
+    <div className="pro-result-count">{filtered.length} exercício(s) disponível(is)</div>
+    <section className="pro-library-grid">
+      {filtered.map((item, index) => <button className="pro-exercise-card" type="button" key={item.slug} onClick={() => setSelected(item)}>
+        <div className={'pro-exercise-cover ' + item.tone}><span className="pro-exercise-cover__brand">ZURA · BIBLIOTECA</span><span className="pro-exercise-cover__title">{item.title}</span><span className="pro-exercise-cover__type"><Video size={13} /> Vídeo demonstrativo</span></div>
+        <div className="pro-exercise-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><span className="pro-text-link">Visualizar exercício <ArrowRight size={14} /></span></div>
+      </button>)}
+      {!filtered.length && <div className="pro-empty"><Search size={28} /><strong>Nenhum exercício encontrado</strong><span>Altere os termos ou filtros da busca.</span></div>}
+    </section>
+    {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-title"><header className="pro-modal__header"><div><span className="section-kicker">BIBLIOTECA DE EXERCÍCIOS</span><h2 id="pro-exercise-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className={'pro-exercise-cover pro-exercise-cover--detail ' + selected.tone}><span className="pro-exercise-cover__brand">ZURA · CONTEÚDO OFICIAL</span><span className="pro-exercise-cover__title">{selected.title}</span></div><span className="pro-category">{selected.category}</span><p className="pro-modal__description">{selected.description}</p><div className="pro-info-row"><span><Video size={16} /> Conteúdo em vídeo</span><span><BadgeCheck size={16} /> Consulta profissional</span></div><div className="pro-modal__actions"><button className="pro-primary-button" type="button" onClick={() => setSelected(null)}>Concluir visualização</button></div></section></div>}
+  </main>
+}
+
+export function ProfessionalMaterialsPage() {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('Todas')
+  const [selected, setSelected] = useState<(typeof demoMaterials)[number] | null>(null)
+  const categories = ['Todas', ...Array.from(new Set(demoMaterials.map((item) => item.category)))]
+  const filtered = demoMaterials.filter((item) => (!query || (item.title + ' ' + item.description).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))) && (category === 'Todas' || item.category === category))
+  const makeContent = (item: (typeof demoMaterials)[number]) => 'ZURA — MATERIAL DE APOIO\n\n' + item.title + '\n\n' + item.description + '\n\nMaterial demonstrativo para apresentação da biblioteca profissional.\n'
+  return <main className="pro-page">
+    <PageHeading eyebrow="BIBLIOTECA ZURA" title="Materiais de apoio" description="Acesse conteúdos e materiais disponibilizados pelo Zura para apoiar sua prática profissional." />
+    <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar material..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label></section>
+    <div className="pro-result-count">{filtered.length} material(is) encontrado(s)</div>
+    <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><div className="pro-material-meta"><span>{item.date}</span><span>{item.size} · {item.pages} páginas</span></div><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar</button></div></div></article>)}</section>
+    {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-material-title"><header className="pro-modal__header"><div><span className="section-kicker">MATERIAL DE APOIO · EXEMPLO</span><h2 id="pro-material-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Prévia demonstrativa · PDF real será conectado posteriormente</span></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, makeContent(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
+  </main>
+}
+
+export function ProfessionalDocumentsPage() {
+  const [items, setItems] = useState(demoDocuments)
+  const [query, setQuery] = useState('')
+  const [selected, setSelected] = useState<(typeof demoDocuments)[number] | null>(null)
+  const filtered = items.filter((item) => !query || (item.title + ' ' + item.description).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')))
+  const markRead = (id: number) => {
+    setItems((current) => current.map((item) => item.id === id ? { ...item, unread: false } : item))
+    setSelected((current) => current?.id === id ? { ...current, unread: false } : current)
+  }
+  const contentFor = (item: (typeof demoDocuments)[number]) => 'ZURA — DOCUMENTO ADMINISTRATIVO\n\n' + item.title + '\n\n' + item.description + '\n\nDestinatários: ' + item.audience + '\nData de envio: ' + item.date + '\n'
+  return <main className="pro-page">
+    <PageHeading eyebrow="COMUNICADOS E ARQUIVOS" title="Meus documentos" description="Consulte os documentos e comunicados disponibilizados para você." />
+    <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar documento..." /></label><span className="pro-document-counter"><Bell size={16} /> {items.filter((item) => item.unread).length} não lido(s)</span></section>
+    <section className="pro-document-list">{filtered.map((item) => <article className={'pro-document-card' + (item.unread ? ' is-unread' : '')} key={item.id}><span className="pro-document-card__icon"><FileCheck2 size={22} /></span><div className="pro-document-card__main"><div className="pro-document-card__title"><h2>{item.title}</h2>{item.unread && <span className="pro-new-label">NOVO</span>}</div><p>{item.description}</p><div className="pro-document-card__meta"><span><CalendarDays size={13} />{item.date}</span><span><Users size={13} />{item.audience}</span><span>PDF demonstrativo</span></div></div><div className="pro-document-card__actions"><button className="pro-secondary-button" type="button" onClick={() => { setSelected(item); markRead(item.id) }}><Eye size={15} /> Visualizar</button><button className="pro-icon-button" type="button" aria-label="Baixar documento" onClick={() => { markRead(item.id); downloadExample(item.title, contentFor(item)) }}><Download size={17} /></button></div></article>)}</section>
+    {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-doc-title"><header className="pro-modal__header"><div><span className="section-kicker">DOCUMENTO RECEBIDO</span><h2 id="pro-doc-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Enviado em {selected.date} · {selected.audience}</span><StatusPill status="Lida" /></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, contentFor(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
+  </main>
+}
+
+export function ProfessionalProfilePage() {
+  const [editing, setEditing] = useState(false)
+  const [passwordOpen, setPasswordOpen] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [name, setName] = useState('Profissional Zura')
+  const [email, setEmail] = useState('profissional@exemplo.com')
+  const [phone, setPhone] = useState('(83) 99999-0000')
+  const [specialty, setSpecialty] = useState('Fisioterapia')
+  const [registration, setRegistration] = useState('CREFITO — demonstração')
+  const [passwordMessage, setPasswordMessage] = useState('')
+  const saveProfile = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setEditing(false); setSaved(true) }
+  const changePassword = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setPasswordMessage('Demonstração concluída. A alteração real da senha será conectada ao serviço de autenticação em uma próxima etapa.'); setPasswordOpen(false) }
+  return <main className="pro-page">
+    <PageHeading eyebrow="SUA CONTA" title="Meu perfil" description="Consulte e atualize suas informações profissionais." action={<button className="pro-secondary-button" type="button" onClick={() => setEditing((value) => !value)}><Pencil size={15} /> {editing ? 'Cancelar edição' : 'Editar perfil'}</button>} />
+    <section className="pro-profile-card"><div className="pro-profile-card__identity"><span className="pro-avatar pro-avatar--profile">{name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><div><h2>{name}</h2><p>Conta profissional · <StatusPill status="Ativo" /></p></div></div>
+      {saved && <p className="pro-success-message"><CheckCircle2 size={16} /> Informações atualizadas nesta demonstração.</p>}
+      {editing ? <form className="pro-form pro-profile-form" onSubmit={saveProfile}><label>Nome completo<input value={name} onChange={(event) => setName(event.target.value)} required /></label><div className="pro-form__row"><label>E-mail<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label><label>Telefone<input value={phone} onChange={(event) => setPhone(event.target.value)} /></label></div><div className="pro-form__row"><label>Área profissional<input value={specialty} onChange={(event) => setSpecialty(event.target.value)} /></label><label>Registro profissional<input value={registration} onChange={(event) => setRegistration(event.target.value)} /></label></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setEditing(false)}>Cancelar</button><button className="pro-primary-button" type="submit"><Check size={16} /> Salvar alterações</button></div></form> : <div className="pro-detail-grid"><div><span>Nome completo</span><strong>{name}</strong></div><div><span>E-mail</span><strong>{email}</strong></div><div><span>Telefone</span><strong>{phone}</strong></div><div><span>Área profissional</span><strong>{specialty}</strong></div><div><span>Registro profissional</span><strong>{registration}</strong></div><div><span>Data de cadastro</span><strong>01/12/2026</strong></div></div>}
+      <div className="pro-profile-security"><div><ShieldCheck size={18} /><span><strong>Segurança da conta</strong><small>Gerencie a senha de acesso à plataforma.</small></span></div><button className="pro-secondary-button" type="button" onClick={() => { setPasswordOpen(true); setPasswordMessage('') }}>Alterar senha</button></div>
+      {passwordMessage && <p className="pro-success-message"><CircleAlert size={16} /> {passwordMessage}</p>}
+    </section>
+    {passwordOpen && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setPasswordOpen(false) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-password-title"><header className="pro-modal__header"><div><span className="section-kicker">SEGURANÇA</span><h2 id="pro-password-title">Alterar senha</h2></div><button className="pro-icon-button" type="button" onClick={() => setPasswordOpen(false)} aria-label="Fechar"><X size={18} /></button></header><form className="pro-form" onSubmit={changePassword}><label>Senha atual<input type="password" required minLength={6} /></label><label>Nova senha<input type="password" required minLength={6} /></label><label>Confirmar nova senha<input type="password" required minLength={6} /></label><p className="pro-form__hint">Nesta etapa a tela é demonstrativa e não altera a senha real da conta.</p><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setPasswordOpen(false)}>Cancelar</button><button className="pro-primary-button" type="submit">Confirmar</button></div></form></section></div>}
+  </main>
+}
