@@ -130,7 +130,7 @@ export function AppHeader({ role = 'patient' }: AppHeaderProps) {
               const isActive = activeSection === label
               return (
                 <Link
-                  className={\`desktop-navigation__link\${isActive ? ' is-active' : ''}\`}
+                  className={`desktop-navigation__link${isActive ? ' is-active' : ''}`}
                   to={to}
                   key={label}
                   onClick={label === 'Início' ? goToHomeTop : undefined}
