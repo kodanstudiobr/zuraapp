@@ -403,6 +403,12 @@ export function ProfessionalExercisesPage() {
   const [isUploadingCover, setIsUploadingCover] = useState(false)
   const [isSavingExercise, setIsSavingExercise] = useState(false)
   const [expandedVideoId, setExpandedVideoId] = useState<string | null>(null)
+  const [mobileVideoEditor, setMobileVideoEditor] = useState<
+    | { source: 'create'; videoId: string; createIndex: number }
+    | { source: 'edit'; videoId: string; moduleIndex: number; lessonIndex: number }
+    | null
+  >(null)
+  const [isMobileViewport, setIsMobileViewport] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches)
   const [createOpen, setCreateOpen] = useState(false)
   const [createNotice, setCreateNotice] = useState('')
   const [createForm, setCreateForm] = useState({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [] as CourseLesson[] })
@@ -410,9 +416,29 @@ export function ProfessionalExercisesPage() {
     !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
   )
 
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 760px)')
+    const updateViewport = () => setIsMobileViewport(media.matches)
+    updateViewport()
+    media.addEventListener('change', updateViewport)
+    return () => media.removeEventListener('change', updateViewport)
+  }, [])
+
+  const openVideoEditor = (target:
+    | { source: 'create'; videoId: string; createIndex: number }
+    | { source: 'edit'; videoId: string; moduleIndex: number; lessonIndex: number }
+  ) => {
+    if (isMobileViewport) {
+      setMobileVideoEditor(target)
+      return
+    }
+    setExpandedVideoId((current) => current === target.videoId ? null : target.videoId)
+  }
+
   const openEditor = (item: ExerciseCourse) => {
     setDraft(JSON.parse(JSON.stringify(item)) as ExerciseCourse)
-    setExpandedVideoId(item.modules.flatMap((module) => module.lessons)[0]?.id ?? null)
+    setExpandedVideoId(isMobileViewport ? null : item.modules.flatMap((module) => module.lessons)[0]?.id ?? null)
+    setMobileVideoEditor(null)
     setEditorError('')
   }
 
@@ -429,17 +455,20 @@ export function ProfessionalExercisesPage() {
 
   const addCreateVideo = () => {
     const id = 'video-new-' + Date.now()
+    const createIndex = createForm.videos.length
     setCreateForm((current) => ({
       ...current,
-      videos: [...current.videos, { id, title: '', duration: '', url: '', description: '' }],
+      videos: [...current.videos, { id, title: '', url: '', description: '' }],
     }))
-    setExpandedVideoId(id)
+    if (isMobileViewport) setMobileVideoEditor({ source: 'create', videoId: id, createIndex })
+    else setExpandedVideoId(id)
   }
 
   const removeCreateVideo = (index: number) => {
     const removedId = createForm.videos[index]?.id
     setCreateForm((current) => ({ ...current, videos: current.videos.filter((_, videoIndex) => videoIndex !== index) }))
     if (removedId && expandedVideoId === removedId) setExpandedVideoId(null)
+    if (removedId && mobileVideoEditor?.videoId === removedId) setMobileVideoEditor(null)
   }
 
   const submitCreateLayout = (event: FormEvent<HTMLFormElement>) => {
@@ -489,7 +518,6 @@ export function ProfessionalExercisesPage() {
       lastModule.lessons.push({
         id: newVideoId,
         title: 'Novo vídeo ' + (totalVideos + 1),
-        duration: '',
         url: '',
         description: '',
       })
@@ -499,11 +527,6 @@ export function ProfessionalExercisesPage() {
   }
 
   const removeVideo = (moduleIndex: number, lessonIndex: number) => {
-    const totalVideos = draft?.modules.reduce((total, module) => total + module.lessons.length, 0) ?? 0
-    if (totalVideos <= 1) {
-      setEditorError('Mantenha pelo menos um vídeo no exercício.')
-      return
-    }
     setExpandedVideoId(null)
     setDraft((current) => current ? ({
       ...current,
@@ -667,9 +690,6 @@ export function ProfessionalExercisesPage() {
                         <label>Descrição do vídeo
                           <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
                         </label>
-                        <label>Duração (opcional)
-                          <input value={lesson.duration} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
-                        </label>
                       </div>
                     )}
                   </section>
@@ -704,11 +724,6 @@ export function ProfessionalExercisesPage() {
               <div className="pro-form-section-title">Informações do exercício</div>
               <label>Nome do exercício *
                 <input value={createForm.title} onChange={(event) => setCreateForm((current) => ({ ...current, title: event.target.value }))} placeholder="Ex.: Alongamento e mobilidade" required />
-              </label>
-              <label>Categoria *
-                <select value={createForm.category} onChange={(event) => setCreateForm((current) => ({ ...current, category: event.target.value }))}>
-                  <option>MOBILIDADE</option><option>MOVIMENTO</option><option>COORDENAÇÃO</option><option>FORTALECIMENTO</option><option>POSTURA</option><option>OUTROS</option>
-                </select>
               </label>
               <label>Descrição breve *
                 <textarea value={createForm.description} onChange={(event) => setCreateForm((current) => ({ ...current, description: event.target.value }))} placeholder="Apresente resumidamente o objetivo do exercício." required />
@@ -757,9 +772,6 @@ export function ProfessionalExercisesPage() {
                         </label>
                         <label>Descrição do vídeo
                           <textarea value={video.description ?? ''} onChange={(event) => updateCreateVideo(index, 'description', event.target.value)} placeholder="Descreva o conteúdo deste vídeo." />
-                        </label>
-                        <label>Duração (opcional)
-                          <input value={video.duration} onChange={(event) => updateCreateVideo(index, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
                         </label>
                       </div>
                     )}
