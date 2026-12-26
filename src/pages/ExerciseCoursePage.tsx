@@ -41,7 +41,7 @@ export function ExerciseCoursePage() {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [slug])
 
-  if (!course) {
+  if (!course || !activeLesson) {
     return (
       <main className="course-page course-page--not-found">
         <h1>Conteúdo não encontrado</h1>
@@ -51,8 +51,8 @@ export function ExerciseCoursePage() {
     )
   }
 
-  const activeIndex = allLessons.findIndex((lesson) => lesson.id === activeLessonId)
-  const activeLesson = allLessons[Math.max(0, activeIndex)]
+  const activeLesson = allLessons.find((lesson) => lesson.id === activeLessonId) ?? allLessons[0]
+  const activeIndex = activeLesson ? allLessons.findIndex((lesson) => lesson.id === activeLesson.id) : -1
   const selectLesson = (lessonId: string) => {
     setActiveLessonId(lessonId)
   }
