@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
   ResponsiveContainer,
@@ -144,8 +144,8 @@ export function ProfessionalDashboardPage() {
   }
 
   const shortcuts = [
-    { title: 'Cadastrar Usuário', to: '/profissional/pacientes', icon: UserRound },
-    { title: 'Cadastrar Exercício', to: '/profissional/exercicios', icon: Dumbbell },
+    { title: 'Cadastrar Usuário', to: '/profissional/pacientes', icon: UserRound, state: { openCreateModal: true } },
+    { title: 'Cadastrar Exercício', to: '/profissional/exercicios', icon: Dumbbell, state: { openCreateModal: true } },
   ]
   const recent = [
     { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
@@ -158,7 +158,6 @@ export function ProfessionalDashboardPage() {
     <main className="pro-page pro-dashboard">
       <div className="pro-dashboard-mobile-heading">
         <span className="section-kicker">PAINEL ADMINISTRADOR</span>
-        <Link className="pro-primary-button" to="/profissional/pacientes"><Plus size={16} /> Cadastrar Usuário</Link>
       </div>
 
       <header className="pro-dashboard-header">
@@ -167,10 +166,7 @@ export function ProfessionalDashboardPage() {
           <h1>Olá, {professionalName}! <span aria-hidden="true">👋</span></h1>
           <p>Que bom ter você por aqui. Veja o resumo do seu espaço no Zura.</p>
         </div>
-        <div className="pro-dashboard-header__meta">
-          <span className="pro-dashboard-live"><i /> Painel atualizado</span>
-          <span className="pro-dashboard-period"><CalendarDays size={14} /> Visão geral</span>
-        </div>
+
       </header>
 
       <section className="pro-stats pro-dashboard-stats" aria-label="Indicadores">
@@ -193,19 +189,13 @@ export function ProfessionalDashboardPage() {
         <article className="pro-dashboard-panel pro-dashboard-panel--bars">
           <header className="pro-dashboard-panel__header">
             <div>
-              <span className="pro-dashboard-eyebrow">RESUMO DA OPERAÇÃO</span>
-              <h2>Visão geral</h2>
-              <p>Indicadores de usuários da sua carteira.</p>
+              <h2>Visão Geral</h2>
+              <p>Indicadores de usuários do seu Zura.</p>
             </div>
-            <button
-              className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
-              type="button"
-              aria-pressed={analyticsView === 'content'}
-              onClick={() => setAnalyticsView((current) => current === 'users' ? 'content' : 'users')}
-            >
-              {analyticsView === 'users' ? 'Conteúdo' : 'Usuários'}
-              <ArrowUpRight size={13} />
-            </button>
+            <div className="pro-dashboard-tabs pro-dashboard-tabs__toggle" role="group" aria-label="Selecionar gráfico">
+              <button type="button" className={analyticsView === 'users' ? 'is-active' : ''} aria-pressed={analyticsView === 'users'} onClick={() => setAnalyticsView('users')}>USUÁRIOS</button>
+              <button type="button" className={analyticsView === 'content' ? 'is-active' : ''} aria-pressed={analyticsView === 'content'} onClick={() => setAnalyticsView('content')}>CONTEÚDO</button>
+            </div>
           </header>
           <div className="pro-dashboard-chart">
             <ResponsiveContainer width="100%" height="100%">
@@ -243,19 +233,13 @@ export function ProfessionalDashboardPage() {
         <article className="pro-dashboard-panel pro-dashboard-panel--donut">
           <header className="pro-dashboard-panel__header">
             <div>
-              <span className="pro-dashboard-eyebrow">BIBLIOTECA ZURA</span>
-              <h2><span className="pro-dashboard-donut-title-desktop">Conteúdos cadastrados</span><span className="pro-dashboard-donut-title-mobile">Visão geral</span></h2>
-              <p>Distribuição por tipo de conteúdo.</p>
+              <h2>Conteúdos cadastrados</h2>
+              <p>Distribuição do seu conteúdo.</p>
             </div>
-            <button
-              className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
-              type="button"
-              aria-pressed={analyticsView === 'users'}
-              onClick={() => setAnalyticsView((current) => current === 'content' ? 'users' : 'content')}
-            >
-              Usuários
-              <ArrowUpRight size={13} />
-            </button>
+            <div className="pro-dashboard-tabs pro-dashboard-tabs__toggle" role="group" aria-label="Selecionar gráfico">
+              <button type="button" className={analyticsView === 'users' ? 'is-active' : ''} aria-pressed={analyticsView === 'users'} onClick={() => setAnalyticsView('users')}>USUÁRIOS</button>
+              <button type="button" className={analyticsView === 'content' ? 'is-active' : ''} aria-pressed={analyticsView === 'content'} onClick={() => setAnalyticsView('content')}>CONTEÚDO</button>
+            </div>
           </header>
           <div className="pro-dashboard-donut-wrap">
             <ResponsiveContainer width="100%" height="100%">
@@ -305,7 +289,7 @@ export function ProfessionalDashboardPage() {
         <div className="pro-shortcuts">
           {shortcuts.map((item) => {
             const Icon = item.icon
-            return <Link to={item.to} className="pro-shortcut" key={item.title}>
+            return <Link to={item.to} state={item.state} className="pro-shortcut" key={item.title}>
               <span className="pro-shortcut__icon"><Icon size={22} strokeWidth={1.9} /></span>
               <strong>{item.title}</strong>
               <ArrowRight size={18} />
@@ -341,6 +325,8 @@ export function ProfessionalDashboardPage() {
 
 
 export function ProfessionalPatientsPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [patients, setPatients] = useState<Patient[]>(initialPatients)
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('Todos')
@@ -388,6 +374,13 @@ export function ProfessionalPatientsPage() {
     setFormError('')
     setFormOpen(true)
   }
+
+  useEffect(() => {
+    const routeState = location.state as { openCreateModal?: boolean } | null
+    if (!routeState?.openCreateModal) return
+    openCreate()
+    navigate(location.pathname, { replace: true, state: null })
+  }, [location.key])
 
   const openEdit = (patient: Patient) => {
     setEditing(patient)
@@ -621,6 +614,8 @@ export function ProfessionalPatientsPage() {
 }
 
 export function ProfessionalExercisesPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const exerciseLibrary = useExerciseLibrary()
   const [query, setQuery] = useState('')
   const [draft, setDraft] = useState<ExerciseCourse | null>(null)
@@ -679,6 +674,13 @@ export function ProfessionalExercisesPage() {
     setCreateNotice('')
     setCreateOpen(true)
   }
+
+  useEffect(() => {
+    const routeState = location.state as { openCreateModal?: boolean } | null
+    if (!routeState?.openCreateModal) return
+    openCreateForm()
+    navigate(location.pathname, { replace: true, state: null })
+  }, [location.key])
 
   const updateCreateVideo = (index: number, field: keyof CourseLesson, value: string) => {
     setCreateForm((current) => ({ ...current, videos: current.videos.map((video, videoIndex) => videoIndex === index ? { ...video, [field]: value } : video) }))
