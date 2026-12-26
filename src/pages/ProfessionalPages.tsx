@@ -134,16 +134,16 @@ export function ProfessionalDashboardPage() {
         { label: 'Total', value: initialPatients.length, to: '/profissional/pacientes', color: 'blue' },
       ]
   const contentSegments = [
-    { label: 'Exercícios', value: exerciseLibrary.length, color: '#02ccbc', to: '/profissional/exercicios' },
-    { label: 'Materiais', value: demoMaterials.length, color: '#728fda', to: '/profissional/materiais' },
-    { label: 'Documentos', value: demoDocuments.length, color: '#9a83c9', to: '/profissional/documentos' },
+    { label: 'Exercícios', value: exerciseLibrary.length, color: 'var(--zura-chart-primary)', to: '/profissional/exercicios' },
+    { label: 'Materiais', value: demoMaterials.length, color: 'var(--zura-chart-secondary)', to: '/profissional/materiais' },
+    { label: 'Documentos', value: demoDocuments.length, color: 'var(--zura-chart-tertiary)', to: '/profissional/documentos' },
   ]
   const totalContent = contentSegments.reduce((total, item) => total + item.value, 0)
   const chartColors: Record<string, string> = {
-    teal: '#02ccbc',
-    blue: '#728fda',
-    violet: '#9a83c9',
-    muted: '#657273',
+    teal: 'var(--zura-chart-primary)',
+    blue: 'var(--zura-chart-secondary)',
+    violet: 'var(--zura-chart-tertiary)',
+    muted: 'var(--zura-chart-muted)',
   }
 
   const shortcuts = [
@@ -210,26 +210,26 @@ export function ProfessionalDashboardPage() {
           <div className="pro-dashboard-chart">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartItems} margin={{ top: 12, right: 10, left: -18, bottom: 0 }}>
-                <CartesianGrid stroke="#283334" strokeDasharray="4 5" vertical={false} />
+                <CartesianGrid stroke="var(--zura-chart-grid)" strokeDasharray="4 5" vertical={false} />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#93a2a3', fontSize: 10 }}
+                  tick={{ fill: 'var(--zura-color-muted)', fontSize: 10 }}
                   dy={9}
                 />
                 <YAxis
                   allowDecimals={false}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#728182', fontSize: 9 }}
+                  tick={{ fill: 'var(--zura-color-muted)', fontSize: 9 }}
                   width={34}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(2, 204, 188, .08)' }}
-                  contentStyle={{ background: '#101718', border: '1px solid #344445', borderRadius: 12, boxShadow: '0 14px 35px rgba(0,0,0,.35)', color: '#f3ffff', fontSize: 11 }}
-                  labelStyle={{ color: '#a9b8b8', marginBottom: 4 }}
-                  itemStyle={{ color: '#02ccbc' }}
+                  cursor={{ fill: 'var(--zura-chart-hover)' }}
+                  contentStyle={{ background: 'var(--zura-chart-tooltip-bg)', border: '1px solid var(--zura-chart-tooltip-border)', borderRadius: 12, boxShadow: 'var(--zura-shadow)', color: 'var(--zura-chart-tooltip-text)', fontSize: 11 }}
+                  labelStyle={{ color: 'var(--zura-color-text)', marginBottom: 4 }}
+                  itemStyle={{ color: 'var(--zura-chart-primary)' }}
                   formatter={(value) => [value, 'Quantidade']}
                 />
                 <Bar dataKey="value" radius={[8, 8, 3, 3]} maxBarSize={58} animationDuration={650}>
@@ -257,8 +257,9 @@ export function ProfessionalDashboardPage() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Tooltip
-                  contentStyle={{ background: '#101718', border: '1px solid #344445', borderRadius: 12, boxShadow: '0 14px 35px rgba(0,0,0,.35)', color: '#f3ffff', fontSize: 11 }}
-                  itemStyle={{ color: '#02ccbc' }}
+                  contentStyle={{ background: 'var(--zura-chart-tooltip-bg)', border: '1px solid var(--zura-chart-tooltip-border)', borderRadius: 12, boxShadow: 'var(--zura-shadow)', color: 'var(--zura-chart-tooltip-text)', fontSize: 11 }}
+                  labelStyle={{ color: 'var(--zura-color-text)' }}
+                  itemStyle={{ color: 'var(--zura-chart-primary)' }}
                   formatter={(value) => [value, 'Itens']}
                 />
                 <Pie
@@ -269,7 +270,7 @@ export function ProfessionalDashboardPage() {
                   outerRadius="83%"
                   paddingAngle={3}
                   cornerRadius={5}
-                  stroke="#101515"
+                  stroke="var(--zura-color-surface)"
                   strokeWidth={3}
                   animationDuration={650}
                 >
