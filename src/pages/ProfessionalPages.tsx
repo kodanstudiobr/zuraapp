@@ -458,7 +458,7 @@ export function ProfessionalExercisesPage() {
     const createIndex = createForm.videos.length
     setCreateForm((current) => ({
       ...current,
-      videos: [...current.videos, { id, title: '', url: '', description: '' }],
+      videos: [...current.videos, { id, title: '', duration: '', url: '', description: '' }],
     }))
     if (isMobileViewport) setMobileVideoEditor({ source: 'create', videoId: id, createIndex })
     else setExpandedVideoId(id)
@@ -524,6 +524,7 @@ export function ProfessionalExercisesPage() {
       lastModule.lessons.push({
         id: newVideoId,
         title: 'Novo vídeo ' + (totalVideos + 1),
+        duration: '',
         url: '',
         description: '',
       })
