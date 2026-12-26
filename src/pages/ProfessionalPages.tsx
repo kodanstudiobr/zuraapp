@@ -133,7 +133,7 @@ export function ProfessionalDashboardPage() {
           </div>
           <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Cadastrar Usuário</Link>
         </div>
-        <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
+        <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Cadastrar Usuário</Link>
       </section>
 
       <div className="pro-desktop-greeting" aria-label="Saudação"><h1>Olá, {professionalName}! <span aria-hidden="true">👋</span></h1><p>Que bom ter você por aqui.</p></div>
