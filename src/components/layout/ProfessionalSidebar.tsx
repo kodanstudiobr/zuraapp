@@ -1,10 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { Activity, BookOpen, FileText, House, Users, UserRound } from 'lucide-react'
+import { Dumbbell, BookOpen, FileText, House, Users, UserRound } from 'lucide-react'
 
 const navigationItems = [
   { label: 'Visão geral', to: '/profissional', icon: House, end: true },
   { label: 'Usuários', to: '/profissional/pacientes', icon: Users },
-  { label: 'Exercícios', to: '/profissional/exercicios', icon: Activity },
+  { label: 'Exercícios', to: '/profissional/exercicios', icon: Dumbbell },
   { label: 'Materiais', to: '/profissional/materiais', icon: BookOpen },
   { label: 'Documentos', to: '/profissional/documentos', icon: FileText },
   { label: 'Meu perfil', to: '/profissional/perfil', icon: UserRound },
