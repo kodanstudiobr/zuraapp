@@ -190,42 +190,38 @@ export function ProfessionalDashboardPage() {
         })}
       </section>
 
-      <section className="pro-dashboard-analytics" aria-label="Análises do painel">
+            <section className={'pro-dashboard-analytics ' + (analyticsView === 'content' ? 'is-content-view' : 'is-users-view')} aria-label="Análises do painel">
+        <div className="pro-dashboard-mobile-chart-toggle">
+          <span>Visualizar</span>
+          <button
+            className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
+            type="button"
+            aria-pressed={analyticsView === 'content'}
+            onClick={() => setAnalyticsView((current) => current === 'users' ? 'content' : 'users')}
+          >
+            {analyticsView === 'users' ? 'Conteúdos' : 'Usuários'}
+            <ArrowUpRight size={13} />
+          </button>
+        </div>
+
         <article className="pro-dashboard-panel pro-dashboard-panel--bars">
           <header className="pro-dashboard-panel__header">
             <div>
               <span className="pro-dashboard-eyebrow">RESUMO DA OPERAÇÃO</span>
               <h2>Visão geral</h2>
-              <p>Acompanhe os principais números do seu espaço.</p>
+              <p>Indicadores de usuários da sua carteira.</p>
             </div>
-            <button
-              className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
-              type="button"
-              aria-pressed={analyticsView === 'content'}
-              onClick={() => setAnalyticsView((current) => current === 'users' ? 'content' : 'users')}
-            >
-              {analyticsView === 'users' ? 'Conteúdo' : 'Usuários'}
-              <ArrowUpRight size={13} />
-            </button>
           </header>
           <div className="pro-dashboard-chart">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartItems} margin={{ top: 12, right: 10, left: -18, bottom: 0 }}>
+              <BarChart data={analyticsView === 'users' ? chartItems : [
+                { label: 'Exercícios', value: exerciseLibrary.length, to: '/profissional/exercicios', color: 'white' },
+                { label: 'Materiais', value: demoMaterials.length, to: '/profissional/materiais', color: 'sea' },
+                { label: 'Documentos', value: demoDocuments.length, to: '/profissional/documentos', color: 'graphite' },
+              ]} margin={{ top: 12, right: 10, left: -18, bottom: 0 }}>
                 <CartesianGrid stroke="var(--zura-chart-grid)" strokeDasharray="4 5" vertical={false} />
-                <XAxis
-                  dataKey="label"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: 'var(--zura-color-muted)', fontSize: 10 }}
-                  dy={9}
-                />
-                <YAxis
-                  allowDecimals={false}
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: 'var(--zura-color-muted)', fontSize: 9 }}
-                  width={34}
-                />
+                <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: 'var(--zura-color-muted)', fontSize: 10 }} dy={9} />
+                <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: 'var(--zura-color-muted)', fontSize: 9 }} width={34} />
                 <Tooltip
                   cursor={{ fill: 'var(--zura-chart-hover)' }}
                   contentStyle={{ background: 'var(--zura-chart-tooltip-bg)', border: '1px solid var(--zura-chart-tooltip-border)', borderRadius: 12, boxShadow: 'var(--zura-shadow)', color: 'var(--zura-chart-tooltip-text)', fontSize: 11 }}
@@ -234,14 +230,18 @@ export function ProfessionalDashboardPage() {
                   formatter={(value) => [value, 'Quantidade']}
                 />
                 <Bar dataKey="value" radius={[8, 8, 3, 3]} maxBarSize={58} animationDuration={650}>
-                  {chartItems.map((item) => <Cell key={item.label} fill={chartColors[item.color]} />)}
+                  {(analyticsView === 'users' ? chartItems : [
+                    { label: 'Exercícios', value: exerciseLibrary.length, to: '/profissional/exercicios', color: 'white' },
+                    { label: 'Materiais', value: demoMaterials.length, to: '/profissional/materiais', color: 'sea' },
+                    { label: 'Documentos', value: demoDocuments.length, to: '/profissional/documentos', color: 'graphite' },
+                  ]).map((item) => <Cell key={item.label} fill={chartColors[item.color]} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
           <footer className="pro-dashboard-panel__footer">
-            <span><TrendingUp size={14} /> Números da biblioteca e da carteira</span>
-            <span>Selecione uma coluna para abrir a seção</span>
+            <span><TrendingUp size={14} /> Usuários ativos, inativos e total</span>
+            <span>Dados demonstrativos</span>
           </footer>
         </article>
 
@@ -267,8 +267,8 @@ export function ProfessionalDashboardPage() {
                   data={contentSegments}
                   dataKey="value"
                   nameKey="label"
-                  innerRadius={0}
-                  outerRadius="82%"
+                  innerRadius="63%"
+                  outerRadius="83%"
                   paddingAngle={3}
                   cornerRadius={5}
                   stroke="var(--zura-color-surface)"
@@ -279,6 +279,10 @@ export function ProfessionalDashboardPage() {
                 </Pie>
               </PieChart>
             </ResponsiveContainer>
+            <div className="pro-dashboard-donut-center">
+              <strong>{contentSegments.reduce((total, item) => total + item.value, 0)}</strong>
+              <span>conteúdos</span>
+            </div>
           </div>
           <div className="pro-dashboard-legend">
             {contentSegments.map((item) => (
