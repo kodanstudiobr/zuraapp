@@ -7,7 +7,8 @@ import {
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
 } from 'lucide-react'
-import { exerciseCourses } from '../data/exerciseCourses'
+import { exerciseCourses, type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
+import { saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
 import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
 type PatientStatus = 'Ativo' | 'Inativo'
@@ -382,29 +383,188 @@ export function ProfessionalPatientsPage() {
 }
 
 export function ProfessionalExercisesPage() {
+  const exerciseLibrary = useExerciseLibrary()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('Todas')
   const [type, setType] = useState('Todos')
-  const [selected, setSelected] = useState<(typeof exerciseCourses)[number] | null>(null)
-  const categories = ['Todas', ...Array.from(new Set(exerciseCourses.map((item) => item.category)))]
-  const filtered = exerciseCourses.filter((item) => {
+  const [selected, setSelected] = useState<ExerciseCourse | null>(null)
+  const [draft, setDraft] = useState<ExerciseCourse | null>(null)
+  const [editorError, setEditorError] = useState('')
+  const categories = ['Todas', ...Array.from(new Set(exerciseLibrary.map((item) => item.category)))]
+  const filtered = exerciseLibrary.filter((item) => {
     const matchesText = !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))
     const matchesCategory = category === 'Todas' || item.category === category
     const matchesType = type === 'Todos' || type === 'Vídeo'
     return matchesText && matchesCategory && matchesType
   })
+
+  const openEditor = (item: ExerciseCourse) => {
+    setDraft(JSON.parse(JSON.stringify(item)) as ExerciseCourse)
+    setEditorError('')
+  }
+
+  const updateLesson = (moduleIndex: number, lessonIndex: number, field: keyof CourseLesson, value: string) => {
+    setDraft((current) => current ? ({
+      ...current,
+      modules: current.modules.map((module, currentModuleIndex) => currentModuleIndex !== moduleIndex
+        ? module
+        : {
+            ...module,
+            lessons: module.lessons.map((lesson, currentLessonIndex) => currentLessonIndex !== lessonIndex
+              ? lesson
+              : { ...lesson, [field]: value }),
+          }),
+    }) : current)
+  }
+
+  const addVideo = () => {
+    setDraft((current) => {
+      if (!current) return current
+      const modules = current.modules.map((module) => ({ ...module, lessons: [...module.lessons] }))
+      if (!modules.length) modules.push({ id: 'mod-novos-videos', title: 'Vídeos', lessons: [] })
+      const totalVideos = modules.reduce((total, module) => total + module.lessons.length, 0)
+      const lastModule = modules[modules.length - 1]
+      lastModule.lessons.push({
+        id: 'video-' + Date.now(),
+        title: 'Novo vídeo ' + (totalVideos + 1),
+        duration: '',
+        url: '',
+        description: '',
+      })
+      return { ...current, modules }
+    })
+  }
+
+  const removeVideo = (moduleIndex: number, lessonIndex: number) => {
+    setDraft((current) => current ? ({
+      ...current,
+      modules: current.modules.map((module, currentModuleIndex) => currentModuleIndex !== moduleIndex
+        ? module
+        : { ...module, lessons: module.lessons.filter((_, currentLessonIndex) => currentLessonIndex !== lessonIndex) }),
+    }) : current)
+  }
+
+  const saveExercise = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!draft) return
+    if (!draft.title.trim() || !draft.description.trim()) {
+      setEditorError('Informe o título e a descrição do exercício.')
+      return
+    }
+    const updatedLibrary = exerciseLibrary.map((item) => item.slug === draft.slug ? draft : item)
+    try {
+      saveExerciseLibrary(updatedLibrary)
+      setSelected(null)
+      setDraft(null)
+      setEditorError('')
+    } catch (error) {
+      setEditorError(error instanceof Error ? error.message : 'Não foi possível salvar as alterações.')
+    }
+  }
+
+  const renderExerciseCover = (item: ExerciseCourse, detail = false) => (
+    <div className={`exercise-card__cover ${item.tone}${item.coverImage ? ' has-cover-image' : ''}${detail ? ' exercise-card__cover--detail' : ''}`}>
+      {item.coverImage && <img className="exercise-card__cover-image" src={item.coverImage} alt="" />}
+      <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
+      <span className="cover-category">{item.category}</span>
+    </div>
+  )
+
   return <main className="pro-page">
     <PageHeading eyebrow="CONTEÚDO ZURA" title="Biblioteca de exercícios" description="Explore os exercícios disponíveis para complementar seu trabalho profissional." />
-    <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar exercício..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label><label className="pro-select"><Video size={16} /><select value={type} onChange={(event) => setType(event.target.value)}><option>Todos</option><option>Vídeo</option></select></label></section>
+    <section className="pro-toolbar">
+      <label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar exercício..." /></label>
+      <label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
+      <label className="pro-select"><Video size={16} /><select value={type} onChange={(event) => setType(event.target.value)}><option>Todos</option><option>Vídeo</option></select></label>
+    </section>
     <div className="pro-result-count">{filtered.length} exercício(s) disponível(is)</div>
     <section className="pro-library-grid">
-      {filtered.map((item) => <button className="pro-exercise-card" type="button" key={item.slug} onClick={() => setSelected(item)}>
-        <div className={'pro-exercise-cover ' + item.tone}><span className="pro-exercise-cover__brand">ZURA · BIBLIOTECA</span><span className="pro-exercise-cover__title">{item.title}</span><span className="pro-exercise-cover__type"><Video size={13} /> Vídeo demonstrativo</span></div>
-        <div className="pro-exercise-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><span className="pro-text-link">Visualizar exercício <ArrowRight size={14} /></span></div>
-      </button>)}
+      {filtered.map((item) => <article className="pro-exercise-card" key={item.slug}>
+        <button className="pro-exercise-card__open" type="button" onClick={() => setSelected(item)}>
+          {renderExerciseCover(item)}
+          <div className="pro-exercise-card__body">
+            <span className="pro-category">{item.category}</span>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            <span className="pro-text-link">Visualizar exercício <ArrowRight size={14} /></span>
+          </div>
+        </button>
+        <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => openEditor(item)}>
+          <Pencil size={14} /> Editar Exercício
+        </button>
+      </article>)}
       {!filtered.length && <div className="pro-empty"><Search size={28} /><strong>Nenhum exercício encontrado</strong><span>Altere os termos ou filtros da busca.</span></div>}
     </section>
-    {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-title"><header className="pro-modal__header"><div><span className="section-kicker">BIBLIOTECA DE EXERCÍCIOS</span><h2 id="pro-exercise-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className={'pro-exercise-cover pro-exercise-cover--detail ' + selected.tone}><span className="pro-exercise-cover__brand">ZURA · CONTEÚDO OFICIAL</span><span className="pro-exercise-cover__title">{selected.title}</span></div><span className="pro-category">{selected.category}</span><p className="pro-modal__description">{selected.description}</p><div className="pro-info-row"><span><Video size={16} /> Conteúdo em vídeo</span><span><BadgeCheck size={16} /> Consulta profissional</span></div><div className="pro-modal__actions"><button className="pro-primary-button" type="button" onClick={() => setSelected(null)}>Concluir visualização</button></div></section></div>}
+
+    {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
+      <section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-title">
+        <header className="pro-modal__header">
+          <div><span className="section-kicker">BIBLIOTECA DE EXERCÍCIOS</span><h2 id="pro-exercise-title">{selected.title}</h2></div>
+          <button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button>
+        </header>
+        {renderExerciseCover(selected, true)}
+        <span className="pro-category">{selected.category}</span>
+        <p className="pro-modal__description">{selected.description}</p>
+        <div className="pro-info-row">
+          <span><Video size={16} /> {selected.modules.reduce((total, module) => total + module.lessons.length, 0)} vídeo(s)</span>
+          <span><BadgeCheck size={16} /> Consulta profissional</span>
+        </div>
+        <div className="pro-modal__actions"><button className="pro-primary-button" type="button" onClick={() => setSelected(null)}>Concluir visualização</button></div>
+      </section>
+    </div>}
+
+    {draft && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) { setDraft(null); setEditorError('') } }}>
+      <section className="pro-modal pro-exercise-editor" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-editor-title">
+        <header className="pro-modal__header">
+          <div><span className="section-kicker">GERENCIAR CONTEÚDO</span><h2 id="pro-exercise-editor-title">Editar exercício</h2></div>
+          <button className="pro-icon-button" type="button" onClick={() => { setDraft(null); setEditorError('') }} aria-label="Fechar"><X size={18} /></button>
+        </header>
+        <form className="pro-form pro-exercise-editor__form" onSubmit={saveExercise}>
+          <label>Título do exercício
+            <input value={draft.title} onChange={(event) => setDraft((current) => current ? { ...current, title: event.target.value } : current)} required />
+          </label>
+          <label>Descrição do exercício
+            <textarea value={draft.description} onChange={(event) => setDraft((current) => current ? { ...current, description: event.target.value } : current)} required />
+          </label>
+          <label>Imagem de capa (URL pública)
+            <input type="url" value={draft.coverImage ?? ''} onChange={(event) => setDraft((current) => current ? { ...current, coverImage: event.target.value } : current)} placeholder="https://exemplo.com/imagem.jpg" />
+          </label>
+          {draft.coverImage && <div className="pro-exercise-editor__preview">
+            <img src={draft.coverImage} alt="Prévia da capa do exercício" />
+            <span>Prévia da imagem de capa. A proporção exibida aos pacientes será a mesma da biblioteca de exercícios.</span>
+          </div>}
+
+          <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
+          <p className="pro-exercise-editor__hint">Informe o endereço do vídeo e uma descrição para cada aula. Links do YouTube e Vimeo são aceitos.</p>
+          {draft.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ moduleIndex, lessonIndex, lesson }))).map(({ moduleIndex, lessonIndex, lesson }, index) => (
+            <section className="pro-exercise-editor__video" key={lesson.id}>
+              <div className="pro-exercise-editor__video-header">
+                <strong>Vídeo {index + 1}</strong>
+                <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={13} /> Remover</button>
+              </div>
+              <label>Título do vídeo
+                <input value={lesson.title} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'title', event.target.value)} required />
+              </label>
+              <label>URL do vídeo
+                <input type="url" value={lesson.url ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." />
+              </label>
+              <label>Descrição do vídeo
+                <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
+              </label>
+              <label>Duração (opcional)
+                <input value={lesson.duration} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
+              </label>
+            </section>
+          ))}
+          <button className="pro-exercise-editor__add" type="button" onClick={addVideo}><Plus size={15} /> Adicionar vídeo</button>
+          {editorError && <p className="pro-form__error" role="alert">{editorError}</p>}
+          <div className="pro-modal__actions">
+            <button className="pro-secondary-button" type="button" onClick={() => { setDraft(null); setEditorError('') }}>Cancelar</button>
+            <button className="pro-primary-button" type="submit"><Check size={15} /> Salvar exercício</button>
+          </div>
+        </form>
+      </section>
+    </div>}
   </main>
 }
 
