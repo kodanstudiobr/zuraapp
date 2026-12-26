@@ -2,6 +2,18 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Cell,
+  PieChart,
+  Pie,
+} from 'recharts'
+import {
   Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ArrowUpRight, ChevronRight, ChevronDown, BookOpen, CalendarDays, TrendingUp,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
@@ -121,21 +133,18 @@ export function ProfessionalDashboardPage() {
         { label: 'Inativos', value: inactiveUsers, to: '/profissional/pacientes', color: 'muted' },
         { label: 'Total', value: initialPatients.length, to: '/profissional/pacientes', color: 'blue' },
       ]
-  const maxChartValue = Math.max(1, ...chartItems.map((item) => item.value))
   const contentSegments = [
     { label: 'Exercícios', value: exerciseLibrary.length, color: '#02ccbc', to: '/profissional/exercicios' },
     { label: 'Materiais', value: demoMaterials.length, color: '#728fda', to: '/profissional/materiais' },
     { label: 'Documentos', value: demoDocuments.length, color: '#9a83c9', to: '/profissional/documentos' },
   ]
   const totalContent = contentSegments.reduce((total, item) => total + item.value, 0)
-  let donutCursor = 0
-  const donutStops = contentSegments.map((item) => {
-    const startAngle = totalContent ? (donutCursor / totalContent) * 100 : 0
-    donutCursor += item.value
-    const endAngle = totalContent ? (donutCursor / totalContent) * 100 : 100
-    return item.value ? item.color + ' ' + startAngle + '% ' + endAngle + '%' : ''
-  }).filter(Boolean).join(', ')
-  const donutStyle = { background: totalContent ? 'conic-gradient(' + donutStops + ')' : '#2b3030' }
+  const chartColors: Record<string, string> = {
+    teal: '#02ccbc',
+    blue: '#728fda',
+    violet: '#9a83c9',
+    muted: '#657273',
+  }
 
   const shortcuts = [
     { title: 'Cadastrar usuário', text: 'Adicione alguém à sua carteira.', to: '/profissional/pacientes', icon: Plus },
@@ -199,18 +208,35 @@ export function ProfessionalDashboardPage() {
             </div>
           </header>
           <div className="pro-dashboard-chart">
-            <div className="pro-dashboard-chart__grid" aria-hidden="true">
-              <span /><span /><span /><span />
-            </div>
-            <div className="pro-dashboard-chart__bars">
-              {chartItems.map((item) => (
-                <Link className={'pro-dashboard-bar pro-dashboard-bar--' + item.color} to={item.to} key={item.label} title={'Abrir ' + item.label}>
-                  <strong>{item.value}</strong>
-                  <span className="pro-dashboard-bar__track"><i style={{ height: Math.max(7, (item.value / maxChartValue) * 100) + '%' }} /></span>
-                  <small>{item.label}</small>
-                </Link>
-              ))}
-            </div>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartItems} margin={{ top: 12, right: 10, left: -18, bottom: 0 }}>
+                <CartesianGrid stroke="#283334" strokeDasharray="4 5" vertical={false} />
+                <XAxis
+                  dataKey="label"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#93a2a3', fontSize: 10 }}
+                  dy={9}
+                />
+                <YAxis
+                  allowDecimals={false}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#728182', fontSize: 9 }}
+                  width={34}
+                />
+                <Tooltip
+                  cursor={{ fill: 'rgba(2, 204, 188, .08)' }}
+                  contentStyle={{ background: '#101718', border: '1px solid #344445', borderRadius: 12, boxShadow: '0 14px 35px rgba(0,0,0,.35)', color: '#f3ffff', fontSize: 11 }}
+                  labelStyle={{ color: '#a9b8b8', marginBottom: 4 }}
+                  itemStyle={{ color: '#02ccbc' }}
+                  formatter={(value) => [value, 'Quantidade']}
+                />
+                <Bar dataKey="value" radius={[8, 8, 3, 3]} maxBarSize={58} animationDuration={650}>
+                  {chartItems.map((item) => <Cell key={item.label} fill={chartColors[item.color]} />)}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
           </div>
           <footer className="pro-dashboard-panel__footer">
             <span><TrendingUp size={14} /> Números da biblioteca e da carteira</span>
@@ -228,8 +254,32 @@ export function ProfessionalDashboardPage() {
             <span className="pro-dashboard-panel__header-icon"><BookOpen size={17} /></span>
           </header>
           <div className="pro-dashboard-donut-wrap">
-            <div className="pro-dashboard-donut" style={donutStyle}>
-              <div><strong>{totalContent}</strong><span>conteúdos</span></div>
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Tooltip
+                  contentStyle={{ background: '#101718', border: '1px solid #344445', borderRadius: 12, boxShadow: '0 14px 35px rgba(0,0,0,.35)', color: '#f3ffff', fontSize: 11 }}
+                  itemStyle={{ color: '#02ccbc' }}
+                  formatter={(value) => [value, 'Itens']}
+                />
+                <Pie
+                  data={contentSegments}
+                  dataKey="value"
+                  nameKey="label"
+                  innerRadius="63%"
+                  outerRadius="83%"
+                  paddingAngle={3}
+                  cornerRadius={5}
+                  stroke="#101515"
+                  strokeWidth={3}
+                  animationDuration={650}
+                >
+                  {contentSegments.map((item) => <Cell key={item.label} fill={item.color} />)}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="pro-dashboard-donut-center">
+              <strong>{totalContent}</strong>
+              <span>conteúdos</span>
             </div>
           </div>
           <div className="pro-dashboard-legend">
