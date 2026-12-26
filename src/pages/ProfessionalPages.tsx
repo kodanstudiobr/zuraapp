@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { exerciseCourses, type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
 import { saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
+import { supabase } from '../lib/supabase'
 import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
 type PatientStatus = 'Ativo' | 'Inativo'
@@ -390,6 +391,8 @@ export function ProfessionalExercisesPage() {
   const [selected, setSelected] = useState<ExerciseCourse | null>(null)
   const [draft, setDraft] = useState<ExerciseCourse | null>(null)
   const [editorError, setEditorError] = useState('')
+  const [isUploadingCover, setIsUploadingCover] = useState(false)
+  const [isSavingExercise, setIsSavingExercise] = useState(false)
   const categories = ['Todas', ...Array.from(new Set(exerciseLibrary.map((item) => item.category)))]
   const filtered = exerciseLibrary.filter((item) => {
     const matchesText = !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))
@@ -444,7 +447,41 @@ export function ProfessionalExercisesPage() {
     }) : current)
   }
 
-  const saveExercise = (event: FormEvent<HTMLFormElement>) => {
+  const uploadCoverImage = async (file?: File) => {
+    if (!file || !draft) return
+    if (!supabase) {
+      setEditorError('O armazenamento de imagens não está configurado.')
+      return
+    }
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+    if (!allowedTypes.includes(file.type)) {
+      setEditorError('Use uma imagem JPG, PNG ou WEBP.')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setEditorError('A imagem deve ter no máximo 5 MB.')
+      return
+    }
+
+    setIsUploadingCover(true)
+    setEditorError('')
+    try {
+      const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
+      const filePath = draft.slug + '/' + crypto.randomUUID() + '.' + extension
+      const { error: uploadError } = await supabase.storage
+        .from('exercise-covers')
+        .upload(filePath, file, { contentType: file.type, cacheControl: '3600' })
+      if (uploadError) throw uploadError
+      const { data } = supabase.storage.from('exercise-covers').getPublicUrl(filePath)
+      setDraft((current) => current ? { ...current, coverImage: data.publicUrl } : current)
+    } catch (error) {
+      setEditorError(error instanceof Error ? 'Não foi possível enviar a imagem: ' + error.message : 'Não foi possível enviar a imagem.')
+    } finally {
+      setIsUploadingCover(false)
+    }
+  }
+
+  const saveExercise = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!draft) return
     if (!draft.title.trim() || !draft.description.trim()) {
@@ -452,13 +489,16 @@ export function ProfessionalExercisesPage() {
       return
     }
     const updatedLibrary = exerciseLibrary.map((item) => item.slug === draft.slug ? draft : item)
+    setIsSavingExercise(true)
+    setEditorError('')
     try {
-      saveExerciseLibrary(updatedLibrary)
+      await saveExerciseLibrary(updatedLibrary)
       setSelected(null)
       setDraft(null)
-      setEditorError('')
     } catch (error) {
       setEditorError(error instanceof Error ? error.message : 'Não foi possível salvar as alterações.')
+    } finally {
+      setIsSavingExercise(false)
     }
   }
 
@@ -526,7 +566,11 @@ export function ProfessionalExercisesPage() {
           <label>Descrição do exercício
             <textarea value={draft.description} onChange={(event) => setDraft((current) => current ? { ...current, description: event.target.value } : current)} required />
           </label>
-          <label>Imagem de capa (URL pública)
+          <label>Enviar imagem de capa
+            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCover} onChange={(event) => { void uploadCoverImage(event.target.files?.[0]); event.currentTarget.value = '' }} />
+          </label>
+          <p className="pro-exercise-editor__hint">{isUploadingCover ? 'Enviando imagem...' : 'JPG, PNG ou WEBP · Até 5 MB. A imagem será salva no armazenamento do Zura.'}</p>
+          <label>Ou informe uma URL pública
             <input type="url" value={draft.coverImage ?? ''} onChange={(event) => setDraft((current) => current ? { ...current, coverImage: event.target.value } : current)} placeholder="https://exemplo.com/imagem.jpg" />
           </label>
           {draft.coverImage && <div className="pro-exercise-editor__preview">
@@ -560,7 +604,7 @@ export function ProfessionalExercisesPage() {
           {editorError && <p className="pro-form__error" role="alert">{editorError}</p>}
           <div className="pro-modal__actions">
             <button className="pro-secondary-button" type="button" onClick={() => { setDraft(null); setEditorError('') }}>Cancelar</button>
-            <button className="pro-primary-button" type="submit"><Check size={15} /> Salvar exercício</button>
+            <button className="pro-primary-button" type="submit" disabled={isSavingExercise || isUploadingCover}><Check size={15} /> {isSavingExercise ? 'Salvando...' : 'Salvar exercício'}</button>
           </div>
         </form>
       </section>
