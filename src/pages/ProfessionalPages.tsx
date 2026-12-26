@@ -119,19 +119,18 @@ export function ProfessionalDashboardPage() {
     { label: 'Usuários ativos', value: String(activeUsers), note: activeRate + '% da carteira', icon: TrendingUp, tone: 'active' },
     { label: 'Exercícios cadastrados', value: String(exerciseLibrary.length), note: 'Biblioteca de exercícios', icon: Dumbbell, tone: 'exercises' },
     { label: 'Materiais cadastrados', value: String(demoMaterials.length), note: 'Materiais de apoio', icon: BookOpen, tone: 'materials' },
-    { label: 'Documentos recebidos', value: String(demoDocuments.length), note: 'Comunicados e arquivos', icon: FileText, tone: 'documents' },
   ]
 
   const chartItems = analyticsView === 'content'
     ? [
-        { label: 'Exercícios', value: exerciseLibrary.length, to: '/profissional/exercicios', color: 'teal' },
-        { label: 'Materiais', value: demoMaterials.length, to: '/profissional/materiais', color: 'blue' },
-        { label: 'Documentos', value: demoDocuments.length, to: '/profissional/documentos', color: 'violet' },
+        { label: 'Exercícios', value: exerciseLibrary.length, to: '/profissional/exercicios', color: 'white' },
+        { label: 'Materiais', value: demoMaterials.length, to: '/profissional/materiais', color: 'sea' },
+        { label: 'Documentos', value: demoDocuments.length, to: '/profissional/documentos', color: 'graphite' },
       ]
     : [
-        { label: 'Ativos', value: activeUsers, to: '/profissional/pacientes', color: 'teal' },
-        { label: 'Inativos', value: inactiveUsers, to: '/profissional/pacientes', color: 'muted' },
-        { label: 'Total', value: initialPatients.length, to: '/profissional/pacientes', color: 'blue' },
+        { label: 'Ativos', value: activeUsers, to: '/profissional/pacientes', color: 'white' },
+        { label: 'Inativos', value: inactiveUsers, to: '/profissional/pacientes', color: 'sea' },
+        { label: 'Total', value: initialPatients.length, to: '/profissional/pacientes', color: 'graphite' },
       ]
   const contentSegments = [
     { label: 'Exercícios', value: exerciseLibrary.length, color: 'var(--zura-chart-primary)', to: '/profissional/exercicios' },
@@ -140,17 +139,16 @@ export function ProfessionalDashboardPage() {
   ]
   const totalContent = contentSegments.reduce((total, item) => total + item.value, 0)
   const chartColors: Record<string, string> = {
-    teal: 'var(--zura-chart-primary)',
-    blue: 'var(--zura-chart-secondary)',
-    violet: 'var(--zura-chart-tertiary)',
-    muted: 'var(--zura-chart-muted)',
+    white: 'var(--zura-chart-primary)',
+    sea: 'var(--zura-chart-secondary)',
+    graphite: 'var(--zura-chart-tertiary)',
   }
 
   const shortcuts = [
-    { title: 'Cadastrar usuário', text: 'Adicione alguém à sua carteira.', to: '/profissional/pacientes', icon: Plus },
-    { title: 'Consultar usuários', text: 'Pesquise e acompanhe seus usuários.', to: '/profissional/pacientes', icon: Users },
-    { title: 'Explorar exercícios', text: 'Acesse a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Dumbbell },
-    { title: 'Materiais de apoio', text: 'Consulte guias e conteúdos.', to: '/profissional/materiais', icon: BookOpen },
+    { title: 'Cadastrar usuário', to: '/profissional/pacientes', icon: Users },
+    { title: 'Usuários', to: '/profissional/pacientes', icon: Users },
+    { title: 'Exercícios', to: '/profissional/exercicios', icon: Dumbbell },
+    { title: 'Materiais', to: '/profissional/materiais', icon: BookOpen },
   ]
   const recent = [
     { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
@@ -304,8 +302,8 @@ export function ProfessionalDashboardPage() {
             {shortcuts.map((item) => {
               const Icon = item.icon
               return <Link to={item.to} className="pro-shortcut" key={item.title}>
-                <span className="pro-shortcut__icon"><Icon size={19} /></span>
-                <span><strong>{item.title}</strong><small>{item.text}</small></span>
+                <span className="pro-shortcut__icon"><Icon size={19} strokeWidth={1.9} /></span>
+                <strong>{item.title}</strong>
                 <ArrowRight size={16} />
               </Link>
             })}
