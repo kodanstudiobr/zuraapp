@@ -6688,3 +6688,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Remaining dashboard accents also use the shared semantic theme tokens. */
+.pro-dashboard-eyebrow {
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-desktop-greeting h1 {
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-desktop-greeting p {
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-donut {
+  box-shadow: var(--zura-dashboard-shadow) !important;
+}
+.pro-dashboard-legend i {
+  border-color: var(--zura-dashboard-border) !important;
+}
+.pro-dashboard-chart .recharts-bar-rectangle path {
+  filter: drop-shadow(var(--zura-chart-shadow)) !important;
+}
+.pro-dashboard-panel__footer,
+.pro-dashboard-legend {
+  border-color: var(--zura-dashboard-border) !important;
+}
+
