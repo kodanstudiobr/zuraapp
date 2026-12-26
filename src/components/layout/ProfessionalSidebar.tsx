@@ -33,10 +33,6 @@ export function ProfessionalSidebar() {
         ))}
       </nav>
 
-      <div className="pro-sidebar__bottom">
-        <span className="pro-sidebar__bottom-icon"><UserRound size={18} /></span>
-        <span><strong>Área profissional</strong><small>Gerencie seu espaço Zura</small></span>
-      </div>
     </aside>
   )
 }
