@@ -4297,3 +4297,138 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Larger, clearer typography for patient and exercise create/edit forms.
+   Applied to the desktop modal and the immersive mobile form alike. */
+.pro-patient-editor .pro-modal__header h2,
+.pro-exercise-editor .pro-modal__header h2 {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -.45px;
+}
+.pro-patient-editor .pro-form label,
+.pro-exercise-editor .pro-form label {
+  gap: 8px;
+  color: #d0d0d0;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.pro-patient-editor .pro-form input,
+.pro-patient-editor .pro-form select,
+.pro-exercise-editor .pro-form input,
+.pro-exercise-editor .pro-form select {
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.pro-patient-editor .pro-form textarea,
+.pro-exercise-editor .pro-form textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pro-patient-editor .pro-form input::placeholder,
+.pro-patient-editor .pro-form textarea::placeholder,
+.pro-exercise-editor .pro-form input::placeholder,
+.pro-exercise-editor .pro-form textarea::placeholder {
+  color: #777;
+  font-size: 12px;
+}
+.pro-patient-editor .pro-form-section-title,
+.pro-exercise-editor .pro-form-section-title,
+.pro-exercise-editor__section-title {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 1.15px;
+}
+.pro-patient-editor .pro-editor-intro strong {
+  font-size: 14px;
+}
+.pro-patient-editor .pro-editor-intro small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.pro-patient-editor .pro-form__hint,
+.pro-exercise-editor .pro-form__hint,
+.pro-exercise-editor .pro-exercise-editor__hint {
+  font-size: 11px;
+  line-height: 1.55;
+}
+.pro-patient-editor .pro-modal__actions button,
+.pro-exercise-editor .pro-modal__actions button {
+  min-height: 45px;
+  font-size: 12px;
+}
+.pro-exercise-editor__video-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 18px;
+  border: 1px dashed #3a3a3a;
+  border-radius: 12px;
+  background: #0b0b0b;
+  text-align: center;
+}
+.pro-exercise-editor__video-empty svg { color: #8ca7a8; }
+.pro-exercise-editor__video-empty strong { color: #dedede; font-size: 12px; }
+.pro-exercise-editor__video-empty span {
+  max-width: 300px;
+  color: #858585;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.pro-exercise-editor__video-title strong { font-size: 12px; }
+.pro-exercise-editor__video-title small { font-size: 10px; }
+.pro-exercise-editor__video-index { font-size: 10px; }
+.pro-exercise-editor__video-fields label { font-size: 11px; }
+.pro-exercise-editor__video-fields input,
+.pro-exercise-editor__video-fields textarea {
+  min-height: 46px;
+  font-size: 13px;
+}
+.pro-exercise-editor__video-fields textarea { min-height: 88px; }
+.pro-exercise-editor__video-fields .pro-exercise-editor__video-header > span {
+  font-size: 10px;
+}
+.pro-exercise-editor__remove {
+  min-height: 33px;
+  font-size: 10px;
+}
+.pro-exercise-editor__add {
+  min-height: 45px;
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .pro-patient-editor .pro-modal__header h2,
+  .pro-exercise-editor .pro-modal__header h2 {
+    font-size: 24px;
+  }
+  .pro-patient-editor .pro-form label,
+  .pro-exercise-editor .pro-form label {
+    font-size: 12px;
+  }
+  .pro-patient-editor .pro-form input,
+  .pro-patient-editor .pro-form select,
+  .pro-exercise-editor .pro-form input,
+  .pro-exercise-editor .pro-form select {
+    min-height: 50px;
+    font-size: 14px;
+  }
+  .pro-patient-editor .pro-form textarea,
+  .pro-exercise-editor .pro-form textarea {
+    min-height: 104px;
+    font-size: 14px;
+  }
+  .pro-patient-editor .pro-modal__actions button,
+  .pro-exercise-editor .pro-modal__actions button {
+    min-height: 48px;
+    font-size: 12px;
+  }
+  .pro-exercise-editor__video-trigger { min-height: 64px; }
+  .pro-exercise-editor__video-title strong { font-size: 12px; }
+  .pro-exercise-editor__video-empty { padding: 28px 16px; }
+}
+
