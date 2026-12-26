@@ -1,5 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { Dumbbell, BookOpen, FileText, House, Users, UserRound } from 'lucide-react'
+import { Dumbbell, BookOpen, FileText, House, Users, UserRound, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+
+type ProfessionalSidebarProps = {
+  collapsed: boolean
+  onToggle: () => void
+}
 
 const navigationItems = [
   { label: 'Visão geral', to: '/profissional', icon: House, end: true },
@@ -10,12 +15,26 @@ const navigationItems = [
   { label: 'Meu perfil', to: '/profissional/perfil', icon: UserRound },
 ]
 
-export function ProfessionalSidebar() {
+export function ProfessionalSidebar({ collapsed, onToggle }: ProfessionalSidebarProps) {
+  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose
+
   return (
-    <aside className="pro-sidebar" aria-label="Menu profissional">
-      <NavLink className="pro-sidebar__brand" to="/profissional" aria-label="Zura — painel profissional">
-        <img src="/images/logo-zura.png" alt="Zura" />
-      </NavLink>
+    <aside className={'pro-sidebar' + (collapsed ? ' is-collapsed' : '')} aria-label="Menu profissional">
+      <div className="pro-sidebar__top">
+        <NavLink className="pro-sidebar__brand" to="/profissional" aria-label="Zura — painel profissional">
+          <img src="/images/logo-zura.png" alt="Zura" />
+        </NavLink>
+        <button
+          className="pro-sidebar__toggle"
+          type="button"
+          onClick={onToggle}
+          aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
+          aria-expanded={!collapsed}
+          title={collapsed ? 'Expandir menu' : 'Recolher menu'}
+        >
+          <ToggleIcon size={18} strokeWidth={1.8} />
+        </button>
+      </div>
 
       <div className="pro-sidebar__section-label">MENU PRINCIPAL</div>
       <nav className="pro-sidebar__navigation" aria-label="Navegação profissional">
@@ -25,13 +44,14 @@ export function ProfessionalSidebar() {
             to={to}
             key={to}
             end={end}
+            title={collapsed ? label : undefined}
+            aria-label={collapsed ? label : undefined}
           >
             <Icon size={19} strokeWidth={1.8} />
             <span>{label}</span>
           </NavLink>
         ))}
       </nav>
-
     </aside>
   )
 }
