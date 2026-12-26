@@ -5,7 +5,7 @@ import {
   Activity, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
-  FolderOpen, FileCheck2, CircleAlert, Trash2
+  FolderOpen, FileCheck2, CircleAlert, Trash2, Upload
 } from 'lucide-react'
 import { exerciseCourses, type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
 import { saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
@@ -449,6 +449,9 @@ export function ProfessionalExercisesPage() {
   const [draft, setDraft] = useState<ExerciseCourse | null>(null)
   const [editorError, setEditorError] = useState('')
   const [isUploadingCover, setIsUploadingCover] = useState(false)
+  const [isUploadingCreateCover, setIsUploadingCreateCover] = useState(false)
+  const [selectedCoverFileName, setSelectedCoverFileName] = useState('')
+  const [createCoverError, setCreateCoverError] = useState('')
   const [isSavingExercise, setIsSavingExercise] = useState(false)
   const [expandedVideoId, setExpandedVideoId] = useState<string | null>(null)
   const [mobileVideoEditor, setMobileVideoEditor] = useState<
@@ -493,6 +496,8 @@ export function ProfessionalExercisesPage() {
   const openCreateForm = () => {
     setCreateForm({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [] })
     setExpandedVideoId(null)
+    setSelectedCoverFileName('')
+    setCreateCoverError('')
     setCreateNotice('')
     setCreateOpen(true)
   }
@@ -627,6 +632,41 @@ export function ProfessionalExercisesPage() {
     }
   }
 
+  const uploadCreateCoverImage = async (file?: File) => {
+    if (!file) return
+    if (!supabase) {
+      setCreateCoverError('O armazenamento de imagens não está configurado.')
+      return
+    }
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+    if (!allowedTypes.includes(file.type)) {
+      setCreateCoverError('Use uma imagem JPG, PNG ou WEBP.')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setCreateCoverError('A imagem deve ter no máximo 5 MB.')
+      return
+    }
+
+    setIsUploadingCreateCover(true)
+    setCreateCoverError('')
+    try {
+      const extension = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp'
+      const filePath = 'drafts/' + crypto.randomUUID() + '.' + extension
+      const { error: uploadError } = await supabase.storage
+        .from('exercise-covers')
+        .upload(filePath, file, { contentType: file.type, cacheControl: '3600' })
+      if (uploadError) throw uploadError
+      const { data } = supabase.storage.from('exercise-covers').getPublicUrl(filePath)
+      setCreateForm((current) => ({ ...current, coverImage: data.publicUrl }))
+      setSelectedCoverFileName(file.name)
+    } catch (error) {
+      setCreateCoverError(error instanceof Error ? 'Não foi possível enviar a imagem: ' + error.message : 'Não foi possível enviar a imagem.')
+    } finally {
+      setIsUploadingCreateCover(false)
+    }
+  }
+
   const saveExercise = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!draft) return
@@ -719,8 +759,13 @@ export function ProfessionalExercisesPage() {
               </section>
               <section className="pro-form-section">
                 <div className="pro-form-section__heading"><span className="pro-form-section__step">02</span><div><strong>Imagem de capa</strong><small>Escolha a imagem que identifica este exercício.</small></div></div>
-              <label>Enviar imagem de capa
-                <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCover} onChange={(event) => { void uploadCoverImage(event.target.files?.[0]); event.currentTarget.value = '' }} />
+              <label className="pro-exercise-cover-upload">
+                <span>Enviar imagem de capa</span>
+                <span className="pro-exercise-cover-upload__control">
+                  <span className="pro-exercise-cover-upload__button"><Upload size={15} /> Escolher arquivo</span>
+                  <span className="pro-exercise-cover-upload__filename">{isUploadingCover ? 'Enviando imagem...' : selectedCoverFileName || 'Nenhum arquivo escolhido'}</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCover} onChange={(event) => { const file = event.currentTarget.files?.[0]; void uploadCoverImage(file).then(() => { if (file) setSelectedCoverFileName(file.name) }); event.currentTarget.value = '' }} />
+                </span>
               </label>
               <p className="pro-exercise-editor__hint">{isUploadingCover ? 'Enviando imagem...' : 'JPG, PNG ou WEBP · Até 5 MB. A imagem será salva no armazenamento do Zura.'}</p>
               <label>Ou informe uma URL pública
@@ -809,9 +854,19 @@ export function ProfessionalExercisesPage() {
               </section>
               <section className="pro-form-section">
                 <div className="pro-form-section__heading"><span className="pro-form-section__step">02</span><div><strong>Imagem de capa</strong><small>Escolha a imagem principal do exercício.</small></div></div>
-              <label>URL pública da imagem
-                <input type="url" value={createForm.coverImage} onChange={(event) => setCreateForm((current) => ({ ...current, coverImage: event.target.value }))} placeholder="https://exemplo.com/capa.jpg" />
+              <label className="pro-exercise-cover-upload">
+                <span>Enviar imagem de capa</span>
+                <span className="pro-exercise-cover-upload__control">
+                  <span className="pro-exercise-cover-upload__button"><Upload size={15} /> Escolher arquivo</span>
+                  <span className="pro-exercise-cover-upload__filename">{isUploadingCreateCover ? 'Enviando imagem...' : selectedCoverFileName || 'Nenhum arquivo escolhido'}</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCreateCover} onChange={(event) => { void uploadCreateCoverImage(event.currentTarget.files?.[0]); event.currentTarget.value = '' }} />
+                </span>
               </label>
+              <p className="pro-exercise-editor__hint">{isUploadingCreateCover ? 'Enviando imagem...' : 'JPG, PNG ou WEBP · Até 5 MB. A imagem será salva no armazenamento do Zura.'}</p>
+              <label>Ou informe uma URL pública
+                <input type="url" value={createForm.coverImage} onChange={(event) => { setCreateForm((current) => ({ ...current, coverImage: event.target.value })); setSelectedCoverFileName('') }} placeholder="https://exemplo.com/capa.jpg" />
+              </label>
+              {createCoverError && <p className="pro-form__error" role="alert">{createCoverError}</p>}
               {createForm.coverImage && <div className="pro-exercise-editor__preview"><img src={createForm.coverImage} alt="Prévia da capa" /><span>Prévia da imagem que aparecerá na biblioteca de exercícios.</span></div>}
               </section>
               <section className="pro-form-section pro-form-section--videos">
@@ -882,7 +937,7 @@ export function ProfessionalExercisesPage() {
             <header className="pro-video-editor-modal__header">
               <div>
                 <span className="section-kicker">VÍDEO DO EXERCÍCIO</span>
-                <h2 id="pro-video-editor-title">{selectedMobileVideo.title.trim() || 'Editar vídeo'}</h2>
+                <h2 id="pro-video-editor-title">{mobileVideoEditor.source === 'create' ? 'Adicionar vídeo' : selectedMobileVideo.title.trim() || 'Editar vídeo'}</h2>
               </div>
               <button className="pro-icon-button" type="button" onClick={() => setMobileVideoEditor(null)} aria-label="Fechar vídeo"><X size={18} /></button>
             </header>
