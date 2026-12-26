@@ -1,11 +1,35 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronLeft, ChevronRight, Clock3, Play } from 'lucide-react'
-import { exerciseCourses } from '../data/exerciseCourses'
+import { useExerciseLibrary } from '../lib/exerciseStore'
+
+const fallbackVideoUrl = 'https://www.youtube.com/embed/RzdsqRHX8Ds'
+
+function getVideoEmbedUrl(rawUrl?: string) {
+  if (!rawUrl?.trim()) return fallbackVideoUrl
+  try {
+    const parsed = new URL(rawUrl.trim())
+    const host = parsed.hostname.replace(/^www\\./, '')
+    if (host === 'youtu.be') return 'https://www.youtube.com/embed/' + parsed.pathname.slice(1)
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+      if (parsed.pathname.startsWith('/embed/')) return parsed.toString()
+      const videoId = parsed.searchParams.get('v')
+      if (videoId) return 'https://www.youtube.com/embed/' + videoId
+    }
+    if (host === 'vimeo.com') {
+      const videoId = parsed.pathname.split('/').filter(Boolean).pop()
+      if (videoId && /^\\d+$/.test(videoId)) return 'https://player.vimeo.com/video/' + videoId
+    }
+    return parsed.toString()
+  } catch {
+    return fallbackVideoUrl
+  }
+}
 
 export function ExerciseCoursePage() {
   const { slug } = useParams()
-  const course = exerciseCourses.find((item) => item.slug === slug)
+  const exerciseLibrary = useExerciseLibrary()
+  const course = exerciseLibrary.find((item) => item.slug === slug)
   const allLessons = useMemo(() => course?.modules.flatMap((module) => module.lessons) ?? [], [course])
   const [activeLessonId, setActiveLessonId] = useState(allLessons[0]?.id ?? '')
 
@@ -45,7 +69,7 @@ export function ExerciseCoursePage() {
           <div className="course-player">
             <div className="course-player__visual">
               <iframe
-                src="https://www.youtube.com/embed/RzdsqRHX8Ds"
+                src={getVideoEmbedUrl(activeLesson.url)}
                 title={`Vídeo de exemplo: ${activeLesson.title}`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
