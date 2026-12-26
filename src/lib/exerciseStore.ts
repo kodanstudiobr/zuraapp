@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { exerciseCourses as defaultExerciseCourses, type ExerciseCourse } from '../data/exerciseCourses'
+import { supabase } from './supabase'
 
 const STORAGE_KEY = 'zura:exercise-library:v1'
 const UPDATE_EVENT = 'zura:exercise-library-updated'
@@ -15,27 +16,92 @@ function readExerciseLibrary(): ExerciseCourse[] {
   }
 }
 
+function writeExerciseCache(courses: ExerciseCourse[]) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(courses))
+  } catch {
+    // The Supabase database remains the source of truth if browser storage is full.
+  }
+}
+
+function mergeExerciseLibrary(remoteCourses: ExerciseCourse[]) {
+  const merged = new Map<string, ExerciseCourse>()
+  defaultExerciseCourses.forEach((course) => merged.set(course.slug, course))
+  readExerciseLibrary().forEach((course) => merged.set(course.slug, course))
+  remoteCourses.forEach((course) => {
+    if (course && typeof course.slug === 'string') merged.set(course.slug, course)
+  })
+  return Array.from(merged.values())
+}
+
+async function fetchExerciseLibrary() {
+  if (!supabase) return readExerciseLibrary()
+  const { data, error } = await supabase
+    .from('exercise_library')
+    .select('slug, data')
+    .order('slug')
+
+  if (error) {
+    console.error('Não foi possível carregar a biblioteca do Supabase:', error.message)
+    return readExerciseLibrary()
+  }
+
+  const remoteCourses = (data ?? [])
+    .map((row) => row.data as ExerciseCourse)
+    .filter((course) => course && typeof course.slug === 'string')
+  const merged = mergeExerciseLibrary(remoteCourses)
+  writeExerciseCache(merged)
+  return merged
+}
+
 export function useExerciseLibrary(): ExerciseCourse[] {
   const [courses, setCourses] = useState<ExerciseCourse[]>(readExerciseLibrary)
 
   useEffect(() => {
-    const refresh = () => setCourses(readExerciseLibrary())
-    window.addEventListener('storage', refresh)
-    window.addEventListener(UPDATE_EVENT, refresh)
+    let active = true
+    const refresh = async () => {
+      const nextCourses = await fetchExerciseLibrary()
+      if (active) setCourses(nextCourses)
+    }
+    const refreshFromCache = () => setCourses(readExerciseLibrary())
+    void refresh()
+    window.addEventListener('storage', refreshFromCache)
+    window.addEventListener(UPDATE_EVENT, refreshFromCache)
     return () => {
-      window.removeEventListener('storage', refresh)
-      window.removeEventListener(UPDATE_EVENT, refresh)
+      active = false
+      window.removeEventListener('storage', refreshFromCache)
+      window.removeEventListener(UPDATE_EVENT, refreshFromCache)
     }
   }, [])
 
   return courses
 }
 
-export function saveExerciseLibrary(courses: ExerciseCourse[]) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(courses))
-    window.dispatchEvent(new Event(UPDATE_EVENT))
-  } catch {
-    throw new Error('Não foi possível salvar a biblioteca neste dispositivo. Verifique o espaço disponível no navegador.')
+export async function saveExerciseLibrary(courses: ExerciseCourse[]) {
+  if (!supabase) {
+    throw new Error('O serviço Supabase não está configurado. Não foi possível publicar as alterações.')
   }
+
+  const { data: userData, error: userError } = await supabase.auth.getUser()
+  if (userError || !userData.user) {
+    throw new Error('Sua sessão expirou. Entre novamente para salvar o exercício.')
+  }
+
+  const updatedAt = new Date().toISOString()
+  const rows = courses.map((course) => ({
+    slug: course.slug,
+    data: course,
+    updated_at: updatedAt,
+    updated_by: userData.user.id,
+  }))
+  const { error } = await supabase
+    .from('exercise_library')
+    .upsert(rows, { onConflict: 'slug' })
+
+  if (error) {
+    throw new Error('Não foi possível publicar a biblioteca: ' + error.message)
+  }
+
+  writeExerciseCache(courses)
+  window.dispatchEvent(new Event(UPDATE_EVENT))
 }
