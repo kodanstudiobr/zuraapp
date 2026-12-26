@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
-  Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
+  Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ArrowUpRight, ChevronRight, ChevronDown, BookOpen, CalendarDays, TrendingUp,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, CircleAlert, Trash2, Upload
@@ -79,6 +79,11 @@ function StatusPill({ status }: { status: string }) {
 
 export function ProfessionalDashboardPage() {
   const [professionalName, setProfessionalName] = useState('profissional')
+  const [analyticsView, setAnalyticsView] = useState<'content' | 'users'>('content')
+  const exerciseLibrary = useExerciseLibrary()
+  const activeUsers = initialPatients.filter((patient) => patient.status === 'Ativo').length
+  const inactiveUsers = initialPatients.length - activeUsers
+  const activeRate = initialPatients.length ? Math.round((activeUsers / initialPatients.length) * 100) : 0
 
   useEffect(() => {
     let active = true
@@ -98,18 +103,45 @@ export function ProfessionalDashboardPage() {
   }, [])
 
   const stats = [
-    { label: 'Usuários cadastrados', value: '24', note: '+3 neste mês', icon: Users },
-    { label: 'Usuários ativos', value: '19', note: '79% da carteira', icon: Users },
-    { label: 'Exercícios Cadastrados', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: Dumbbell },
-    { label: 'Materiais Cadastrados', value: String(demoMaterials.length), note: 'Conteúdos de apoio', icon: BookOpen },
-    { label: 'Documentos recebidos', value: String(demoDocuments.length), note: '2 não lidos', icon: FileText },
+    { label: 'Usuários cadastrados', value: String(initialPatients.length), note: 'Na carteira demonstrativa', icon: Users, tone: 'users' },
+    { label: 'Usuários ativos', value: String(activeUsers), note: activeRate + '% da carteira', icon: TrendingUp, tone: 'active' },
+    { label: 'Exercícios cadastrados', value: String(exerciseLibrary.length), note: 'Biblioteca de exercícios', icon: Dumbbell, tone: 'exercises' },
+    { label: 'Materiais cadastrados', value: String(demoMaterials.length), note: 'Materiais de apoio', icon: BookOpen, tone: 'materials' },
+    { label: 'Documentos recebidos', value: String(demoDocuments.length), note: 'Comunicados e arquivos', icon: FileText, tone: 'documents' },
   ]
+
+  const chartItems = analyticsView === 'content'
+    ? [
+        { label: 'Exercícios', value: exerciseLibrary.length, to: '/profissional/exercicios', color: 'teal' },
+        { label: 'Materiais', value: demoMaterials.length, to: '/profissional/materiais', color: 'blue' },
+        { label: 'Documentos', value: demoDocuments.length, to: '/profissional/documentos', color: 'violet' },
+      ]
+    : [
+        { label: 'Ativos', value: activeUsers, to: '/profissional/pacientes', color: 'teal' },
+        { label: 'Inativos', value: inactiveUsers, to: '/profissional/pacientes', color: 'muted' },
+        { label: 'Total', value: initialPatients.length, to: '/profissional/pacientes', color: 'blue' },
+      ]
+  const maxChartValue = Math.max(1, ...chartItems.map((item) => item.value))
+  const contentSegments = [
+    { label: 'Exercícios', value: exerciseLibrary.length, color: '#02ccbc', to: '/profissional/exercicios' },
+    { label: 'Materiais', value: demoMaterials.length, color: '#728fda', to: '/profissional/materiais' },
+    { label: 'Documentos', value: demoDocuments.length, color: '#9a83c9', to: '/profissional/documentos' },
+  ]
+  const totalContent = contentSegments.reduce((total, item) => total + item.value, 0)
+  let donutCursor = 0
+  const donutStops = contentSegments.map((item) => {
+    const startAngle = totalContent ? (donutCursor / totalContent) * 100 : 0
+    donutCursor += item.value
+    const endAngle = totalContent ? (donutCursor / totalContent) * 100 : 100
+    return item.value ? item.color + ' ' + startAngle + '% ' + endAngle + '%' : ''
+  }).filter(Boolean).join(', ')
+  const donutStyle = { background: totalContent ? 'conic-gradient(' + donutStops + ')' : '#2b3030' }
+
   const shortcuts = [
-    { title: 'Cadastrar Usuário', text: 'Adicione um novo usuário à sua carteira.', to: '/profissional/pacientes', icon: Plus },
+    { title: 'Cadastrar usuário', text: 'Adicione alguém à sua carteira.', to: '/profissional/pacientes', icon: Plus },
     { title: 'Consultar usuários', text: 'Pesquise e acompanhe seus usuários.', to: '/profissional/pacientes', icon: Users },
-    { title: 'Explorar exercícios', text: 'Consulte a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Dumbbell },
-    { title: 'Materiais de apoio', text: 'Acesse guias e conteúdos do Zura.', to: '/profissional/materiais', icon: BookOpen },
-    { title: 'Meus documentos', text: 'Confira comunicados e arquivos recebidos.', to: '/profissional/documentos', icon: FolderOpen },
+    { title: 'Explorar exercícios', text: 'Acesse a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Dumbbell },
+    { title: 'Materiais de apoio', text: 'Consulte guias e conteúdos.', to: '/profissional/materiais', icon: BookOpen },
   ]
   const recent = [
     { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
@@ -117,67 +149,138 @@ export function ProfessionalDashboardPage() {
     { title: 'Exercícios atualizados', detail: 'Novos conteúdos na biblioteca de exercícios', time: 'Há 3 dias', icon: Dumbbell, to: '/profissional/exercicios' },
     { title: 'Novo usuário cadastrado', detail: 'Ana Clara Oliveira', time: '12 dez', icon: UserRound, to: '/profissional/pacientes' },
   ]
-  return (
-    <main className="pro-page">
-      <section className="pro-welcome">
-        <div className="pro-welcome__desktop-content">
-          <span className="section-kicker">AMBIENTE PROFISSIONAL</span>
-          <h1>Olá, profissional! <span aria-hidden="true">👋</span></h1>
-          <p>Que bom ter você por aqui. Organize sua rotina e acompanhe seus usuários.</p>
-        </div>
-        <div className="pro-welcome__mobile-content">
-          <div className="pro-section-heading">
-            <div>
-              <span className="section-kicker">PAINEL ADMINISTRADOR</span>
-            </div>
-          </div>
-          <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Cadastrar Usuário</Link>
-        </div>
-        <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Cadastrar Usuário</Link>
-      </section>
 
-      <div className="pro-desktop-greeting" aria-label="Saudação"><h1>Olá, {professionalName}! <span aria-hidden="true">👋</span></h1><p>Que bom ter você por aqui.</p></div>
-      <section className="pro-stats" aria-label="Indicadores">
+  return (
+    <main className="pro-page pro-dashboard">
+      <div className="pro-dashboard-mobile-heading">
+        <span className="section-kicker">PAINEL ADMINISTRADOR</span>
+        <Link className="pro-primary-button" to="/profissional/pacientes"><Plus size={16} /> Cadastrar Usuário</Link>
+      </div>
+
+      <header className="pro-dashboard-header">
+        <div className="pro-desktop-greeting" aria-label="Saudação">
+          <span className="pro-dashboard-eyebrow">VISÃO GERAL</span>
+          <h1>Olá, {professionalName}! <span aria-hidden="true">👋</span></h1>
+          <p>Que bom ter você por aqui. Veja o resumo do seu espaço no Zura.</p>
+        </div>
+        <div className="pro-dashboard-header__meta">
+          <span className="pro-dashboard-live"><i /> Painel atualizado</span>
+          <span className="pro-dashboard-period"><CalendarDays size={14} /> Visão geral</span>
+        </div>
+      </header>
+
+      <section className="pro-stats pro-dashboard-stats" aria-label="Indicadores">
         {stats.map((stat) => {
           const Icon = stat.icon
-          return <article className="pro-stat-card" key={stat.label}>
-            <span className="pro-stat-card__icon"><Icon size={20} /></span>
-            <span className="pro-stat-card__label">{stat.label}</span>
-            <strong>{stat.value}</strong>
-            <small>{stat.note}</small>
-          </article>
+          return (
+            <article className={'pro-stat-card pro-stat-card--' + stat.tone} key={stat.label}>
+              <div className="pro-stat-card__top">
+                <span className="pro-stat-card__label">{stat.label}</span>
+                <span className="pro-stat-card__icon"><Icon size={18} /></span>
+              </div>
+              <strong>{stat.value}</strong>
+              <small>{stat.note}</small>
+            </article>
+          )
         })}
       </section>
 
-      <section className="pro-section">
-        <div className="pro-section-heading"><div><h2>O que você precisa hoje?</h2></div></div>
-        <div className="pro-shortcuts">
-          {shortcuts.map((item) => {
-            const Icon = item.icon
-            return <Link to={item.to} className="pro-shortcut" key={item.title}>
-              <span className="pro-shortcut__icon"><Icon size={20} /></span>
-              <span><strong>{item.title}</strong><small>{item.text}</small></span>
-              <ArrowRight size={17} />
-            </Link>
-          })}
-        </div>
+      <section className="pro-dashboard-analytics" aria-label="Análises do painel">
+        <article className="pro-dashboard-panel pro-dashboard-panel--bars">
+          <header className="pro-dashboard-panel__header">
+            <div>
+              <span className="pro-dashboard-eyebrow">RESUMO DA OPERAÇÃO</span>
+              <h2>Visão geral</h2>
+              <p>Acompanhe os principais números do seu espaço.</p>
+            </div>
+            <div className="pro-dashboard-tabs" role="tablist" aria-label="Tipo de visão do gráfico">
+              <button type="button" role="tab" aria-selected={analyticsView === 'content'} className={analyticsView === 'content' ? 'is-active' : ''} onClick={() => setAnalyticsView('content')}>Conteúdo</button>
+              <button type="button" role="tab" aria-selected={analyticsView === 'users'} className={analyticsView === 'users' ? 'is-active' : ''} onClick={() => setAnalyticsView('users')}>Usuários</button>
+            </div>
+          </header>
+          <div className="pro-dashboard-chart">
+            <div className="pro-dashboard-chart__grid" aria-hidden="true">
+              <span /><span /><span /><span />
+            </div>
+            <div className="pro-dashboard-chart__bars">
+              {chartItems.map((item) => (
+                <Link className={'pro-dashboard-bar pro-dashboard-bar--' + item.color} to={item.to} key={item.label} title={'Abrir ' + item.label}>
+                  <strong>{item.value}</strong>
+                  <span className="pro-dashboard-bar__track"><i style={{ height: Math.max(7, (item.value / maxChartValue) * 100) + '%' }} /></span>
+                  <small>{item.label}</small>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <footer className="pro-dashboard-panel__footer">
+            <span><TrendingUp size={14} /> Números da biblioteca e da carteira</span>
+            <span>Selecione uma coluna para abrir a seção</span>
+          </footer>
+        </article>
+
+        <article className="pro-dashboard-panel pro-dashboard-panel--donut">
+          <header className="pro-dashboard-panel__header">
+            <div>
+              <span className="pro-dashboard-eyebrow">BIBLIOTECA ZURA</span>
+              <h2>Conteúdos cadastrados</h2>
+              <p>Distribuição por tipo de conteúdo.</p>
+            </div>
+            <span className="pro-dashboard-panel__header-icon"><BookOpen size={17} /></span>
+          </header>
+          <div className="pro-dashboard-donut-wrap">
+            <div className="pro-dashboard-donut" style={donutStyle}>
+              <div><strong>{totalContent}</strong><span>conteúdos</span></div>
+            </div>
+          </div>
+          <div className="pro-dashboard-legend">
+            {contentSegments.map((item) => (
+              <Link to={item.to} key={item.label}>
+                <span><i style={{ backgroundColor: item.color }} />{item.label}</span>
+                <strong>{item.value}</strong>
+              </Link>
+            ))}
+          </div>
+        </article>
       </section>
 
-      <section className="pro-section">
-        <div className="pro-section-heading"><div><h2>Atualizações recentes</h2></div><span className="pro-subtle">Conteúdos demonstrativos</span></div>
-        <div className="pro-updates">
-          {recent.map((item) => {
-            const Icon = item.icon
-            return <Link className="pro-update" to={item.to} key={item.title}>
-              <span className="pro-update__icon"><Icon size={18} /></span>
-              <span className="pro-update__copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
-              <time>{item.time}</time>
-              <ArrowRight size={15} />
-            </Link>
-          })}
-        </div>
+      <section className="pro-dashboard-bottom">
+        <article className="pro-dashboard-panel pro-dashboard-panel--shortcuts">
+          <header className="pro-dashboard-panel__header">
+            <div><span className="pro-dashboard-eyebrow">ATALHOS</span><h2>O que você precisa hoje?</h2></div>
+            <span className="pro-dashboard-panel__header-icon"><ArrowUpRight size={17} /></span>
+          </header>
+          <div className="pro-shortcuts">
+            {shortcuts.map((item) => {
+              const Icon = item.icon
+              return <Link to={item.to} className="pro-shortcut" key={item.title}>
+                <span className="pro-shortcut__icon"><Icon size={19} /></span>
+                <span><strong>{item.title}</strong><small>{item.text}</small></span>
+                <ArrowRight size={16} />
+              </Link>
+            })}
+          </div>
+        </article>
+
+        <article className="pro-dashboard-panel pro-dashboard-panel--updates">
+          <header className="pro-dashboard-panel__header">
+            <div><span className="pro-dashboard-eyebrow">ATIVIDADE</span><h2>Atualizações recentes</h2></div>
+            <Link className="pro-dashboard-view-all" to="/profissional/documentos">Ver documentos <ArrowUpRight size={14} /></Link>
+          </header>
+          <div className="pro-updates">
+            {recent.map((item) => {
+              const Icon = item.icon
+              return <Link className="pro-update" to={item.to} key={item.title}>
+                <span className="pro-update__icon"><Icon size={17} /></span>
+                <span className="pro-update__copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
+                <time>{item.time}</time>
+                <ArrowRight size={14} />
+              </Link>
+            })}
+          </div>
+        </article>
       </section>
-      <p className="pro-demo-note"><ShieldCheck size={15} /> Os indicadores e as atualizações desta etapa utilizam dados demonstrativos.</p>
+
+      <p className="pro-demo-note"><ShieldCheck size={15} /> Os dados de usuários e atualizações ainda são demonstrativos. Exercícios consultam a biblioteca vinculada ao Supabase.</p>
     </main>
   )
 }
