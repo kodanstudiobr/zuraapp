@@ -390,6 +390,10 @@ export function ProfessionalExercisesPage() {
   const [editorError, setEditorError] = useState('')
   const [isUploadingCover, setIsUploadingCover] = useState(false)
   const [isSavingExercise, setIsSavingExercise] = useState(false)
+  const [createOpen, setCreateOpen] = useState(false)
+  const [mobileActions, setMobileActions] = useState<ExerciseCourse | null>(null)
+  const [createNotice, setCreateNotice] = useState('')
+  const [createForm, setCreateForm] = useState({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [{ id: 'video-new-1', title: '', duration: '', url: '', description: '' }] as CourseLesson[] })
   const filtered = exerciseLibrary.filter((item) =>
     !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
   )
@@ -398,6 +402,55 @@ export function ProfessionalExercisesPage() {
     setDraft(JSON.parse(JSON.stringify(item)) as ExerciseCourse)
     setEditorError('')
   }
+
+  const handleEditClick = (item: ExerciseCourse) => {
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      setMobileActions(item)
+      return
+    }
+    openEditor(item)
+  }
+
+  const openCreateForm = () => {
+    setCreateForm({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [{ id: 'video-new-1', title: '', duration: '', url: '', description: '' }] })
+    setCreateNotice('')
+    setCreateOpen(true)
+  }
+
+  const updateCreateVideo = (index: number, field: keyof CourseLesson, value: string) => {
+    setCreateForm((current) => ({ ...current, videos: current.videos.map((video, videoIndex) => videoIndex === index ? { ...video, [field]: value } : video) }))
+  }
+
+  const addCreateVideo = () => {
+    setCreateForm((current) => ({ ...current, videos: [...current.videos, { id: 'video-new-' + Date.now(), title: '', duration: '', url: '', description: '' }] }))
+  }
+
+  const removeCreateVideo = (index: number) => {
+    setCreateForm((current) => current.videos.length <= 1 ? current : { ...current, videos: current.videos.filter((_, videoIndex) => videoIndex !== index) })
+  }
+
+  const submitCreateLayout = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setCreateNotice('Formulário pronto. A gravação dos exercícios será conectada ao banco de dados na próxima etapa.')
+  }
+
+  useEffect(() => {
+    if (!draft && !createOpen && !mobileActions) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDraft(null)
+        setCreateOpen(false)
+        setMobileActions(null)
+      }
+    }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [Boolean(draft), createOpen, Boolean(mobileActions)])
 
   const updateLesson = (moduleIndex: number, lessonIndex: number, field: keyof CourseLesson, value: string) => {
     setDraft((current) => current ? ({
@@ -513,22 +566,24 @@ export function ProfessionalExercisesPage() {
   )
 
   return <main className="pro-page">
-    <PageHeading title="Biblioteca de exercícios" description="Explore os exercícios disponíveis para complementar seu trabalho profissional." />
+    <PageHeading title="Biblioteca de exercícios" description="Explore os exercícios disponíveis para complementar seu trabalho profissional." action={<button className="pro-primary-button pro-exercise-create-button" type="button" onClick={openCreateForm}><Plus size={16} /> Cadastrar Exercício</button>} actionClassName="pro-exercise-create-action" />
     <section className="pro-toolbar">
       <label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar exercício..." /></label>
     </section>
     <div className="pro-result-count">{filtered.length} exercício(s) disponível(is)</div>
     <section className="pro-library-grid">
       {filtered.map((item) => <article className="pro-exercise-card" key={item.slug}>
-        <button className="pro-exercise-card__cover-button" type="button" onClick={() => setSelected(item)} aria-label="Visualizar exercício">
-          {renderExerciseCover(item)}
-        </button>
-        <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => openEditor(item)}>
-          Editar Exercício
-        </button>
-        <div className="pro-exercise-card__body">
-          <h2>{item.title}</h2>
-          <p>{item.description}</p>
+        <div className="pro-exercise-card__visual">
+          <button className="pro-exercise-card__cover-button" type="button" onClick={() => setSelected(item)} aria-label={'Visualizar ' + item.title}>
+            {renderExerciseCover(item)}
+          </button>
+          <div className="pro-exercise-card__overlay">
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => handleEditClick(item)}>
+              <Pencil size={14} /> Editar Exercício
+            </button>
+          </div>
         </div>
       </article>)}
       {!filtered.length && <div className="pro-empty"><Search size={28} /><strong>Nenhum exercício encontrado</strong><span>Altere os termos ou filtros da busca.</span></div>}
