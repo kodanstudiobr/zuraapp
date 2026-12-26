@@ -3854,3 +3854,218 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   opacity: .58;
 }
 
+/* Exercise cards: bottom title/description/action overlay over the cover image. */
+.pro-exercise-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #2d2d2d;
+  border-radius: 16px;
+  background: #0b0b0b;
+}
+.pro-exercise-card:hover {
+  transform: translateY(-3px);
+  border-color: #5a5a5a;
+}
+.pro-exercise-card__visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  background: #15191a;
+}
+.pro-exercise-card__cover-button {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pro-exercise-card__cover-button .exercise-card__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.pro-exercise-card__cover-button .exercise-card__cover-image {
+  object-fit: cover;
+}
+.pro-exercise-card__overlay {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 15px 14px 14px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  background: linear-gradient(180deg, rgb(0 0 0 / 72%), rgb(0 0 0 / 91%));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  pointer-events: none;
+}
+.pro-exercise-card__overlay h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.25px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pro-exercise-card__overlay p {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  color: rgb(255 255 255 / 72%);
+  font-size: 10px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pro-exercise-card__overlay .pro-exercise-card__edit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 37px;
+  margin: 11px 0 0;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 10px;
+  background: #f3f3f3;
+  color: #080808;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.pro-exercise-card__overlay .pro-exercise-card__edit:hover {
+  background: #fff;
+}
+.pro-exercise-card__body { display: none; }
+
+.pro-exercise-create-action { flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .pro-page-heading__action.pro-exercise-create-action {
+    align-self: stretch;
+    width: 100%;
+  }
+  .pro-exercise-create-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    padding: 0 18px;
+    border: 1px solid #f3f3f3;
+    border-radius: 13px;
+    background: #f3f3f3;
+    color: #080808;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  }
+}
+
+/* Exercise create/edit: centered desktop modal and full-screen mobile page. */
+@media (min-width: 561px) {
+  .pro-exercise-editor-backdrop,
+  .pro-exercise-create-backdrop {
+    z-index: 1700;
+    display: grid;
+    position: fixed;
+    inset: 0;
+    place-items: center;
+    padding: 22px;
+    background: rgb(0 0 0 / 78%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .pro-exercise-editor-backdrop .pro-exercise-editor,
+  .pro-exercise-create-backdrop .pro-exercise-editor {
+    width: min(760px, 100%);
+    max-height: min(88vh, 900px);
+  }
+}
+@media (max-width: 560px) {
+  .pro-exercise-editor-backdrop,
+  .pro-exercise-create-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 2147483600;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .pro-exercise-editor-backdrop .pro-exercise-editor,
+  .pro-exercise-create-backdrop .pro-exercise-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    box-shadow: none;
+  }
+  .pro-exercise-editor-backdrop .pro-patient-editor__header,
+  .pro-exercise-create-backdrop .pro-patient-editor__header {
+    display: none;
+  }
+  .pro-exercise-editor-backdrop .pro-patient-editor__form,
+  .pro-exercise-create-backdrop .pro-patient-editor__form {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 17px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+  .pro-exercise-editor-backdrop .pro-patient-editor__actions,
+  .pro-exercise-create-backdrop .pro-patient-editor__actions {
+    position: static;
+    margin: 5px 0 0;
+    padding: 15px 0 0;
+    border-top: 1px solid #292929;
+    background: transparent;
+  }
+  .pro-exercise-editor-backdrop .pro-patient-editor__actions button,
+  .pro-exercise-create-backdrop .pro-patient-editor__actions button {
+    flex: 1;
+  }
+  .pro-exercise-editor-backdrop .pro-form__row,
+  .pro-exercise-create-backdrop .pro-form__row { flex-direction: column; }
+}
+
