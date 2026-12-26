@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
-  Activity, Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
+  Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, CircleAlert, Trash2, Upload
