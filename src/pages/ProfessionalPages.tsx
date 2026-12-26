@@ -606,62 +606,154 @@ export function ProfessionalExercisesPage() {
       </section>
     </div>}
 
-    {draft && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) { setDraft(null); setEditorError('') } }}>
-      <section className="pro-modal pro-exercise-editor" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-editor-title">
-        <header className="pro-modal__header">
-          <div><span className="section-kicker">GERENCIAR CONTEÚDO</span><h2 id="pro-exercise-editor-title">Editar exercício</h2></div>
-          <button className="pro-icon-button" type="button" onClick={() => { setDraft(null); setEditorError('') }} aria-label="Fechar"><X size={18} /></button>
-        </header>
-        <form className="pro-form pro-exercise-editor__form" onSubmit={saveExercise}>
-          <label>Título do exercício
-            <input value={draft.title} onChange={(event) => setDraft((current) => current ? { ...current, title: event.target.value } : current)} required />
-          </label>
-          <label>Descrição do exercício
-            <textarea value={draft.description} onChange={(event) => setDraft((current) => current ? { ...current, description: event.target.value } : current)} required />
-          </label>
-          <label>Enviar imagem de capa
-            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCover} onChange={(event) => { void uploadCoverImage(event.target.files?.[0]); event.currentTarget.value = '' }} />
-          </label>
-          <p className="pro-exercise-editor__hint">{isUploadingCover ? 'Enviando imagem...' : 'JPG, PNG ou WEBP · Até 5 MB. A imagem será salva no armazenamento do Zura.'}</p>
-          <label>Ou informe uma URL pública
-            <input type="url" value={draft.coverImage ?? ''} onChange={(event) => setDraft((current) => current ? { ...current, coverImage: event.target.value } : current)} placeholder="https://exemplo.com/imagem.jpg" />
-          </label>
-          {draft.coverImage && <div className="pro-exercise-editor__preview">
-            <img src={draft.coverImage} alt="Prévia da capa do exercício" />
-            <span>Prévia da imagem de capa. A proporção exibida aos pacientes será a mesma da biblioteca de exercícios.</span>
-          </div>}
-
-          <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
-          <p className="pro-exercise-editor__hint">Informe o endereço do vídeo e uma descrição para cada aula. Links do YouTube e Vimeo são aceitos.</p>
-          {draft.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ moduleIndex, lessonIndex, lesson }))).map(({ moduleIndex, lessonIndex, lesson }, index) => (
-            <section className="pro-exercise-editor__video" key={lesson.id}>
-              <div className="pro-exercise-editor__video-header">
-                <strong>Vídeo {index + 1}</strong>
-                <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={13} /> Remover</button>
+    {draft && createPortal(
+      (
+        <div className="pro-modal-backdrop pro-patient-editor-backdrop pro-exercise-editor-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) { setDraft(null); setEditorError('') } }}>
+          <section className="pro-modal pro-patient-editor pro-exercise-editor" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-editor-title">
+            <MobilePageHeader title="Editar exercício" onBack={() => { setDraft(null); setEditorError('') }} />
+            <header className="pro-modal__header pro-patient-editor__header">
+              <div><span className="section-kicker">GERENCIAR CONTEÚDO</span><h2 id="pro-exercise-editor-title">Editar exercício</h2></div>
+              <button className="pro-icon-button pro-patient-editor__close" type="button" onClick={() => { setDraft(null); setEditorError('') }} aria-label="Fechar">
+                <X className="pro-patient-editor__desktop-close" size={18} />
+                <ArrowLeft className="pro-patient-editor__mobile-back" size={20} />
+              </button>
+            </header>
+            <form className="pro-form pro-patient-editor__form pro-exercise-editor__form" onSubmit={saveExercise}>
+              <label>Título do exercício
+                <input value={draft.title} onChange={(event) => setDraft((current) => current ? { ...current, title: event.target.value } : current)} required />
+              </label>
+              <label>Descrição do exercício
+                <textarea value={draft.description} onChange={(event) => setDraft((current) => current ? { ...current, description: event.target.value } : current)} required />
+              </label>
+              <label>Enviar imagem de capa
+                <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCover} onChange={(event) => { void uploadCoverImage(event.target.files?.[0]); event.currentTarget.value = '' }} />
+              </label>
+              <p className="pro-exercise-editor__hint">{isUploadingCover ? 'Enviando imagem...' : 'JPG, PNG ou WEBP · Até 5 MB. A imagem será salva no armazenamento do Zura.'}</p>
+              <label>Ou informe uma URL pública
+                <input type="url" value={draft.coverImage ?? ''} onChange={(event) => setDraft((current) => current ? { ...current, coverImage: event.target.value } : current)} placeholder="https://exemplo.com/imagem.jpg" />
+              </label>
+              {draft.coverImage && <div className="pro-exercise-editor__preview">
+                <img src={draft.coverImage} alt="Prévia da capa do exercício" />
+                <span>Prévia da imagem de capa. A proporção exibida aos pacientes será a mesma da biblioteca de exercícios.</span>
+              </div>}
+              <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
+              <p className="pro-exercise-editor__hint">Informe o endereço do vídeo e uma descrição para cada aula. Links do YouTube e Vimeo são aceitos.</p>
+              {draft.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ moduleIndex, lessonIndex, lesson }))).map(({ moduleIndex, lessonIndex, lesson }, index) => (
+                <section className="pro-exercise-editor__video" key={lesson.id}>
+                  <div className="pro-exercise-editor__video-header">
+                    <strong>Vídeo {index + 1}</strong>
+                    <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={13} /> Remover</button>
+                  </div>
+                  <label>Título do vídeo
+                    <input value={lesson.title} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'title', event.target.value)} required />
+                  </label>
+                  <label>URL do vídeo
+                    <input type="url" value={lesson.url ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." />
+                  </label>
+                  <label>Descrição do vídeo
+                    <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
+                  </label>
+                  <label>Duração (opcional)
+                    <input value={lesson.duration} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
+                  </label>
+                </section>
+              ))}
+              <button className="pro-exercise-editor__add" type="button" onClick={addVideo}><Plus size={15} /> Adicionar vídeo</button>
+              {editorError && <p className="pro-form__error" role="alert">{editorError}</p>}
+              <div className="pro-modal__actions pro-patient-editor__actions">
+                <button className="pro-secondary-button" type="button" onClick={() => { setDraft(null); setEditorError('') }}>Cancelar</button>
+                <button className="pro-primary-button" type="submit" disabled={isSavingExercise || isUploadingCover}><Check size={15} /> {isSavingExercise ? 'Salvando...' : 'Salvar exercício'}</button>
               </div>
-              <label>Título do vídeo
-                <input value={lesson.title} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'title', event.target.value)} required />
+            </form>
+          </section>
+        </div>
+      ),
+      document.body,
+    )}
+
+    {createOpen && createPortal(
+      (
+        <div className="pro-modal-backdrop pro-patient-editor-backdrop pro-exercise-create-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCreateOpen(false) }}>
+          <section className="pro-modal pro-patient-editor pro-exercise-editor" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-create-title">
+            <MobilePageHeader title="Cadastrar exercício" onBack={() => setCreateOpen(false)} />
+            <header className="pro-modal__header pro-patient-editor__header">
+              <div><span className="section-kicker">NOVO CONTEÚDO</span><h2 id="pro-exercise-create-title">Cadastrar exercício</h2></div>
+              <button className="pro-icon-button pro-patient-editor__close" type="button" onClick={() => setCreateOpen(false)} aria-label="Fechar">
+                <X className="pro-patient-editor__desktop-close" size={18} />
+                <ArrowLeft className="pro-patient-editor__mobile-back" size={20} />
+              </button>
+            </header>
+            <form className="pro-form pro-patient-editor__form pro-exercise-editor__form" onSubmit={submitCreateLayout}>
+              <div className="pro-form-section-title">Informações do exercício</div>
+              <label>Nome do exercício *
+                <input value={createForm.title} onChange={(event) => setCreateForm((current) => ({ ...current, title: event.target.value }))} placeholder="Ex.: Alongamento e mobilidade" required />
               </label>
-              <label>URL do vídeo
-                <input type="url" value={lesson.url ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." />
+              <label>Categoria *
+                <select value={createForm.category} onChange={(event) => setCreateForm((current) => ({ ...current, category: event.target.value }))}>
+                  <option>MOBILIDADE</option><option>MOVIMENTO</option><option>COORDENAÇÃO</option><option>FORTALECIMENTO</option><option>POSTURA</option><option>OUTROS</option>
+                </select>
               </label>
-              <label>Descrição do vídeo
-                <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
+              <label>Descrição breve *
+                <textarea value={createForm.description} onChange={(event) => setCreateForm((current) => ({ ...current, description: event.target.value }))} placeholder="Apresente resumidamente o objetivo do exercício." required />
               </label>
-              <label>Duração (opcional)
-                <input value={lesson.duration} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
+              <h3 className="pro-exercise-editor__section-title">Imagem de capa</h3>
+              <label>URL pública da imagem
+                <input type="url" value={createForm.coverImage} onChange={(event) => setCreateForm((current) => ({ ...current, coverImage: event.target.value }))} placeholder="https://exemplo.com/capa.jpg" />
               </label>
-            </section>
-          ))}
-          <button className="pro-exercise-editor__add" type="button" onClick={addVideo}><Plus size={15} /> Adicionar vídeo</button>
-          {editorError && <p className="pro-form__error" role="alert">{editorError}</p>}
-          <div className="pro-modal__actions">
-            <button className="pro-secondary-button" type="button" onClick={() => { setDraft(null); setEditorError('') }}>Cancelar</button>
-            <button className="pro-primary-button" type="submit" disabled={isSavingExercise || isUploadingCover}><Check size={15} /> {isSavingExercise ? 'Salvando...' : 'Salvar exercício'}</button>
-          </div>
-        </form>
-      </section>
-    </div>}
+              {createForm.coverImage && <div className="pro-exercise-editor__preview"><img src={createForm.coverImage} alt="Prévia da capa" /><span>Prévia da imagem que aparecerá na biblioteca de exercícios.</span></div>}
+              <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
+              <p className="pro-exercise-editor__hint">Adicione os vídeos que farão parte deste exercício, com título, link e descrição.</p>
+              {createForm.videos.map((video, index) => (
+                <section className="pro-exercise-editor__video" key={video.id}>
+                  <div className="pro-exercise-editor__video-header">
+                    <strong>Vídeo {index + 1}</strong>
+                    {createForm.videos.length > 1 && <button className="pro-exercise-editor__remove" type="button" onClick={() => removeCreateVideo(index)}><Trash2 size={13} /> Remover</button>}
+                  </div>
+                  <label>Título do vídeo *
+                    <input value={video.title} onChange={(event) => updateCreateVideo(index, 'title', event.target.value)} placeholder="Ex.: Preparação inicial" required />
+                  </label>
+                  <label>URL do vídeo *
+                    <input type="url" value={video.url ?? ''} onChange={(event) => updateCreateVideo(index, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." required />
+                  </label>
+                  <label>Descrição do vídeo
+                    <textarea value={video.description ?? ''} onChange={(event) => updateCreateVideo(index, 'description', event.target.value)} placeholder="Descreva o conteúdo deste vídeo." />
+                  </label>
+                  <label>Duração
+                    <input value={video.duration} onChange={(event) => updateCreateVideo(index, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
+                  </label>
+                </section>
+              ))}
+              <button className="pro-exercise-editor__add" type="button" onClick={addCreateVideo}><Plus size={15} /> Adicionar vídeo</button>
+              {createNotice && <p className="pro-form__hint" role="status">{createNotice}</p>}
+              <div className="pro-modal__actions pro-patient-editor__actions">
+                <button className="pro-secondary-button" type="button" onClick={() => setCreateOpen(false)}>Cancelar</button>
+                <button className="pro-primary-button" type="submit"><Check size={15} /> Cadastrar exercício</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      ),
+      document.body,
+    )}
+
+    {mobileActions && createPortal(
+      (
+        <div className="pro-action-sheet-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileActions(null) }}>
+          <section className="pro-action-sheet" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-actions-title">
+            <span className="pro-action-sheet__handle" />
+            <header>
+              <div><span className="section-kicker">AÇÕES DO EXERCÍCIO</span><h2 id="pro-exercise-actions-title">{mobileActions.title}</h2><p>{mobileActions.category}</p></div>
+              <button className="pro-icon-button" type="button" onClick={() => setMobileActions(null)} aria-label="Fechar ações"><X size={18} /></button>
+            </header>
+            <button className="pro-action-sheet__item" type="button" onClick={() => { const item = mobileActions; setMobileActions(null); openEditor(item) }}>
+              <Pencil size={19} /><span>Editar exercício</span><ChevronRight size={17} />
+            </button>
+            <button className="pro-action-sheet__cancel" type="button" onClick={() => setMobileActions(null)}>Cancelar</button>
+          </section>
+        </div>
+      ),
+      document.body,
+    )}
   </main>
 }
 
