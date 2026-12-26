@@ -4,8 +4,8 @@ import { createPortal } from 'react-dom'
 import {
   Activity, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter,
-  Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
-  FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
+  Plus, Search, ShieldCheck, UserRound, Users, X, Pencil, Eye, Bell,
+  FolderOpen, FileCheck2, CircleAlert, Trash2
 } from 'lucide-react'
 import { exerciseCourses, type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
 import { saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
@@ -544,7 +544,6 @@ export function ProfessionalExercisesPage() {
     setEditorError('')
     try {
       await saveExerciseLibrary(updatedLibrary)
-      setSelected(null)
       setDraft(null)
     } catch (error) {
       setEditorError(error instanceof Error ? error.message : 'Não foi possível salvar as alterações.')
