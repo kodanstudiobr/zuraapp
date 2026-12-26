@@ -23,10 +23,10 @@
   --zura-color-overlay: rgb(0 0 0 / 48%);
 
   /* Monochrome analytics palette: white, graphite and black. */
-  --zura-chart-primary: var(--zura-color-accent);
-  --zura-chart-secondary: #bdbdbd;
-  --zura-chart-tertiary: #747474;
-  --zura-chart-muted: #454545;
+  --zura-chart-primary: #ffffff;
+  --zura-chart-secondary: #78aaa6;
+  --zura-chart-tertiary: #535b60;
+  --zura-chart-muted: #353b3f;
   --zura-chart-grid: var(--zura-color-border);
   --zura-chart-hover: rgb(255 255 255 / 7%);
   --zura-chart-tooltip-bg: var(--zura-color-surface-raised);
@@ -5802,6 +5802,130 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     border-color: var(--zura-color-text);
     background: var(--zura-color-accent);
     color: var(--zura-color-accent-contrast);
+  }
+}
+
+/* Three-tone Zura analytics palette: white, blue-green and deep graphite. */
+.pro-dashboard-chart .recharts-cartesian-grid-horizontal line {
+  stroke: var(--zura-chart-muted);
+}
+.pro-dashboard-chart .recharts-tooltip-cursor {
+  fill: color-mix(in srgb, var(--zura-chart-secondary) 12%, transparent);
+}
+.pro-dashboard-chart .recharts-bar-rectangle path {
+  filter: drop-shadow(0 4px 9px color-mix(in srgb, var(--zura-chart-secondary) 17%, transparent));
+}
+.pro-dashboard-tabs button.is-active {
+  background: var(--zura-chart-primary);
+  color: var(--zura-color-accent-contrast);
+}
+.pro-dashboard-tabs button:not(.is-active):hover {
+  color: var(--zura-chart-secondary);
+}
+.pro-dashboard-legend i {
+  border-color: color-mix(in srgb, var(--zura-color-text) 20%, transparent);
+}
+.pro-dashboard-donut-center strong { color: var(--zura-color-text); }
+
+/* Shortcuts are clear, high-contrast white navigation tiles with page-matching icons. */
+.pro-dashboard-panel--shortcuts .pro-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 68px;
+  gap: 11px;
+  padding: 12px 13px;
+  border: 1px solid #fff;
+  border-radius: 13px;
+  background: #fff;
+  color: #050505;
+  box-shadow: 0 5px 15px rgb(0 0 0 / 16%);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut:hover {
+  transform: translateY(-2px);
+  background: #f0f0f0;
+  border-color: #f0f0f0;
+  box-shadow: 0 9px 21px rgb(0 0 0 / 24%);
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut__icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #050505;
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut strong {
+  flex: 1;
+  min-width: 0;
+  color: #050505;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut > svg {
+  flex: 0 0 auto;
+  width: 15px;
+  color: #050505;
+}
+@media (max-width: 760px) {
+  .pro-dashboard-panel--shortcuts .pro-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pro-dashboard-panel--shortcuts .pro-shortcut {
+    min-height: 62px;
+    gap: 8px;
+    padding: 10px 9px;
+    border-radius: 11px;
+  }
+  .pro-dashboard-panel--shortcuts .pro-shortcut__icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+  .pro-dashboard-panel--shortcuts .pro-shortcut__icon svg { width: 17px; height: 17px; }
+  .pro-dashboard-panel--shortcuts .pro-shortcut strong { font-size: 10px; }
+  .pro-dashboard-panel--shortcuts .pro-shortcut > svg { width: 12px; }
+}
+
+/* The collapse control sits at the vertical center of the sidebar/content divider. */
+@media (min-width: 761px) {
+  .pro-sidebar { position: sticky; }
+  .pro-sidebar__toggle,
+  .pro-app-shell--collapsed .pro-sidebar__toggle {
+    position: fixed !important;
+    top: 50vh !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: calc(252px - 15px) !important;
+    z-index: 80;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    transform: translate(-50%, -50%) !important;
+    border: 1px solid var(--zura-color-border);
+    border-radius: 50%;
+    background: var(--zura-color-surface-raised);
+    color: var(--zura-color-text);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 42%);
+  }
+  .pro-sidebar__toggle:hover {
+    border-color: var(--zura-chart-secondary);
+    background: var(--zura-color-text);
+    color: var(--zura-color-accent-contrast);
+  }
+  .pro-app-shell--collapsed .pro-sidebar__toggle {
+    left: calc(82px - 15px) !important;
   }
 }
 
