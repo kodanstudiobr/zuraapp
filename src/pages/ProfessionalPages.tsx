@@ -481,6 +481,10 @@ export function ProfessionalExercisesPage() {
     const previousOverflow = document.body.style.overflow
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (mobileVideoEditor) {
+          setMobileVideoEditor(null)
+          return
+        }
         setDraft(null)
         setCreateOpen(false)
       }
@@ -491,7 +495,7 @@ export function ProfessionalExercisesPage() {
       document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', closeOnEscape)
     }
-  }, [Boolean(draft), createOpen])
+  }, [Boolean(draft), createOpen, Boolean(mobileVideoEditor)])
 
   const updateLesson = (moduleIndex: number, lessonIndex: number, field: keyof CourseLesson, value: string) => {
     setDraft((current) => current ? ({
@@ -509,6 +513,8 @@ export function ProfessionalExercisesPage() {
 
   const addVideo = () => {
     const newVideoId = 'video-' + Date.now()
+    const moduleIndex = Math.max((draft?.modules.length ?? 1) - 1, 0)
+    const lessonIndex = draft?.modules[moduleIndex]?.lessons.length ?? 0
     setDraft((current) => {
       if (!current) return current
       const modules = current.modules.map((module) => ({ ...module, lessons: [...module.lessons] }))
@@ -523,7 +529,8 @@ export function ProfessionalExercisesPage() {
       })
       return { ...current, modules }
     })
-    setExpandedVideoId(newVideoId)
+    if (isMobileViewport) setMobileVideoEditor({ source: 'edit', videoId: newVideoId, moduleIndex, lessonIndex })
+    else setExpandedVideoId(newVideoId)
   }
 
   const removeVideo = (moduleIndex: number, lessonIndex: number) => {
@@ -594,6 +601,19 @@ export function ProfessionalExercisesPage() {
     } finally {
       setIsSavingExercise(false)
     }
+  }
+
+  const selectedMobileVideo = mobileVideoEditor
+    ? mobileVideoEditor.source === 'create'
+      ? createForm.videos[mobileVideoEditor.createIndex]
+      : draft?.modules[mobileVideoEditor.moduleIndex]?.lessons[mobileVideoEditor.lessonIndex]
+    : null
+
+  const removeMobileVideo = () => {
+    if (!mobileVideoEditor) return
+    if (mobileVideoEditor.source === 'create') removeCreateVideo(mobileVideoEditor.createIndex)
+    else removeVideo(mobileVideoEditor.moduleIndex, mobileVideoEditor.lessonIndex)
+    setMobileVideoEditor(null)
   }
 
   const renderExerciseCover = (item: ExerciseCourse, detail = false) => (
@@ -791,6 +811,57 @@ export function ProfessionalExercisesPage() {
       document.body,
     )}
 
+
+    {mobileVideoEditor && selectedMobileVideo && createPortal(
+      (
+        <div className="pro-video-editor-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileVideoEditor(null) }}>
+          <section className="pro-video-editor-modal" role="dialog" aria-modal="true" aria-labelledby="pro-video-editor-title">
+            <header className="pro-video-editor-modal__header">
+              <div>
+                <span className="section-kicker">VÍDEO DO EXERCÍCIO</span>
+                <h2 id="pro-video-editor-title">{selectedMobileVideo.title.trim() || 'Editar vídeo'}</h2>
+              </div>
+              <button className="pro-icon-button" type="button" onClick={() => setMobileVideoEditor(null)} aria-label="Fechar vídeo"><X size={18} /></button>
+            </header>
+            <div className="pro-video-editor-modal__fields">
+              <label>Título do vídeo
+                <input
+                  value={selectedMobileVideo.title}
+                  onChange={(event) => mobileVideoEditor.source === 'create'
+                    ? updateCreateVideo(mobileVideoEditor.createIndex, 'title', event.target.value)
+                    : updateLesson(mobileVideoEditor.moduleIndex, mobileVideoEditor.lessonIndex, 'title', event.target.value)}
+                  required
+                />
+              </label>
+              <label>URL do vídeo
+                <input
+                  type="url"
+                  value={selectedMobileVideo.url ?? ''}
+                  onChange={(event) => mobileVideoEditor.source === 'create'
+                    ? updateCreateVideo(mobileVideoEditor.createIndex, 'url', event.target.value)
+                    : updateLesson(mobileVideoEditor.moduleIndex, mobileVideoEditor.lessonIndex, 'url', event.target.value)}
+                  placeholder="https://www.youtube.com/watch?v=..."
+                />
+              </label>
+              <label>Descrição do vídeo
+                <textarea
+                  value={selectedMobileVideo.description ?? ''}
+                  onChange={(event) => mobileVideoEditor.source === 'create'
+                    ? updateCreateVideo(mobileVideoEditor.createIndex, 'description', event.target.value)
+                    : updateLesson(mobileVideoEditor.moduleIndex, mobileVideoEditor.lessonIndex, 'description', event.target.value)}
+                  placeholder="Explique o conteúdo deste vídeo."
+                />
+              </label>
+            </div>
+            <footer className="pro-video-editor-modal__actions">
+              <button className="pro-exercise-editor__remove" type="button" onClick={removeMobileVideo}><Trash2 size={15} /> Remover</button>
+              <button className="pro-exercise-editor__save" type="button" onClick={() => setMobileVideoEditor(null)}><Check size={15} /> Salvar</button>
+            </footer>
+          </section>
+        </div>
+      ),
+      document.body,
+    )}
 
   </main>
 }
