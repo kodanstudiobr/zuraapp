@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -8,28 +8,6 @@ type FieldErrors = { email?: string; password?: string }
 export function LoginPage() {
   const navigate = useNavigate()
 
-  useEffect(() => {
-    if (!supabase) return
-    let active = true
-
-    const redirectIfAuthenticated = async () => {
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
-      if (!active || sessionError || !sessionData.session) return
-
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', sessionData.session.user.id)
-        .maybeSingle()
-
-      if (!active || !profile) return
-      if (profile.role === 'professional') navigate('/profissional', { replace: true })
-      else if (profile.role === 'patient') navigate('/paciente', { replace: true })
-    }
-
-    void redirectIfAuthenticated()
-    return () => { active = false }
-  }, [navigate])
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
