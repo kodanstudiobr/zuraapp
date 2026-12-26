@@ -392,7 +392,7 @@ export function ProfessionalExercisesPage() {
   const [expandedVideoId, setExpandedVideoId] = useState<string | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
   const [createNotice, setCreateNotice] = useState('')
-  const [createForm, setCreateForm] = useState({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [{ id: 'video-new-1', title: '', duration: '', url: '', description: '' }] as CourseLesson[] })
+  const [createForm, setCreateForm] = useState({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [] as CourseLesson[] })
   const filtered = exerciseLibrary.filter((item) =>
     !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
   )
@@ -404,7 +404,8 @@ export function ProfessionalExercisesPage() {
   }
 
   const openCreateForm = () => {
-    setCreateForm({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [{ id: 'video-new-1', title: '', duration: '', url: '', description: '' }] })
+    setCreateForm({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [] })
+    setExpandedVideoId(null)
     setCreateNotice('')
     setCreateOpen(true)
   }
@@ -414,11 +415,18 @@ export function ProfessionalExercisesPage() {
   }
 
   const addCreateVideo = () => {
-    setCreateForm((current) => ({ ...current, videos: [...current.videos, { id: 'video-new-' + Date.now(), title: '', duration: '', url: '', description: '' }] }))
+    const id = 'video-new-' + Date.now()
+    setCreateForm((current) => ({
+      ...current,
+      videos: [...current.videos, { id, title: '', duration: '', url: '', description: '' }],
+    }))
+    setExpandedVideoId(id)
   }
 
   const removeCreateVideo = (index: number) => {
-    setCreateForm((current) => current.videos.length <= 1 ? current : { ...current, videos: current.videos.filter((_, videoIndex) => videoIndex !== index) })
+    const removedId = createForm.videos[index]?.id
+    setCreateForm((current) => ({ ...current, videos: current.videos.filter((_, videoIndex) => videoIndex !== index) }))
+    if (removedId && expandedVideoId === removedId) setExpandedVideoId(null)
   }
 
   const submitCreateLayout = (event: FormEvent<HTMLFormElement>) => {
@@ -699,26 +707,52 @@ export function ProfessionalExercisesPage() {
               {createForm.coverImage && <div className="pro-exercise-editor__preview"><img src={createForm.coverImage} alt="Prévia da capa" /><span>Prévia da imagem que aparecerá na biblioteca de exercícios.</span></div>}
               <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
               <p className="pro-exercise-editor__hint">Adicione os vídeos que farão parte deste exercício, com título, link e descrição.</p>
-              {createForm.videos.map((video, index) => (
-                <section className="pro-exercise-editor__video" key={video.id}>
-                  <div className="pro-exercise-editor__video-header">
-                    <strong>Vídeo {index + 1}</strong>
-                    {createForm.videos.length > 1 && <button className="pro-exercise-editor__remove" type="button" onClick={() => removeCreateVideo(index)}><Trash2 size={13} /> Remover</button>}
-                  </div>
-                  <label>Título do vídeo *
-                    <input value={video.title} onChange={(event) => updateCreateVideo(index, 'title', event.target.value)} placeholder="Ex.: Preparação inicial" required />
-                  </label>
-                  <label>URL do vídeo *
-                    <input type="url" value={video.url ?? ''} onChange={(event) => updateCreateVideo(index, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." required />
-                  </label>
-                  <label>Descrição do vídeo
-                    <textarea value={video.description ?? ''} onChange={(event) => updateCreateVideo(index, 'description', event.target.value)} placeholder="Descreva o conteúdo deste vídeo." />
-                  </label>
-                  <label>Duração
-                    <input value={video.duration} onChange={(event) => updateCreateVideo(index, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
-                  </label>
-                </section>
-              ))}
+              {createForm.videos.length === 0 ? (
+                <div className="pro-exercise-editor__video-empty">
+                  <Video size={22} />
+                  <strong>Nenhum vídeo adicionado</strong>
+                  <span>Use o botão abaixo para incluir o primeiro vídeo deste exercício.</span>
+                </div>
+              ) : createForm.videos.map((video, index) => {
+                const isExpanded = expandedVideoId === video.id
+                return (
+                  <section className={'pro-exercise-editor__video' + (isExpanded ? ' is-expanded' : '')} key={video.id}>
+                    <button
+                      className="pro-exercise-editor__video-trigger"
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedVideoId((current) => current === video.id ? null : video.id)}
+                    >
+                      <span className="pro-exercise-editor__video-index">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="pro-exercise-editor__video-title">
+                        <strong>{video.title.trim() || 'Vídeo ' + (index + 1)}</strong>
+                        <small>{video.url ? 'Link adicionado' : 'Toque para adicionar os detalhes do vídeo'}</small>
+                      </span>
+                      <ChevronDown className={isExpanded ? 'is-open' : ''} size={18} />
+                    </button>
+                    {isExpanded && (
+                      <div className="pro-exercise-editor__video-fields">
+                        <div className="pro-exercise-editor__video-header">
+                          <span>Informações do vídeo {index + 1}</span>
+                          <button className="pro-exercise-editor__remove" type="button" onClick={() => removeCreateVideo(index)}><Trash2 size={13} /> Remover</button>
+                        </div>
+                        <label>Título do vídeo *
+                          <input value={video.title} onChange={(event) => updateCreateVideo(index, 'title', event.target.value)} placeholder="Ex.: Preparação inicial" required />
+                        </label>
+                        <label>URL do vídeo *
+                          <input type="url" value={video.url ?? ''} onChange={(event) => updateCreateVideo(index, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." required />
+                        </label>
+                        <label>Descrição do vídeo
+                          <textarea value={video.description ?? ''} onChange={(event) => updateCreateVideo(index, 'description', event.target.value)} placeholder="Descreva o conteúdo deste vídeo." />
+                        </label>
+                        <label>Duração (opcional)
+                          <input value={video.duration} onChange={(event) => updateCreateVideo(index, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
+                        </label>
+                      </div>
+                    )}
+                  </section>
+                )
+              })}
               <button className="pro-exercise-editor__add" type="button" onClick={addCreateVideo}><Plus size={15} /> Adicionar vídeo</button>
               {createNotice && <p className="pro-form__hint" role="status">{createNotice}</p>}
               <div className="pro-modal__actions pro-patient-editor__actions">
