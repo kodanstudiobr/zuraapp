@@ -15,7 +15,6 @@ export function ProfessionalSidebar() {
     <aside className="pro-sidebar" aria-label="Menu profissional">
       <NavLink className="pro-sidebar__brand" to="/profissional" aria-label="Zura — painel profissional">
         <img src="/images/logo-zura.png" alt="Zura" />
-        <span>PROFISSIONAL</span>
       </NavLink>
 
       <div className="pro-sidebar__section-label">MENU PRINCIPAL</div>
