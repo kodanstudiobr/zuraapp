@@ -34,6 +34,28 @@
   --zura-chart-tooltip-text: var(--zura-color-text);
   --zura-chart-shadow: 0 4px 9px rgb(255 255 255 / 8%);
 
+  /* Semantic dashboard tokens. Override these in future light/dark themes. */
+  --zura-dashboard-bg: var(--zura-color-bg);
+  --zura-dashboard-surface: var(--zura-color-surface);
+  --zura-dashboard-surface-raised: var(--zura-color-surface-raised);
+  --zura-dashboard-text: var(--zura-color-text);
+  --zura-dashboard-muted: var(--zura-color-muted);
+  --zura-dashboard-border: var(--zura-color-border);
+  --zura-dashboard-accent: var(--zura-color-accent);
+  --zura-dashboard-accent-contrast: var(--zura-color-accent-contrast);
+  --zura-dashboard-panel-tint: color-mix(in srgb, var(--zura-color-surface-raised) 82%, var(--zura-color-bg));
+  --zura-dashboard-hover: color-mix(in srgb, var(--zura-color-text) 7%, var(--zura-color-surface));
+  --zura-dashboard-track: var(--zura-color-surface-raised);
+  --zura-dashboard-selector-bg: var(--zura-color-accent);
+  --zura-dashboard-selector-text: var(--zura-color-accent-contrast);
+  --zura-dashboard-selector-active-bg: var(--zura-color-bg);
+  --zura-dashboard-selector-active-text: var(--zura-color-text);
+  --zura-dashboard-shortcut-bg: var(--zura-color-accent);
+  --zura-dashboard-shortcut-text: var(--zura-color-accent-contrast);
+  --zura-dashboard-shortcut-hover: color-mix(in srgb, var(--zura-color-accent) 88%, var(--zura-color-surface));
+  --zura-dashboard-greeting-bg: var(--zura-color-bg);
+  --zura-dashboard-shadow: var(--zura-shadow);
+
   --zura-primary: var(--zura-color-accent);
   --zura-background: var(--zura-color-bg);
   --zura-surface: var(--zura-color-surface);
@@ -6454,6 +6476,215 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .pro-dashboard-activity-section .pro-dashboard-panel {
     padding: 16px;
+  }
+}
+
+/* Dashboard theme layer: all panel colors now resolve through semantic Zura tokens. */
+.pro-dashboard,
+.pro-dashboard .pro-dashboard-mobile-heading,
+.pro-dashboard .pro-dashboard-header {
+  color: var(--zura-dashboard-text);
+}
+.pro-dashboard .pro-dashboard-mobile-heading .section-kicker {
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-dashboard-stats .pro-stat-card {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-surface) !important;
+  color: var(--zura-dashboard-text);
+}
+.pro-dashboard-stats .pro-stat-card:hover {
+  border-color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-stats .pro-stat-card__label,
+.pro-dashboard-stats .pro-stat-card small,
+.pro-dashboard-panel__header p,
+.pro-dashboard-panel__footer,
+.pro-dashboard-view-all,
+.pro-dashboard-donut-center span,
+.pro-dashboard-legend a {
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-stats .pro-stat-card strong,
+.pro-dashboard-panel__header h2,
+.pro-dashboard-donut-center strong,
+.pro-dashboard-legend strong {
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-dashboard-stats .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--active .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--exercises .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--materials .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--documents .pro-stat-card__icon {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-surface-raised) !important;
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-dashboard-panel {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-surface) !important;
+  color: var(--zura-dashboard-text);
+  box-shadow: var(--zura-dashboard-shadow);
+}
+.pro-dashboard-panel__header-icon,
+.pro-dashboard-panel__footer svg,
+.pro-dashboard-period svg,
+.pro-dashboard-panel--shortcuts .pro-shortcut__icon,
+.pro-dashboard-panel--updates .pro-update__icon {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-surface-raised) !important;
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-dashboard-live,
+.pro-dashboard-period {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-surface) !important;
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-live i {
+  background: var(--zura-dashboard-accent) !important;
+  box-shadow: none !important;
+}
+.pro-dashboard-tabs {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-bg) !important;
+}
+.pro-dashboard-tabs button {
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-tabs button.is-active {
+  background: var(--zura-dashboard-accent) !important;
+  color: var(--zura-dashboard-accent-contrast) !important;
+}
+.pro-dashboard-chart__grid span,
+.pro-dashboard-panel__footer,
+.pro-dashboard-legend {
+  border-color: var(--zura-dashboard-border) !important;
+}
+.pro-dashboard-bar > strong,
+.pro-dashboard-bar > small {
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-bar__track {
+  background: var(--zura-dashboard-track) !important;
+}
+.pro-dashboard-bar__track i,
+.pro-dashboard-bar--blue .pro-dashboard-bar__track i,
+.pro-dashboard-bar--violet .pro-dashboard-bar__track i,
+.pro-dashboard-bar--muted .pro-dashboard-bar__track i {
+  background: linear-gradient(180deg, var(--zura-chart-primary), var(--zura-chart-tertiary)) !important;
+  box-shadow: none !important;
+}
+.pro-dashboard-chart .recharts-cartesian-grid-horizontal line {
+  stroke: var(--zura-dashboard-border) !important;
+}
+.pro-dashboard-chart .recharts-tooltip-cursor {
+  fill: var(--zura-chart-hover) !important;
+}
+.pro-dashboard-donut > div {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-bg) !important;
+}
+.pro-dashboard-legend a:hover,
+.pro-dashboard-bar:hover > small,
+.pro-dashboard-view-all:hover {
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-dashboard-panel--updates .pro-updates {
+  border-color: var(--zura-dashboard-border) !important;
+  background: var(--zura-dashboard-bg) !important;
+}
+.pro-dashboard-panel--updates .pro-update {
+  border-color: var(--zura-dashboard-border) !important;
+}
+.pro-dashboard-panel--updates .pro-update__copy strong,
+.pro-dashboard-panel--updates .pro-update > svg {
+  color: var(--zura-dashboard-text) !important;
+}
+.pro-dashboard-panel--updates .pro-update__copy small,
+.pro-dashboard-panel--updates .pro-update time {
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard .pro-demo-note {
+  border-color: var(--zura-dashboard-border) !important;
+  color: var(--zura-dashboard-muted) !important;
+}
+.pro-dashboard-shortcuts-section .pro-shortcut,
+.pro-dashboard-panel--shortcuts .pro-shortcut {
+  border-color: var(--zura-dashboard-shortcut-bg) !important;
+  background: var(--zura-dashboard-shortcut-bg) !important;
+  color: var(--zura-dashboard-shortcut-text) !important;
+  box-shadow: var(--zura-dashboard-shadow);
+}
+.pro-dashboard-shortcuts-section .pro-shortcut:hover,
+.pro-dashboard-panel--shortcuts .pro-shortcut:hover {
+  border-color: var(--zura-dashboard-shortcut-hover) !important;
+  background: var(--zura-dashboard-shortcut-hover) !important;
+}
+.pro-dashboard-shortcuts-section .pro-shortcut__icon,
+.pro-dashboard-shortcuts-section .pro-shortcut strong,
+.pro-dashboard-shortcuts-section .pro-shortcut > svg,
+.pro-dashboard-panel--shortcuts .pro-shortcut__icon,
+.pro-dashboard-panel--shortcuts .pro-shortcut strong,
+.pro-dashboard-panel--shortcuts .pro-shortcut > svg {
+  color: var(--zura-dashboard-shortcut-text) !important;
+}
+.pro-dashboard-panel--shortcuts .pro-shortcuts {
+  background: transparent;
+}
+
+/* Mobile greeting: more air after the header, tighter connection to the dashboard label. */
+@media (max-width: 560px) {
+  .mobile-greeting--professional {
+    min-height: 0;
+    padding: 26px 20px 6px;
+    background: var(--zura-dashboard-greeting-bg) !important;
+  }
+  .mobile-greeting--professional h2 {
+    color: var(--zura-dashboard-text) !important;
+  }
+  .mobile-greeting--professional p {
+    color: var(--zura-dashboard-muted) !important;
+  }
+  .pro-dashboard {
+    padding-top: 2px !important;
+  }
+  .pro-dashboard-mobile-heading {
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+  }
+  .pro-dashboard-mobile-heading .section-kicker {
+    color: var(--zura-dashboard-text) !important;
+  }
+
+  /* Keep the segmented selector neutral in every pointer state: no green hover. */
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle:focus {
+    border-color: var(--zura-dashboard-border) !important;
+    background: var(--zura-dashboard-selector-bg) !important;
+    color: var(--zura-dashboard-selector-text) !important;
+    box-shadow: var(--zura-dashboard-shadow);
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus {
+    background: transparent !important;
+    color: var(--zura-dashboard-selector-text) !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    background: var(--zura-dashboard-selector-active-bg) !important;
+    color: var(--zura-dashboard-selector-active-text) !important;
+    box-shadow: inset 0 0 0 1px var(--zura-dashboard-border);
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus-visible {
+    outline: 2px solid var(--zura-dashboard-text) !important;
+    outline-offset: 1px;
   }
 }
 
