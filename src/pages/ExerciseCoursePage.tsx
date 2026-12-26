@@ -26,6 +26,25 @@ function getVideoEmbedUrl(rawUrl?: string) {
   }
 }
 
+function getVideoThumbnailUrl(rawUrl?: string) {
+  const fallbackId = 'RzdsqRHX8Ds'
+  if (!rawUrl?.trim()) return 'https://img.youtube.com/vi/' + fallbackId + '/hqdefault.jpg'
+  try {
+    const parsed = new URL(rawUrl.trim())
+    const host = parsed.hostname.startsWith('www.') ? parsed.hostname.slice(4) : parsed.hostname
+    const videoId = host === 'youtu.be'
+      ? parsed.pathname.split('/').filter(Boolean)[0]
+      : (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com')
+        ? parsed.searchParams.get('v') ?? parsed.pathname.split('/').filter(Boolean).pop()
+        : null
+    return videoId
+      ? 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg'
+      : 'https://img.youtube.com/vi/' + fallbackId + '/hqdefault.jpg'
+  } catch {
+    return 'https://img.youtube.com/vi/' + fallbackId + '/hqdefault.jpg'
+  }
+}
+
 export function ExerciseCoursePage() {
   const { slug } = useParams()
   const exerciseLibrary = useExerciseLibrary()
@@ -110,7 +129,7 @@ export function ExerciseCoursePage() {
                   selectLesson(lesson.id)
                 }}>
                   <span className="course-video-item__thumb">
-                    <img src="https://img.youtube.com/vi/RzdsqRHX8Ds/hqdefault.jpg" alt="" loading="lazy" />
+                    <img src={getVideoThumbnailUrl(lesson.url)} alt="" loading="lazy" />
                     <span className="course-video-item__thumb-play"><Play size={13} fill="currentColor" /></span>
                     <small>{String(lessonIndex + 1).padStart(2, '0')}</small>
                   </span>
