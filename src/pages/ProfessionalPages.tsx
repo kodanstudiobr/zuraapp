@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
-  Activity, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, BookOpen, CalendarDays,
+  Activity, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, BadgeCheck, CircleAlert, Trash2
@@ -234,7 +234,6 @@ export function ProfessionalPatientsPage() {
     const previousOverflow = document.body.style.overflow
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileActions(null)
         setFormOpen(false)
         setDeleting(null)
       }
@@ -385,13 +384,12 @@ export function ProfessionalPatientsPage() {
 export function ProfessionalExercisesPage() {
   const exerciseLibrary = useExerciseLibrary()
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState<ExerciseCourse | null>(null)
   const [draft, setDraft] = useState<ExerciseCourse | null>(null)
   const [editorError, setEditorError] = useState('')
   const [isUploadingCover, setIsUploadingCover] = useState(false)
   const [isSavingExercise, setIsSavingExercise] = useState(false)
+  const [expandedVideoId, setExpandedVideoId] = useState<string | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
-  const [mobileActions, setMobileActions] = useState<ExerciseCourse | null>(null)
   const [createNotice, setCreateNotice] = useState('')
   const [createForm, setCreateForm] = useState({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [{ id: 'video-new-1', title: '', duration: '', url: '', description: '' }] as CourseLesson[] })
   const filtered = exerciseLibrary.filter((item) =>
@@ -400,15 +398,8 @@ export function ProfessionalExercisesPage() {
 
   const openEditor = (item: ExerciseCourse) => {
     setDraft(JSON.parse(JSON.stringify(item)) as ExerciseCourse)
+    setExpandedVideoId(item.modules.flatMap((module) => module.lessons)[0]?.id ?? null)
     setEditorError('')
-  }
-
-  const handleEditClick = (item: ExerciseCourse) => {
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      setMobileActions(item)
-      return
-    }
-    openEditor(item)
   }
 
   const openCreateForm = () => {
@@ -435,7 +426,7 @@ export function ProfessionalExercisesPage() {
   }
 
   useEffect(() => {
-    if (!draft && !createOpen && !mobileActions) return
+    if (!draft && !createOpen) return
     const previousOverflow = document.body.style.overflow
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -450,9 +441,10 @@ export function ProfessionalExercisesPage() {
       document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', closeOnEscape)
     }
-  }, [Boolean(draft), createOpen, Boolean(mobileActions)])
+  }, [Boolean(draft), createOpen])
 
   const updateLesson = (moduleIndex: number, lessonIndex: number, field: keyof CourseLesson, value: string) => {
+    setExpandedVideoId(null)
     setDraft((current) => current ? ({
       ...current,
       modules: current.modules.map((module, currentModuleIndex) => currentModuleIndex !== moduleIndex
@@ -467,6 +459,7 @@ export function ProfessionalExercisesPage() {
   }
 
   const addVideo = () => {
+    const newVideoId = 'video-' + Date.now()
     setDraft((current) => {
       if (!current) return current
       const modules = current.modules.map((module) => ({ ...module, lessons: [...module.lessons] }))
@@ -474,7 +467,7 @@ export function ProfessionalExercisesPage() {
       const totalVideos = modules.reduce((total, module) => total + module.lessons.length, 0)
       const lastModule = modules[modules.length - 1]
       lastModule.lessons.push({
-        id: 'video-' + Date.now(),
+        id: newVideoId,
         title: 'Novo vídeo ' + (totalVideos + 1),
         duration: '',
         url: '',
@@ -482,6 +475,7 @@ export function ProfessionalExercisesPage() {
       })
       return { ...current, modules }
     })
+    setExpandedVideoId(newVideoId)
   }
 
   const removeVideo = (moduleIndex: number, lessonIndex: number) => {
@@ -574,13 +568,13 @@ export function ProfessionalExercisesPage() {
     <section className="pro-library-grid">
       {filtered.map((item) => <article className="pro-exercise-card" key={item.slug}>
         <div className="pro-exercise-card__visual">
-          <button className="pro-exercise-card__cover-button" type="button" onClick={() => setSelected(item)} aria-label={'Visualizar ' + item.title}>
+          <div className="pro-exercise-card__cover-button" aria-hidden="true">
             {renderExerciseCover(item)}
-          </button>
+          </div>
           <div className="pro-exercise-card__overlay">
             <h2>{item.title}</h2>
             <p>{item.description}</p>
-            <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => handleEditClick(item)}>
+            <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => openEditor(item)}>
               <Pencil size={14} /> Editar Exercício
             </button>
           </div>
@@ -588,23 +582,6 @@ export function ProfessionalExercisesPage() {
       </article>)}
       {!filtered.length && <div className="pro-empty"><Search size={28} /><strong>Nenhum exercício encontrado</strong><span>Altere os termos ou filtros da busca.</span></div>}
     </section>
-
-    {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
-      <section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-title">
-        <header className="pro-modal__header">
-          <div><span className="section-kicker">BIBLIOTECA DE EXERCÍCIOS</span><h2 id="pro-exercise-title">{selected.title}</h2></div>
-          <button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button>
-        </header>
-        {renderExerciseCover(selected, true)}
-        <span className="pro-category">{selected.category}</span>
-        <p className="pro-modal__description">{selected.description}</p>
-        <div className="pro-info-row">
-          <span><Video size={16} /> {selected.modules.reduce((total, module) => total + module.lessons.length, 0)} vídeo(s)</span>
-          <span><BadgeCheck size={16} /> Consulta profissional</span>
-        </div>
-        <div className="pro-modal__actions"><button className="pro-primary-button" type="button" onClick={() => setSelected(null)}>Concluir visualização</button></div>
-      </section>
-    </div>}
 
     {draft && createPortal(
       (
@@ -638,26 +615,46 @@ export function ProfessionalExercisesPage() {
               </div>}
               <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
               <p className="pro-exercise-editor__hint">Informe o endereço do vídeo e uma descrição para cada aula. Links do YouTube e Vimeo são aceitos.</p>
-              {draft.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ moduleIndex, lessonIndex, lesson }))).map(({ moduleIndex, lessonIndex, lesson }, index) => (
-                <section className="pro-exercise-editor__video" key={lesson.id}>
-                  <div className="pro-exercise-editor__video-header">
-                    <strong>Vídeo {index + 1}</strong>
-                    <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={13} /> Remover</button>
-                  </div>
-                  <label>Título do vídeo
-                    <input value={lesson.title} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'title', event.target.value)} required />
-                  </label>
-                  <label>URL do vídeo
-                    <input type="url" value={lesson.url ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." />
-                  </label>
-                  <label>Descrição do vídeo
-                    <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
-                  </label>
-                  <label>Duração (opcional)
-                    <input value={lesson.duration} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
-                  </label>
-                </section>
-              ))}
+              {draft.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ moduleIndex, lessonIndex, lesson }))).map(({ moduleIndex, lessonIndex, lesson }, index) => {
+                const isExpanded = expandedVideoId === lesson.id
+                return (
+                  <section className={'pro-exercise-editor__video' + (isExpanded ? ' is-expanded' : '')} key={lesson.id}>
+                    <button
+                      className="pro-exercise-editor__video-trigger"
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedVideoId((current) => current === lesson.id ? null : lesson.id)}
+                    >
+                      <span className="pro-exercise-editor__video-index">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="pro-exercise-editor__video-title">
+                        <strong>{lesson.title.trim() || 'Vídeo sem título'}</strong>
+                        <small>{lesson.url ? 'Link adicionado' : 'Toque para adicionar os detalhes do vídeo'}</small>
+                      </span>
+                      <ChevronDown className={isExpanded ? 'is-open' : ''} size={18} />
+                    </button>
+                    {isExpanded && (
+                      <div className="pro-exercise-editor__video-fields">
+                        <div className="pro-exercise-editor__video-header">
+                          <span>Informações do vídeo {index + 1}</span>
+                          <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={13} /> Remover</button>
+                        </div>
+                        <label>Título do vídeo
+                          <input value={lesson.title} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'title', event.target.value)} required />
+                        </label>
+                        <label>URL do vídeo
+                          <input type="url" value={lesson.url ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'url', event.target.value)} placeholder="https://www.youtube.com/watch?v=..." />
+                        </label>
+                        <label>Descrição do vídeo
+                          <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
+                        </label>
+                        <label>Duração (opcional)
+                          <input value={lesson.duration} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'duration', event.target.value)} placeholder="Ex.: 05:30" />
+                        </label>
+                      </div>
+                    )}
+                  </section>
+                )
+              })}
               <button className="pro-exercise-editor__add" type="button" onClick={addVideo}><Plus size={15} /> Adicionar vídeo</button>
               {editorError && <p className="pro-form__error" role="alert">{editorError}</p>}
               <div className="pro-modal__actions pro-patient-editor__actions">
@@ -736,39 +733,20 @@ export function ProfessionalExercisesPage() {
       document.body,
     )}
 
-    {mobileActions && createPortal(
-      (
-        <div className="pro-action-sheet-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMobileActions(null) }}>
-          <section className="pro-action-sheet" role="dialog" aria-modal="true" aria-labelledby="pro-exercise-actions-title">
-            <span className="pro-action-sheet__handle" />
-            <header>
-              <div><span className="section-kicker">AÇÕES DO EXERCÍCIO</span><h2 id="pro-exercise-actions-title">{mobileActions.title}</h2><p>{mobileActions.category}</p></div>
-              <button className="pro-icon-button" type="button" onClick={() => setMobileActions(null)} aria-label="Fechar ações"><X size={18} /></button>
-            </header>
-            <button className="pro-action-sheet__item" type="button" onClick={() => { const item = mobileActions; setMobileActions(null); openEditor(item) }}>
-              <Pencil size={19} /><span>Editar exercício</span><ChevronRight size={17} />
-            </button>
-            <button className="pro-action-sheet__cancel" type="button" onClick={() => setMobileActions(null)}>Cancelar</button>
-          </section>
-        </div>
-      ),
-      document.body,
-    )}
+
   </main>
 }
 
 export function ProfessionalMaterialsPage() {
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('Todas')
   const [selected, setSelected] = useState<(typeof demoMaterials)[number] | null>(null)
-  const categories = ['Todas', ...Array.from(new Set(demoMaterials.map((item) => item.category)))]
-  const filtered = demoMaterials.filter((item) => (!query || (item.title + ' ' + item.description).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))) && (category === 'Todas' || item.category === category))
+  const filtered = demoMaterials.filter((item) => !query || (item.title + ' ' + item.description).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')))
   const makeContent = (item: (typeof demoMaterials)[number]) => 'ZURA — MATERIAL DE APOIO\n\n' + item.title + '\n\n' + item.description + '\n\nMaterial demonstrativo para apresentação da biblioteca profissional.\n'
   return <main className="pro-page">
     <PageHeading title="Materiais de apoio" description="Acesse conteúdos e materiais disponibilizados pelo Zura para apoiar sua prática profissional." />
-    <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar material..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label></section>
+    <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar material..." /></label></section>
     <div className="pro-result-count">{filtered.length} material(is) encontrado(s)</div>
-    <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><div className="pro-material-meta"><span>{item.date}</span><span>{item.size} · {item.pages} páginas</span></div><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar exemplo</button></div></div></article>)}</section>
+    <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)} role="img" aria-label={item.title}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar</button></div></div></article>)}</section>
     {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-material-title"><header className="pro-modal__header"><div><span className="section-kicker">MATERIAL DE APOIO · EXEMPLO</span><h2 id="pro-material-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Prévia demonstrativa · PDF real será conectado posteriormente</span></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, makeContent(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
   </main>
 }
