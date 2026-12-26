@@ -12,7 +12,7 @@ const patientItems = [
 ]
 const professionalItems = [
   { label: 'Início', to: '/profissional', icon: House },
-  { label: 'Pacientes', to: '/profissional/pacientes', icon: Users },
+  { label: 'Usuários', to: '/profissional/pacientes', icon: Users },
   { label: 'Exercícios', to: '/profissional/exercicios', icon: Dumbbell },
   { label: 'Materiais', to: '/profissional/materiais', icon: BookOpen },
   { label: 'Documentos', to: '/profissional/documentos', icon: FileText },
@@ -29,7 +29,7 @@ export function MobileNavigation({ role = 'patient' }: MobileNavigationProps) {
     if (role === 'professional') {
       const path = location.pathname
       if (path === '/profissional') setActiveSection('Início')
-      else if (path.startsWith('/profissional/pacientes')) setActiveSection('Pacientes')
+      else if (path.startsWith('/profissional/pacientes')) setActiveSection('Usuários')
       else if (path.startsWith('/profissional/exercicios')) setActiveSection('Exercícios')
       else if (path.startsWith('/profissional/materiais')) setActiveSection('Materiais')
       else if (path.startsWith('/profissional/documentos')) setActiveSection('Documentos')
