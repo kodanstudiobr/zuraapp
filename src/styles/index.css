@@ -6324,3 +6324,75 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-dashboard-donut-center { display: flex !important; }
 }
 
+/* Dashboard mobile fixes: four equal KPI cards, actual segmented chart selector. */
+@media (max-width: 760px) {
+  .pro-dashboard .pro-dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    width: 100%;
+  }
+  .pro-dashboard .pro-dashboard-stats > .pro-stat-card,
+  .pro-dashboard .pro-dashboard-stats > .pro-stat-card:last-child {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  .pro-dashboard-mobile-heading {
+    justify-content: flex-start;
+  }
+  .pro-dashboard-mobile-heading .pro-primary-button { display: none !important; }
+
+  /* Segmented switch inside the chart card header. */
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 2px;
+    min-height: 36px;
+    padding: 3px;
+    border: 1px solid var(--zura-color-border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 16%);
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #050505;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .25px;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active {
+    background: #e7e7e7;
+    color: #050505;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus-visible {
+    outline: 2px solid var(--zura-chart-secondary);
+    outline-offset: 1px;
+  }
+}
+@media (min-width: 761px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle { display: none !important; }
+}
+
+/* The overview title/copy are intentionally the only labels above each chart. */
+.pro-dashboard-panel--bars .pro-dashboard-panel__header h2,
+.pro-dashboard-panel--donut .pro-dashboard-panel__header h2 {
+  margin-top: 0;
+}
+
