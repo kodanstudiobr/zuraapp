@@ -22,6 +22,18 @@
   --zura-color-accent-contrast: #050505;
   --zura-color-overlay: rgb(0 0 0 / 48%);
 
+  /* Monochrome analytics palette: white, graphite and black. */
+  --zura-chart-primary: var(--zura-color-accent);
+  --zura-chart-secondary: #bdbdbd;
+  --zura-chart-tertiary: #747474;
+  --zura-chart-muted: #454545;
+  --zura-chart-grid: var(--zura-color-border);
+  --zura-chart-hover: rgb(255 255 255 / 7%);
+  --zura-chart-tooltip-bg: var(--zura-color-surface-raised);
+  --zura-chart-tooltip-border: var(--zura-color-border);
+  --zura-chart-tooltip-text: var(--zura-color-text);
+  --zura-chart-shadow: 0 4px 9px rgb(255 255 255 / 8%);
+
   --zura-primary: var(--zura-color-accent);
   --zura-background: var(--zura-color-bg);
   --zura-surface: var(--zura-color-surface);
@@ -5683,6 +5695,113 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-dashboard-donut-wrap {
     height: 190px;
     min-height: 190px;
+  }
+}
+
+/* Keep dashboard analytics strictly within Zura's black-and-white design system. */
+.pro-dashboard-tabs {
+  border-color: var(--zura-color-border);
+  background: var(--zura-color-bg);
+}
+.pro-dashboard-tabs button {
+  color: var(--zura-color-muted);
+}
+.pro-dashboard-tabs button:hover {
+  color: var(--zura-color-text);
+}
+.pro-dashboard-tabs button.is-active {
+  background: var(--zura-color-accent);
+  color: var(--zura-color-accent-contrast);
+}
+.pro-dashboard-panel__header-icon,
+.pro-dashboard-period svg,
+.pro-dashboard-panel__footer svg,
+.pro-dashboard-panel--shortcuts .pro-shortcut__icon,
+.pro-dashboard-panel--updates .pro-update__icon {
+  border-color: var(--zura-color-border);
+  background: var(--zura-color-surface-raised);
+  color: var(--zura-color-text);
+}
+.pro-dashboard-live i {
+  background: var(--zura-color-accent);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 9%);
+}
+.pro-dashboard-stats .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--active .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--exercises .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--materials .pro-stat-card__icon,
+.pro-dashboard-stats .pro-stat-card--documents .pro-stat-card__icon {
+  border-color: var(--zura-color-border);
+  background: var(--zura-color-surface-raised);
+  color: var(--zura-color-text);
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut {
+  border-color: var(--zura-color-border);
+  background: var(--zura-color-surface);
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut:hover {
+  border-color: var(--zura-color-muted);
+  background: var(--zura-color-surface-raised);
+}
+.pro-dashboard-panel--shortcuts .pro-shortcut__icon {
+  color: var(--zura-color-text);
+}
+.pro-dashboard-view-all,
+.pro-dashboard-panel__footer {
+  color: var(--zura-color-muted);
+}
+.pro-dashboard-view-all:hover {
+  color: var(--zura-color-text);
+}
+.pro-dashboard-legend i {
+  border: 1px solid rgb(255 255 255 / 18%);
+}
+.pro-dashboard-legend a:hover {
+  color: var(--zura-color-text);
+}
+
+/* Recharts SVG elements and hover states use central Zura tokens. */
+.pro-dashboard-chart .recharts-cartesian-grid-horizontal line {
+  stroke: var(--zura-chart-grid);
+}
+.pro-dashboard-chart .recharts-tooltip-cursor {
+  fill: var(--zura-chart-hover);
+}
+.pro-dashboard-chart .recharts-bar-rectangle path {
+  filter: drop-shadow(var(--zura-chart-shadow));
+}
+.pro-dashboard-donut-center strong { color: var(--zura-color-text); }
+.pro-dashboard-donut-center span { color: var(--zura-color-muted); }
+
+/* Put the sidebar collapse control on the horizontal center of the sidebar edge. */
+@media (min-width: 761px) {
+  .pro-sidebar__top {
+    position: relative;
+    overflow: visible;
+  }
+  .pro-sidebar__toggle,
+  .pro-app-shell--collapsed .pro-sidebar__toggle {
+    position: absolute !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: -15px !important;
+    left: 50% !important;
+    z-index: 12;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    transform: translateX(-50%) !important;
+    border: 1px solid var(--zura-color-border);
+    border-radius: 50%;
+    background: var(--zura-color-surface-raised);
+    color: var(--zura-color-text);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+  }
+  .pro-sidebar__toggle:hover {
+    border-color: var(--zura-color-text);
+    background: var(--zura-color-accent);
+    color: var(--zura-color-accent-contrast);
   }
 }
 
