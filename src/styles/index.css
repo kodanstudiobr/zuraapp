@@ -6097,3 +6097,190 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Dashboard final composition: KPI cards, shortcuts, charts and recent activity. */
+.pro-dashboard {
+  display: flex;
+  flex-direction: column;
+}
+.pro-dashboard-header { order: 1; }
+.pro-dashboard-stats { order: 2; }
+.pro-dashboard-analytics { order: 3; }
+.pro-dashboard-shortcuts-section { order: 4; }
+.pro-dashboard-activity-section { order: 5; }
+
+/* Make the total visible in the center of the donut on desktop and mobile. */
+.pro-dashboard-panel--donut .pro-dashboard-donut-wrap {
+  position: relative;
+}
+.pro-dashboard-panel--donut .pro-dashboard-donut-center {
+  display: flex !important;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.pro-dashboard-panel--donut .pro-dashboard-donut-center > strong {
+  color: var(--zura-color-text);
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1;
+}
+.pro-dashboard-panel--donut .pro-dashboard-donut-center > span {
+  color: var(--zura-color-muted);
+  font-size: 9px;
+}
+
+/* Selector belongs inside the active overview chart card, and is mobile-only. */
+.pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--zura-color-border);
+    border-radius: 9px;
+    background: var(--zura-color-surface-raised);
+    color: var(--zura-color-text);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle:hover {
+    border-color: var(--zura-chart-secondary);
+    background: var(--zura-chart-secondary);
+    color: #07100f;
+  }
+}
+
+/* Shortcuts are standalone, prominent actions rather than nested in another card. */
+.pro-dashboard-shortcuts-section {
+  width: 100%;
+  margin-top: 17px;
+}
+.pro-dashboard-shortcuts-heading {
+  margin: 0 0 11px;
+}
+.pro-dashboard-shortcuts-heading h2 {
+  margin: 0;
+  color: var(--zura-color-text);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.35px;
+}
+.pro-dashboard-shortcuts-section .pro-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.pro-dashboard-shortcuts-section .pro-shortcut {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 76px;
+  gap: 13px;
+  padding: 15px 17px;
+  border: 1px solid #fff;
+  border-radius: 14px;
+  background: #fff;
+  color: #050505;
+  box-shadow: 0 6px 19px rgb(0 0 0 / 18%);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.pro-dashboard-shortcuts-section .pro-shortcut:hover {
+  transform: translateY(-2px);
+  background: #f1f1f1;
+  border-color: #f1f1f1;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 25%);
+}
+.pro-dashboard-shortcuts-section .pro-shortcut__icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: transparent;
+  color: #050505;
+}
+.pro-dashboard-shortcuts-section .pro-shortcut strong {
+  flex: 1;
+  min-width: 0;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.pro-dashboard-shortcuts-section .pro-shortcut > svg {
+  flex: 0 0 auto;
+  width: 18px;
+  color: #050505;
+}
+.pro-dashboard-activity-section {
+  width: 100%;
+  margin-top: 15px;
+}
+.pro-dashboard-activity-section > .pro-dashboard-panel {
+  width: 100%;
+}
+
+/* On mobile the reading order is: indicators, shortcuts, overview charts, recent activity. */
+@media (max-width: 760px) {
+  .pro-dashboard-shortcuts-section { order: 3; margin-top: 17px; }
+  .pro-dashboard-analytics { order: 4; margin-top: 17px; }
+  .pro-dashboard-activity-section { order: 5; margin-top: 13px; }
+  .pro-dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 9px !important;
+  }
+  .pro-dashboard-stats .pro-stat-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .pro-dashboard-shortcuts-heading { margin-bottom: 10px; }
+  .pro-dashboard-shortcuts-heading h2 { font-size: 15px; }
+  .pro-dashboard-shortcuts-section .pro-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .pro-dashboard-shortcuts-section .pro-shortcut {
+    min-height: 76px;
+    gap: 8px;
+    padding: 12px 10px;
+    border-radius: 12px;
+  }
+  .pro-dashboard-shortcuts-section .pro-shortcut__icon {
+    flex-basis: 31px;
+    width: 31px;
+    height: 31px;
+  }
+  .pro-dashboard-shortcuts-section .pro-shortcut__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pro-dashboard-shortcuts-section .pro-shortcut strong {
+    font-size: 10px;
+  }
+  .pro-dashboard-shortcuts-section .pro-shortcut > svg {
+    width: 14px;
+  }
+  .pro-dashboard-analytics.is-users-view .pro-dashboard-panel--bars { display: flex !important; }
+  .pro-dashboard-analytics.is-users-view .pro-dashboard-panel--donut { display: none !important; }
+  .pro-dashboard-analytics.is-content-view .pro-dashboard-panel--bars { display: none !important; }
+  .pro-dashboard-analytics.is-content-view .pro-dashboard-panel--donut { display: flex !important; }
+  .pro-dashboard-panel--donut .pro-dashboard-donut-wrap {
+    position: relative;
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
