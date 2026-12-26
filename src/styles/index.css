@@ -5617,3 +5617,72 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-dashboard-panel--shortcuts .pro-shortcuts { grid-template-columns: 1fr; }
 }
 
+/* Recharts polish: true responsive plotting areas and centered donut label. */
+.pro-dashboard-chart {
+  height: 248px;
+  padding: 8px 2px 0;
+}
+.pro-dashboard-chart .recharts-responsive-container {
+  min-width: 0;
+}
+.pro-dashboard-chart .recharts-wrapper,
+.pro-dashboard-chart .recharts-surface,
+.pro-dashboard-donut-wrap .recharts-wrapper,
+.pro-dashboard-donut-wrap .recharts-surface {
+  overflow: visible;
+}
+.pro-dashboard-chart .recharts-cartesian-grid-horizontal line {
+  stroke: #293536;
+  stroke-dasharray: 4 5;
+}
+.pro-dashboard-chart .recharts-tooltip-cursor {
+  fill: rgb(2 204 188 / 8%);
+}
+.pro-dashboard-chart .recharts-bar-rectangle path {
+  filter: drop-shadow(0 4px 9px rgb(2 204 188 / 13%));
+}
+.pro-dashboard-donut-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 205px;
+  min-height: 205px;
+}
+.pro-dashboard-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: none;
+}
+.pro-dashboard-donut-center strong {
+  color: #f3ffff;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.pro-dashboard-donut-center span {
+  color: #829091;
+  font-size: 9px;
+}
+.pro-dashboard-legend a {
+  transition: color .18s ease, transform .18s ease;
+}
+.pro-dashboard-legend a:hover {
+  color: #f4ffff;
+  transform: translateX(2px);
+}
+@media (max-width: 760px) {
+  .pro-dashboard-chart {
+    height: 228px;
+    padding: 6px 0 0;
+  }
+  .pro-dashboard-donut-wrap {
+    height: 190px;
+    min-height: 190px;
+  }
+}
+
