@@ -78,15 +78,34 @@ function StatusPill({ status }: { status: string }) {
 }
 
 export function ProfessionalDashboardPage() {
+  const [professionalName, setProfessionalName] = useState('profissional')
+
+  useEffect(() => {
+    let active = true
+    const loadProfessionalName = async () => {
+      if (!supabase) return
+      const { data } = await supabase.auth.getUser()
+      if (!active || !data.user) return
+      const metadata = data.user.user_metadata ?? {}
+      const fullName = metadata.full_name || metadata.name || metadata.nome
+      const email = data.user.email ?? ''
+      setProfessionalName(typeof fullName === 'string' && fullName.trim()
+        ? fullName.trim().split(/\\s+/)[0]
+        : email ? email.split('@')[0] : 'profissional')
+    }
+    void loadProfessionalName()
+    return () => { active = false }
+  }, [])
+
   const stats = [
     { label: 'Usuários cadastrados', value: '24', note: '+3 neste mês', icon: Users },
-    { label: 'Usuários ativos', value: '19', note: '79% da carteira', icon: Activity },
-    { label: 'Exercícios disponíveis', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: Dumbbell },
-    { label: 'Materiais disponíveis', value: String(demoMaterials.length), note: 'Conteúdos de apoio', icon: BookOpen },
+    { label: 'Usuários ativos', value: '19', note: '79% da carteira', icon: Users },
+    { label: 'Exercícios Cadastrados', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: Dumbbell },
+    { label: 'Materiais Cadastrados', value: String(demoMaterials.length), note: 'Conteúdos de apoio', icon: BookOpen },
     { label: 'Documentos recebidos', value: String(demoDocuments.length), note: '2 não lidos', icon: FileText },
   ]
   const shortcuts = [
-    { title: 'Cadastrar novo usuário', text: 'Adicione um novo usuário à sua carteira.', to: '/profissional/pacientes', icon: Plus },
+    { title: 'Cadastrar Usuário', text: 'Adicione um novo usuário à sua carteira.', to: '/profissional/pacientes', icon: Plus },
     { title: 'Consultar usuários', text: 'Pesquise e acompanhe seus usuários.', to: '/profissional/pacientes', icon: Users },
     { title: 'Explorar exercícios', text: 'Consulte a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Dumbbell },
     { title: 'Materiais de apoio', text: 'Acesse guias e conteúdos do Zura.', to: '/profissional/materiais', icon: BookOpen },
@@ -112,11 +131,12 @@ export function ProfessionalDashboardPage() {
               <span className="section-kicker">PAINEL ADMINISTRADOR</span>
             </div>
           </div>
-          <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
+          <Link className="pro-primary-button pro-welcome__mobile-action" to="/profissional/pacientes"><Plus size={17} /> Cadastrar Usuário</Link>
         </div>
         <Link className="pro-primary-button pro-welcome__action" to="/profissional/pacientes"><Plus size={17} /> Novo usuário</Link>
       </section>
 
+      <div className="pro-desktop-greeting" aria-label="Saudação"><h1>Olá, {professionalName}! <span aria-hidden="true">👋</span></h1><p>Que bom ter você por aqui.</p></div>
       <section className="pro-stats" aria-label="Indicadores">
         {stats.map((stat) => {
           const Icon = stat.icon
@@ -130,7 +150,7 @@ export function ProfessionalDashboardPage() {
       </section>
 
       <section className="pro-section">
-        <div className="pro-section-heading"><div><span className="section-kicker">ACESSO RÁPIDO</span><h2>O que você precisa hoje?</h2></div></div>
+        <div className="pro-section-heading"><div><h2>O que você precisa hoje?</h2></div></div>
         <div className="pro-shortcuts">
           {shortcuts.map((item) => {
             const Icon = item.icon
@@ -144,7 +164,7 @@ export function ProfessionalDashboardPage() {
       </section>
 
       <section className="pro-section">
-        <div className="pro-section-heading"><div><span className="section-kicker">ACONTECE NO ZURA</span><h2>Atualizações recentes</h2></div><span className="pro-subtle">Conteúdos demonstrativos</span></div>
+        <div className="pro-section-heading"><div><h2>Atualizações recentes</h2></div><span className="pro-subtle">Conteúdos demonstrativos</span></div>
         <div className="pro-updates">
           {recent.map((item) => {
             const Icon = item.icon
@@ -277,7 +297,7 @@ export function ProfessionalPatientsPage() {
       <PageHeading
         title="Usuários cadastrados"
         description="Gerencie os usuários vinculados à sua conta e consulte suas informações."
-        action={<button className="pro-primary-button pro-patients-create-button" type="button" onClick={openCreate}><Plus size={17} /> Novo usuário</button>}
+        action={<button className="pro-primary-button pro-patients-create-button" type="button" onClick={openCreate}><Plus size={17} /> Cadastrar Usuário</button>}
         actionClassName="pro-patients-create-action"
       />
 
