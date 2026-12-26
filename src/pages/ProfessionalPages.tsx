@@ -487,6 +487,7 @@ export function ProfessionalExercisesPage() {
   }
 
   const openEditor = (item: ExerciseCourse) => {
+    setSelectedCoverFileName('')
     setDraft(JSON.parse(JSON.stringify(item)) as ExerciseCourse)
     setExpandedVideoId(isMobileViewport ? null : item.modules.flatMap((module) => module.lessons)[0]?.id ?? null)
     setMobileVideoEditor(null)
@@ -625,6 +626,7 @@ export function ProfessionalExercisesPage() {
       if (uploadError) throw uploadError
       const { data } = supabase.storage.from('exercise-covers').getPublicUrl(filePath)
       setDraft((current) => current ? { ...current, coverImage: data.publicUrl } : current)
+      setSelectedCoverFileName(file.name)
     } catch (error) {
       setEditorError(error instanceof Error ? 'Não foi possível enviar a imagem: ' + error.message : 'Não foi possível enviar a imagem.')
     } finally {
