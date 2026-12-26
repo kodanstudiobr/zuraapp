@@ -90,7 +90,7 @@ export function ProfessionalDashboardPage() {
       const fullName = metadata.full_name || metadata.name || metadata.nome
       const email = data.user.email ?? ''
       setProfessionalName(typeof fullName === 'string' && fullName.trim()
-        ? fullName.trim().split(/\\s+/)[0]
+        ? fullName.trim().split(/\s+/)[0]
         : email ? email.split('@')[0] : 'profissional')
     }
     void loadProfessionalName()
