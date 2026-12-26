@@ -24,65 +24,63 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
   const [redirectTo, setRedirectTo] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!supabase) {
-      setRedirectTo('/')
-      setIsChecking(false)
-      return
-    }
-
-    const client = supabase
     let active = true
-    let validationId = 0
+    const authClient = supabase
 
-    const validateSession = async (session: { user: { id: string } } | null) => {
-      const currentValidation = ++validationId
-      if (!session) {
-        if (active && currentValidation === validationId) {
+    const verifyAccess = async () => {
+      if (!authClient) {
+        if (active) {
           setRedirectTo('/')
           setIsChecking(false)
         }
         return
       }
 
-      setIsChecking(true)
       try {
-        const { data: profile, error: profileError } = await client
-          .from('profiles')
-          .select('role')
-          .eq('id', session.user.id)
-          .maybeSingle()
-
-        if (!active || currentValidation !== validationId) return
-
-        if (profileError || !profile || (profile.role !== 'patient' && profile.role !== 'professional')) {
-          setRedirectTo('/')
-          setIsChecking(false)
+        const { data: sessionData, error: sessionError } = await authClient.auth.getSession()
+        if (sessionError || !sessionData.session) {
+          if (active) {
+            setRedirectTo('/')
+            setIsChecking(false)
+          }
           return
         }
 
-        setRedirectTo(profile.role === requiredRole ? null : profile.role === 'professional' ? '/profissional' : '/paciente')
-        setIsChecking(false)
+        const { data: profile, error: profileError } = await authClient
+          .from('profiles')
+          .select('role')
+          .eq('id', sessionData.session.user.id)
+          .maybeSingle()
+
+        if (profileError || !profile || (profile.role !== 'patient' && profile.role !== 'professional')) {
+          await authClient.auth.signOut()
+          if (active) {
+            setRedirectTo('/')
+            setIsChecking(false)
+          }
+          return
+        }
+
+        if (active) {
+          setRedirectTo(profile.role === requiredRole ? null : profile.role === 'professional' ? '/profissional' : '/paciente')
+          setIsChecking(false)
+        }
       } catch {
-        if (active && currentValidation === validationId) {
+        if (active) {
           setRedirectTo('/')
           setIsChecking(false)
         }
       }
     }
 
-    const { data: authListener } = client.auth.onAuthStateChange((_event, session) => {
-      void Promise.resolve().then(() => {
-        if (active) return validateSession(session)
-      })
+    const authListener = authClient?.auth.onAuthStateChange(() => {
+      void Promise.resolve().then(() => verifyAccess())
     })
 
-    void client.auth.getSession().then(({ data, error }) => {
-      if (active) void validateSession(error ? null : data.session)
-    })
-
+    void verifyAccess()
     return () => {
       active = false
-      authListener.subscription.unsubscribe()
+      authListener?.data.subscription.unsubscribe()
     }
   }, [requiredRole])
 
