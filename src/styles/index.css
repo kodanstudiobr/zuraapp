@@ -3837,3 +3837,31 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-exercise-editor__form .pro-form__row { flex-direction: column; }
 }
 
+/* Exercise detail modal cover and native cover file picker. */
+.exercise-card__cover--detail {
+  min-height: 210px;
+  aspect-ratio: auto;
+  border-radius: 12px;
+}
+.pro-exercise-editor__form input[type="file"] {
+  min-height: 42px;
+  padding: 8px 10px;
+  color: #aaa;
+  font-size: 10px;
+}
+.pro-exercise-editor__form input[type="file"]::file-selector-button {
+  min-height: 27px;
+  margin-right: 10px;
+  padding: 0 10px;
+  border: 1px solid #3d5556;
+  border-radius: 7px;
+  background: #172527;
+  color: #d4e8e8;
+  font: inherit;
+  cursor: pointer;
+}
+.pro-exercise-editor__form button:disabled {
+  cursor: wait;
+  opacity: .58;
+}
+
