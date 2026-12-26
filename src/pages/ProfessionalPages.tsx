@@ -244,7 +244,7 @@ export function ProfessionalDashboardPage() {
           <header className="pro-dashboard-panel__header">
             <div>
               <span className="pro-dashboard-eyebrow">BIBLIOTECA ZURA</span>
-              <h2>Conteúdos cadastrados</h2>
+              <h2><span className="pro-dashboard-donut-title-desktop">Conteúdos cadastrados</span><span className="pro-dashboard-donut-title-mobile">Visão geral</span></h2>
               <p>Distribuição por tipo de conteúdo.</p>
             </div>
             <button
@@ -303,7 +303,7 @@ export function ProfessionalDashboardPage() {
           <h2>O que você precisa hoje?</h2>
         </header>
         <div className="pro-shortcuts">
-          {shortcuts.slice(0, 2).map((item) => {
+          {shortcuts.map((item) => {
             const Icon = item.icon
             return <Link to={item.to} className="pro-shortcut" key={item.title}>
               <span className="pro-shortcut__icon"><Icon size={22} strokeWidth={1.9} /></span>
