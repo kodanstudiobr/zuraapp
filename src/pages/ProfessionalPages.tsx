@@ -234,6 +234,7 @@ export function ProfessionalPatientsPage() {
     const previousOverflow = document.body.style.overflow
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        setMobileActions(null)
         setFormOpen(false)
         setDeleting(null)
       }
@@ -432,7 +433,6 @@ export function ProfessionalExercisesPage() {
       if (event.key === 'Escape') {
         setDraft(null)
         setCreateOpen(false)
-        setMobileActions(null)
       }
     }
     document.body.style.overflow = 'hidden'
@@ -444,7 +444,6 @@ export function ProfessionalExercisesPage() {
   }, [Boolean(draft), createOpen])
 
   const updateLesson = (moduleIndex: number, lessonIndex: number, field: keyof CourseLesson, value: string) => {
-    setExpandedVideoId(null)
     setDraft((current) => current ? ({
       ...current,
       modules: current.modules.map((module, currentModuleIndex) => currentModuleIndex !== moduleIndex
@@ -484,6 +483,7 @@ export function ProfessionalExercisesPage() {
       setEditorError('Mantenha pelo menos um vídeo no exercício.')
       return
     }
+    setExpandedVideoId(null)
     setDraft((current) => current ? ({
       ...current,
       modules: current.modules.map((module, currentModuleIndex) => currentModuleIndex !== moduleIndex
