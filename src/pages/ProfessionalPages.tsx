@@ -60,11 +60,11 @@ function downloadExample(title: string, body: string) {
   URL.revokeObjectURL(url)
 }
 
-function PageHeading({ eyebrow, title, description, action, actionClassName }: { eyebrow: string; title: string; description: string; action?: ReactNode; actionClassName?: string }) {
+function PageHeading({ eyebrow, title, description, action, actionClassName }: { eyebrow?: string; title: string; description: string; action?: ReactNode; actionClassName?: string }) {
   return (
     <header className="pro-page-heading">
       <div>
-        <span className="section-kicker">{eyebrow}</span>
+        {eyebrow && <span className="section-kicker">{eyebrow}</span>}
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
@@ -257,7 +257,6 @@ export function ProfessionalPatientsPage() {
   return (
     <main className="pro-page">
       <PageHeading
-        eyebrow="ACOMPANHAMENTO"
         title="Usuários cadastrados"
         description="Gerencie os usuários vinculados à sua conta e consulte suas informações."
         action={<button className="pro-primary-button pro-patients-create-button" type="button" onClick={openCreate}><Plus size={17} /> Novo usuário</button>}
@@ -386,20 +385,14 @@ export function ProfessionalPatientsPage() {
 export function ProfessionalExercisesPage() {
   const exerciseLibrary = useExerciseLibrary()
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('Todas')
-  const [type, setType] = useState('Todos')
   const [selected, setSelected] = useState<ExerciseCourse | null>(null)
   const [draft, setDraft] = useState<ExerciseCourse | null>(null)
   const [editorError, setEditorError] = useState('')
   const [isUploadingCover, setIsUploadingCover] = useState(false)
   const [isSavingExercise, setIsSavingExercise] = useState(false)
-  const categories = ['Todas', ...Array.from(new Set(exerciseLibrary.map((item) => item.category)))]
-  const filtered = exerciseLibrary.filter((item) => {
-    const matchesText = !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))
-    const matchesCategory = category === 'Todas' || item.category === category
-    const matchesType = type === 'Todos' || type === 'Vídeo'
-    return matchesText && matchesCategory && matchesType
-  })
+  const filtered = exerciseLibrary.filter((item) =>
+    !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
+  )
 
   const openEditor = (item: ExerciseCourse) => {
     setDraft(JSON.parse(JSON.stringify(item)) as ExerciseCourse)
@@ -514,35 +507,29 @@ export function ProfessionalExercisesPage() {
   }
 
   const renderExerciseCover = (item: ExerciseCourse, detail = false) => (
-    <div className={`exercise-card__cover ${item.tone}${item.coverImage ? ' has-cover-image' : ''}${detail ? ' exercise-card__cover--detail' : ''}`}>
+    <div className={'exercise-card__cover ' + item.tone + (item.coverImage ? ' has-cover-image' : '') + (detail ? ' exercise-card__cover--detail' : '')}>
       {item.coverImage && <img className="exercise-card__cover-image" src={item.coverImage} alt="" />}
-      <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
-      <span className="cover-category">{item.category}</span>
     </div>
   )
 
   return <main className="pro-page">
-    <PageHeading eyebrow="CONTEÚDO ZURA" title="Biblioteca de exercícios" description="Explore os exercícios disponíveis para complementar seu trabalho profissional." />
+    <PageHeading title="Biblioteca de exercícios" description="Explore os exercícios disponíveis para complementar seu trabalho profissional." />
     <section className="pro-toolbar">
       <label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar exercício..." /></label>
-      <label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
-      <label className="pro-select"><Video size={16} /><select value={type} onChange={(event) => setType(event.target.value)}><option>Todos</option><option>Vídeo</option></select></label>
     </section>
     <div className="pro-result-count">{filtered.length} exercício(s) disponível(is)</div>
     <section className="pro-library-grid">
       {filtered.map((item) => <article className="pro-exercise-card" key={item.slug}>
-        <button className="pro-exercise-card__open" type="button" onClick={() => setSelected(item)}>
+        <button className="pro-exercise-card__cover-button" type="button" onClick={() => setSelected(item)} aria-label="Visualizar exercício">
           {renderExerciseCover(item)}
-          <div className="pro-exercise-card__body">
-            <span className="pro-category">{item.category}</span>
-            <h2>{item.title}</h2>
-            <p>{item.description}</p>
-            <span className="pro-text-link">Visualizar exercício <ArrowRight size={14} /></span>
-          </div>
         </button>
         <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => openEditor(item)}>
-          <Pencil size={14} /> Editar Exercício
+          Editar Exercício
         </button>
+        <div className="pro-exercise-card__body">
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </div>
       </article>)}
       {!filtered.length && <div className="pro-empty"><Search size={28} /><strong>Nenhum exercício encontrado</strong><span>Altere os termos ou filtros da busca.</span></div>}
     </section>
@@ -631,7 +618,7 @@ export function ProfessionalMaterialsPage() {
   const filtered = demoMaterials.filter((item) => (!query || (item.title + ' ' + item.description).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))) && (category === 'Todas' || item.category === category))
   const makeContent = (item: (typeof demoMaterials)[number]) => 'ZURA — MATERIAL DE APOIO\n\n' + item.title + '\n\n' + item.description + '\n\nMaterial demonstrativo para apresentação da biblioteca profissional.\n'
   return <main className="pro-page">
-    <PageHeading eyebrow="BIBLIOTECA ZURA" title="Materiais de apoio" description="Acesse conteúdos e materiais disponibilizados pelo Zura para apoiar sua prática profissional." />
+    <PageHeading title="Materiais de apoio" description="Acesse conteúdos e materiais disponibilizados pelo Zura para apoiar sua prática profissional." />
     <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar material..." /></label><label className="pro-select"><Filter size={16} /><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label></section>
     <div className="pro-result-count">{filtered.length} material(is) encontrado(s)</div>
     <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><span className="pro-category">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><div className="pro-material-meta"><span>{item.date}</span><span>{item.size} · {item.pages} páginas</span></div><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar exemplo</button></div></div></article>)}</section>
@@ -650,7 +637,7 @@ export function ProfessionalDocumentsPage() {
   }
   const contentFor = (item: (typeof demoDocuments)[number]) => 'ZURA — DOCUMENTO ADMINISTRATIVO\n\n' + item.title + '\n\n' + item.description + '\n\nDestinatários: ' + item.audience + '\nData de envio: ' + item.date + '\n'
   return <main className="pro-page">
-    <PageHeading eyebrow="COMUNICADOS E ARQUIVOS" title="Meus documentos" description="Consulte os documentos e comunicados disponibilizados para você." />
+    <PageHeading title="Meus documentos" description="Consulte os documentos e comunicados disponibilizados para você." />
     <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar documento..." /></label><span className="pro-document-counter"><Bell size={16} /> {items.filter((item) => item.unread).length} não lido(s)</span></section>
     <section className="pro-document-list">{filtered.map((item) => <article className={'pro-document-card' + (item.unread ? ' is-unread' : '')} key={item.id}><span className="pro-document-card__icon"><FileCheck2 size={22} /></span><div className="pro-document-card__main"><div className="pro-document-card__title"><h2>{item.title}</h2>{item.unread && <span className="pro-new-label">NOVO</span>}</div><p>{item.description}</p><div className="pro-document-card__meta"><span><CalendarDays size={13} />{item.date}</span><span><Users size={13} />{item.audience}</span><span>PDF demonstrativo</span></div></div><div className="pro-document-card__actions"><button className="pro-secondary-button" type="button" onClick={() => { setSelected(item); markRead(item.id) }}><Eye size={15} /> Visualizar</button><button className="pro-icon-button" type="button" aria-label="Baixar documento" onClick={() => { markRead(item.id); downloadExample(item.title, contentFor(item)) }}><Download size={17} /></button></div></article>)}</section>
     {selected && <div className="pro-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-doc-title"><header className="pro-modal__header"><div><span className="section-kicker">DOCUMENTO RECEBIDO</span><h2 id="pro-doc-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Enviado em {selected.date} · {selected.audience}</span><StatusPill status="Lida" /></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, contentFor(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
@@ -671,7 +658,7 @@ export function ProfessionalProfilePage() {
   const changePassword = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setPasswordMessage('Demonstração concluída. A alteração real da senha será conectada ao serviço de autenticação em uma próxima etapa.'); setPasswordOpen(false) }
   return <main className="pro-page pro-profile-page">
     <MobilePageHeader title="Meus dados" />
-    <PageHeading eyebrow="SUA CONTA" title="Meu perfil" description="Consulte e atualize suas informações profissionais." action={<button className="pro-secondary-button" type="button" onClick={() => setEditing((value) => !value)}><Pencil size={15} /> {editing ? 'Cancelar edição' : 'Editar perfil'}</button>} />
+    <PageHeading title="Meu perfil" description="Consulte e atualize suas informações profissionais." action={<button className="pro-secondary-button" type="button" onClick={() => setEditing((value) => !value)}><Pencil size={15} /> {editing ? 'Cancelar edição' : 'Editar perfil'}</button>} />
     <section className="pro-profile-card"><div className="pro-profile-card__identity"><span className="pro-avatar pro-avatar--profile">{name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span><div><h2>{name}</h2><p>Conta profissional · <StatusPill status="Ativo" /></p></div></div>
       {saved && <p className="pro-success-message"><CheckCircle2 size={16} /> Informações atualizadas nesta demonstração.</p>}
       {editing ? <form className="pro-form pro-profile-form" onSubmit={saveProfile}><label>Nome completo<input value={name} onChange={(event) => setName(event.target.value)} required /></label><div className="pro-form__row"><label>E-mail<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label><label>Telefone<input value={phone} onChange={(event) => setPhone(event.target.value)} /></label></div><div className="pro-form__row"><label>Área profissional<input value={specialty} onChange={(event) => setSpecialty(event.target.value)} /></label><label>Registro profissional<input value={registration} onChange={(event) => setRegistration(event.target.value)} /></label></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setEditing(false)}>Cancelar</button><button className="pro-primary-button" type="submit"><Check size={16} /> Salvar alterações</button></div></form> : <div className="pro-detail-grid"><div><span>Nome completo</span><strong>{name}</strong></div><div><span>E-mail</span><strong>{email}</strong></div><div><span>Telefone</span><strong>{phone}</strong></div><div><span>Área profissional</span><strong>{specialty}</strong></div><div><span>Registro profissional</span><strong>{registration}</strong></div><div><span>Data de cadastro</span><strong>01/12/2026</strong></div></div>}
