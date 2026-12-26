@@ -4932,3 +4932,54 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Desktop greeting above administrator dashboard indicators. */
+.pro-desktop-greeting { display: none; }
+@media (min-width: 761px) {
+  .pro-desktop-greeting {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 25px;
+    padding: 0;
+  }
+  .pro-desktop-greeting h1 {
+    margin: 0;
+    color: #f7f7f7;
+    font-size: clamp(26px, 2.4vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+  }
+  .pro-desktop-greeting p {
+    margin: 0;
+    color: #bcbcbc;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+}
+
+/* Precisely center the Zura logo inside the desktop sidebar brand area. */
+@media (min-width: 761px) {
+  .pro-sidebar__brand {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 116px;
+    padding: 14px;
+    text-align: center;
+  }
+  .pro-sidebar__brand img {
+    justify-self: center;
+    align-self: center;
+    width: 150px;
+    height: 66px;
+    max-width: 100%;
+    max-height: 66px;
+    margin: 0;
+    object-fit: contain;
+    object-position: 50% 50%;
+    transform: none;
+  }
+}
+
