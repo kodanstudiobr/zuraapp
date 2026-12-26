@@ -6377,9 +6377,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     cursor: pointer;
   }
   .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active {
-    background: #e7e7e7;
-    color: #050505;
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+    background: #050505;
+    color: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
   }
   .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus-visible {
     outline: 2px solid var(--zura-chart-secondary);
