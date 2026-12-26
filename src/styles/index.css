@@ -6396,3 +6396,64 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   margin-top: 0;
 }
 
+/* Give the professional dashboard cards and sections clearer breathing room. */
+.pro-dashboard-stats {
+  column-gap: 16px;
+  row-gap: 16px;
+  margin-bottom: 0;
+}
+.pro-dashboard-analytics {
+  gap: 18px;
+  margin-top: 25px;
+}
+.pro-dashboard-shortcuts-section {
+  margin-top: 27px;
+}
+.pro-dashboard-shortcuts-section .pro-shortcuts {
+  gap: 14px;
+}
+.pro-dashboard-activity-section {
+  margin-top: 27px;
+}
+.pro-dashboard-activity-section .pro-dashboard-panel {
+  padding: 21px;
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .pro-dashboard-stats {
+    column-gap: 14px;
+    row-gap: 14px;
+  }
+  .pro-dashboard-analytics {
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .pro-dashboard-shortcuts-section,
+  .pro-dashboard-activity-section {
+    margin-top: 23px;
+  }
+}
+@media (max-width: 760px) {
+  .pro-dashboard-stats {
+    column-gap: 12px !important;
+    row-gap: 12px !important;
+    margin-bottom: 0;
+  }
+  .pro-dashboard-analytics {
+    gap: 13px;
+    margin-top: 24px !important;
+  }
+  .pro-dashboard-shortcuts-section {
+    margin-top: 24px !important;
+  }
+  .pro-dashboard-shortcuts-section .pro-shortcuts {
+    column-gap: 11px;
+    row-gap: 11px;
+  }
+  .pro-dashboard-activity-section {
+    margin-top: 24px !important;
+  }
+  .pro-dashboard-activity-section .pro-dashboard-panel {
+    padding: 16px;
+  }
+}
+
