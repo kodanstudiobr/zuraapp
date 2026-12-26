@@ -5929,3 +5929,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Four primary KPIs after removing the documents-received card. */
+@media (min-width: 1101px) {
+  .pro-dashboard-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .pro-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
