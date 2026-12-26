@@ -91,7 +91,7 @@ function StatusPill({ status }: { status: string }) {
 
 export function ProfessionalDashboardPage() {
   const [professionalName, setProfessionalName] = useState('profissional')
-  const [analyticsView, setAnalyticsView] = useState<'content' | 'users'>('content')
+  const [analyticsView, setAnalyticsView] = useState<'content' | 'users'>('users')
   const exerciseLibrary = useExerciseLibrary()
   const activeUsers = initialPatients.filter((patient) => patient.status === 'Ativo').length
   const inactiveUsers = initialPatients.length - activeUsers
@@ -128,9 +128,9 @@ export function ProfessionalDashboardPage() {
         { label: 'Documentos', value: demoDocuments.length, to: '/profissional/documentos', color: 'graphite' },
       ]
     : [
-        { label: 'Ativos', value: activeUsers, to: '/profissional/pacientes', color: 'white' },
-        { label: 'Inativos', value: inactiveUsers, to: '/profissional/pacientes', color: 'sea' },
-        { label: 'Total', value: initialPatients.length, to: '/profissional/pacientes', color: 'graphite' },
+        { label: 'Usuários ativos', value: activeUsers, to: '/profissional/pacientes', color: 'white' },
+        { label: 'Usuários inativos', value: inactiveUsers, to: '/profissional/pacientes', color: 'sea' },
+        { label: 'Total de usuários', value: initialPatients.length, to: '/profissional/pacientes', color: 'graphite' },
       ]
   const contentSegments = [
     { label: 'Exercícios', value: exerciseLibrary.length, color: 'var(--zura-chart-primary)', to: '/profissional/exercicios' },
@@ -145,10 +145,9 @@ export function ProfessionalDashboardPage() {
   }
 
   const shortcuts = [
-    { title: 'Cadastrar usuário', to: '/profissional/pacientes', icon: Users },
-    { title: 'Usuários', to: '/profissional/pacientes', icon: Users },
-    { title: 'Exercícios', to: '/profissional/exercicios', icon: Dumbbell },
-    { title: 'Materiais', to: '/profissional/materiais', icon: BookOpen },
+    { title: 'Cadastrar Usuário', to: '/profissional/pacientes', icon: UserRound },
+    { title: 'Cadastrar Exercício', to: '/profissional/exercicios', icon: Dumbbell },
+    { title: 'Cadastrar Material', to: '/profissional/materiais', icon: BookOpen },
   ]
   const recent = [
     { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
@@ -200,10 +199,15 @@ export function ProfessionalDashboardPage() {
               <h2>Visão geral</h2>
               <p>Acompanhe os principais números do seu espaço.</p>
             </div>
-            <div className="pro-dashboard-tabs" role="tablist" aria-label="Tipo de visão do gráfico">
-              <button type="button" role="tab" aria-selected={analyticsView === 'content'} className={analyticsView === 'content' ? 'is-active' : ''} onClick={() => setAnalyticsView('content')}>Conteúdo</button>
-              <button type="button" role="tab" aria-selected={analyticsView === 'users'} className={analyticsView === 'users' ? 'is-active' : ''} onClick={() => setAnalyticsView('users')}>Usuários</button>
-            </div>
+            <button
+              className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
+              type="button"
+              aria-pressed={analyticsView === 'content'}
+              onClick={() => setAnalyticsView((current) => current === 'users' ? 'content' : 'users')}
+            >
+              {analyticsView === 'users' ? 'Conteúdo' : 'Usuários'}
+              <ArrowUpRight size={13} />
+            </button>
           </header>
           <div className="pro-dashboard-chart">
             <ResponsiveContainer width="100%" height="100%">
@@ -264,8 +268,8 @@ export function ProfessionalDashboardPage() {
                   data={contentSegments}
                   dataKey="value"
                   nameKey="label"
-                  innerRadius="63%"
-                  outerRadius="83%"
+                  innerRadius={0}
+                  outerRadius="82%"
                   paddingAngle={3}
                   cornerRadius={5}
                   stroke="var(--zura-color-surface)"
@@ -276,10 +280,6 @@ export function ProfessionalDashboardPage() {
                 </Pie>
               </PieChart>
             </ResponsiveContainer>
-            <div className="pro-dashboard-donut-center">
-              <strong>{totalContent}</strong>
-              <span>conteúdos</span>
-            </div>
           </div>
           <div className="pro-dashboard-legend">
             {contentSegments.map((item) => (
