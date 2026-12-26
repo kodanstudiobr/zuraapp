@@ -659,12 +659,17 @@ export function ProfessionalExercisesPage() {
               </button>
             </header>
             <form className="pro-form pro-patient-editor__form pro-exercise-editor__form" onSubmit={saveExercise}>
-              <label>Título do exercício
+              <section className="pro-form-section">
+                <div className="pro-form-section__heading"><span className="pro-form-section__step">01</span><div><strong>Informações do exercício</strong><small>Defina o título e a descrição que serão exibidos aos pacientes.</small></div></div>
+                <label>Título do exercício
                 <input value={draft.title} onChange={(event) => setDraft((current) => current ? { ...current, title: event.target.value } : current)} required />
               </label>
               <label>Descrição do exercício
                 <textarea value={draft.description} onChange={(event) => setDraft((current) => current ? { ...current, description: event.target.value } : current)} required />
               </label>
+              </section>
+              <section className="pro-form-section">
+                <div className="pro-form-section__heading"><span className="pro-form-section__step">02</span><div><strong>Imagem de capa</strong><small>Escolha a imagem que identifica este exercício.</small></div></div>
               <label>Enviar imagem de capa
                 <input type="file" accept="image/jpeg,image/png,image/webp" disabled={isUploadingCover} onChange={(event) => { void uploadCoverImage(event.target.files?.[0]); event.currentTarget.value = '' }} />
               </label>
@@ -676,7 +681,9 @@ export function ProfessionalExercisesPage() {
                 <img src={draft.coverImage} alt="Prévia da capa do exercício" />
                 <span>Prévia da imagem de capa. A proporção exibida aos pacientes será a mesma da biblioteca de exercícios.</span>
               </div>}
-              <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
+              </section>
+              <section className="pro-form-section pro-form-section--videos">
+                <div className="pro-form-section__heading"><span className="pro-form-section__step">03</span><div><strong>Vídeos do exercício</strong><small>Organize as aulas que fazem parte deste exercício.</small></div></div>
               <p className="pro-exercise-editor__hint">Informe o endereço do vídeo e uma descrição para cada aula. Links do YouTube e Vimeo são aceitos.</p>
               {draft.modules.flatMap((module, moduleIndex) => module.lessons.map((lesson, lessonIndex) => ({ moduleIndex, lessonIndex, lesson }))).map(({ moduleIndex, lessonIndex, lesson }, index) => {
                 const isExpanded = expandedVideoId === lesson.id
@@ -717,6 +724,7 @@ export function ProfessionalExercisesPage() {
               })}
               <button className="pro-exercise-editor__add" type="button" onClick={addVideo}><Plus size={15} /> Adicionar vídeo</button>
               {editorError && <p className="pro-form__error" role="alert">{editorError}</p>}
+              </section>
               <div className="pro-modal__actions pro-patient-editor__actions">
                 <button className="pro-secondary-button" type="button" onClick={() => { setDraft(null); setEditorError('') }}>Cancelar</button>
                 <button className="pro-primary-button" type="submit" disabled={isSavingExercise || isUploadingCover}><Check size={15} /> {isSavingExercise ? 'Salvando...' : 'Salvar exercício'}</button>
@@ -741,19 +749,24 @@ export function ProfessionalExercisesPage() {
               </button>
             </header>
             <form className="pro-form pro-patient-editor__form pro-exercise-editor__form" onSubmit={submitCreateLayout}>
-              <div className="pro-form-section-title">Informações do exercício</div>
+              <section className="pro-form-section">
+                <div className="pro-form-section__heading"><span className="pro-form-section__step">01</span><div><strong>Informações do exercício</strong><small>Defina o título e a apresentação do conteúdo.</small></div></div>
               <label>Nome do exercício *
                 <input value={createForm.title} onChange={(event) => setCreateForm((current) => ({ ...current, title: event.target.value }))} placeholder="Ex.: Alongamento e mobilidade" required />
               </label>
               <label>Descrição breve *
                 <textarea value={createForm.description} onChange={(event) => setCreateForm((current) => ({ ...current, description: event.target.value }))} placeholder="Apresente resumidamente o objetivo do exercício." required />
               </label>
-              <h3 className="pro-exercise-editor__section-title">Imagem de capa</h3>
+              </section>
+              <section className="pro-form-section">
+                <div className="pro-form-section__heading"><span className="pro-form-section__step">02</span><div><strong>Imagem de capa</strong><small>Escolha a imagem principal do exercício.</small></div></div>
               <label>URL pública da imagem
                 <input type="url" value={createForm.coverImage} onChange={(event) => setCreateForm((current) => ({ ...current, coverImage: event.target.value }))} placeholder="https://exemplo.com/capa.jpg" />
               </label>
               {createForm.coverImage && <div className="pro-exercise-editor__preview"><img src={createForm.coverImage} alt="Prévia da capa" /><span>Prévia da imagem que aparecerá na biblioteca de exercícios.</span></div>}
-              <h3 className="pro-exercise-editor__section-title">Vídeos do exercício</h3>
+              </section>
+              <section className="pro-form-section pro-form-section--videos">
+                <div className="pro-form-section__heading"><span className="pro-form-section__step">03</span><div><strong>Vídeos do exercício</strong><small>Adicione e organize as aulas deste exercício.</small></div></div>
               <p className="pro-exercise-editor__hint">Adicione os vídeos que farão parte deste exercício, com título, link e descrição.</p>
               {createForm.videos.length === 0 ? (
                 <div className="pro-exercise-editor__video-empty">
@@ -800,6 +813,7 @@ export function ProfessionalExercisesPage() {
               })}
               <button className="pro-exercise-editor__add" type="button" onClick={addCreateVideo}><Plus size={15} /> Adicionar vídeo</button>
               {createNotice && <p className="pro-form__hint" role="status">{createNotice}</p>}
+              </section>
               <div className="pro-modal__actions pro-patient-editor__actions">
                 <button className="pro-secondary-button" type="button" onClick={() => setCreateOpen(false)}>Cancelar</button>
                 <button className="pro-primary-button" type="submit"><Check size={15} /> Cadastrar exercício</button>
