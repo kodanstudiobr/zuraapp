@@ -5,9 +5,9 @@ import {
   Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ArrowUpRight, ChevronRight, ChevronDown, BookOpen, CalendarDays, TrendingUp,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
-  FolderOpen, FileCheck2, CircleAlert, Trash2, Upload
+  FileCheck2, CircleAlert, Trash2, Upload
 } from 'lucide-react'
-import { exerciseCourses, type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
+import { type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
 import { saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
 import { supabase } from '../lib/supabase'
 import { MobilePageHeader } from '../components/layout/MobilePageHeader'
