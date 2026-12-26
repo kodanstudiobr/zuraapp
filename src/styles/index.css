@@ -3548,8 +3548,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     height: 100vh;
     min-height: 640px;
     padding: 27px 16px 20px;
-    border-right: 1px solid #203234;
-    background: linear-gradient(180deg, #0d1d1f 0%, #091314 100%);
+    border-right: 1px solid #262626;
+    background: #050505;
   }
   .pro-sidebar__brand {
     display: flex;
@@ -3558,7 +3558,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     gap: 11px;
     min-height: 84px;
     padding: 2px 12px 23px;
-    border-bottom: 1px solid rgb(2 204 188 / 16%);
+    border-bottom: 1px solid #262626;
   }
   .pro-sidebar__brand img {
     display: block;
@@ -3569,14 +3569,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
   .pro-sidebar__brand span,
   .pro-sidebar__section-label {
-    color: #789092;
+    color: #8a8a8a;
     font-size: 9px;
     font-weight: 750;
     letter-spacing: 1.6px;
   }
   .pro-sidebar__section-label {
     margin: 28px 12px 12px;
-    color: #668184;
+    color: #777;
     font-size: 8px;
   }
   .pro-sidebar__navigation {
@@ -3593,25 +3593,25 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     padding: 0 13px;
     border: 1px solid transparent;
     border-radius: 11px;
-    color: #a6b9ba;
+    color: #a0a0a0;
     font-size: 12px;
     font-weight: 550;
     transition: color .18s ease, background .18s ease, border-color .18s ease;
   }
   .pro-sidebar__link svg {
     flex: 0 0 auto;
-    color: #81999b;
+    color: #888;
     transition: color .18s ease;
   }
   .pro-sidebar__link:hover {
-    border-color: rgb(2 204 188 / 12%);
-    background: rgb(255 255 255 / 4%);
-    color: #f1ffff;
+    border-color: #303030;
+    background: #121212;
+    color: #fff;
   }
   .pro-sidebar__link.is-active {
-    border-color: rgb(2 204 188 / 22%);
-    background: linear-gradient(100deg, rgb(2 204 188 / 17%), rgb(2 204 188 / 6%));
-    color: #f2ffff;
+    border-color: #fff;
+    background: #fff;
+    color: #050505;
   }
   .pro-sidebar__link.is-active::before {
     position: absolute;
@@ -3620,37 +3620,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     left: -1px;
     width: 3px;
     border-radius: 0 4px 4px 0;
-    background: #02ccbc;
+    background: #050505;
     content: "";
   }
-  .pro-sidebar__link.is-active svg { color: #02ccbc; }
-  .pro-sidebar__bottom {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-top: auto;
-    padding: 16px 10px 4px;
-    border-top: 1px solid rgb(2 204 188 / 16%);
-  }
-  .pro-sidebar__bottom-icon {
-    display: grid;
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    place-items: center;
-    border: 1px solid rgb(2 204 188 / 25%);
-    border-radius: 11px;
-    background: rgb(2 204 188 / 9%);
-    color: #02ccbc;
-  }
-  .pro-sidebar__bottom > span:last-child {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .pro-sidebar__bottom strong { color: #dce9e9; font-size: 10px; font-weight: 650; }
-  .pro-sidebar__bottom small { color: #789092; font-size: 9px; }
+  .pro-sidebar__link.is-active svg { color: #050505; }
   .pro-main-column {
     display: flex;
     min-width: 0;
@@ -3706,7 +3679,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   flex-direction: column;
   gap: 0;
 }
-.pro-exercise-card__open {
+.pro-exercise-card__cover-button {
   display: block;
   width: 100%;
   padding: 0;
@@ -3715,16 +3688,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   color: inherit;
   text-align: left;
 }
-.pro-exercise-card__open:hover .exercise-card__cover {
+.pro-exercise-card__cover-button:hover .exercise-card__cover {
   border-color: rgb(255 255 255 / 42%);
 }
+.pro-exercise-card__cover-button .exercise-card__cover {
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.pro-exercise-card__cover-button .exercise-card__cover-image {
+  object-fit: cover;
+}
 .pro-exercise-card__edit {
+  display: flex;
   width: calc(100% - 28px);
   min-height: 38px;
+  flex: 0 0 auto;
   align-self: center;
-  margin: 0 14px 14px;
+  justify-content: center;
+  margin: 12px 14px 0;
   border-radius: 10px;
   font-size: 10px;
+}
+.pro-exercise-card__body {
+  padding: 13px 14px 15px;
 }
 .pro-exercise-editor {
   width: min(760px, 100%);
@@ -3828,7 +3817,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   line-height: 1.5;
 }
 @media (max-width: 760px) {
-  .pro-exercise-card__edit { margin-bottom: 12px; }
+  .pro-exercise-card__edit { margin-top: 10px; }
   .pro-exercise-editor {
     width: 100%;
     max-width: none;
