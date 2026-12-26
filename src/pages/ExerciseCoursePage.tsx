@@ -9,7 +9,7 @@ function getVideoEmbedUrl(rawUrl?: string) {
   if (!rawUrl?.trim()) return fallbackVideoUrl
   try {
     const parsed = new URL(rawUrl.trim())
-    const host = parsed.hostname.replace(/^www\\./, '')
+    const host = parsed.hostname.startsWith('www.') ? parsed.hostname.slice(4) : parsed.hostname
     if (host === 'youtu.be') return 'https://www.youtube.com/embed/' + parsed.pathname.slice(1)
     if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
       if (parsed.pathname.startsWith('/embed/')) return parsed.toString()
@@ -18,7 +18,7 @@ function getVideoEmbedUrl(rawUrl?: string) {
     }
     if (host === 'vimeo.com') {
       const videoId = parsed.pathname.split('/').filter(Boolean).pop()
-      if (videoId && /^\\d+$/.test(videoId)) return 'https://player.vimeo.com/video/' + videoId
+      if (videoId && Number.isSafeInteger(Number(videoId))) return 'https://player.vimeo.com/video/' + videoId
     }
     return parsed.toString()
   } catch {
@@ -41,6 +41,8 @@ export function ExerciseCoursePage() {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [slug])
 
+  const activeLesson = allLessons.find((lesson) => lesson.id === activeLessonId) ?? allLessons[0]
+  const activeIndex = activeLesson ? allLessons.findIndex((lesson) => lesson.id === activeLesson.id) : -1
   if (!course || !activeLesson) {
     return (
       <main className="course-page course-page--not-found">
@@ -51,8 +53,6 @@ export function ExerciseCoursePage() {
     )
   }
 
-  const activeLesson = allLessons.find((lesson) => lesson.id === activeLessonId) ?? allLessons[0]
-  const activeIndex = activeLesson ? allLessons.findIndex((lesson) => lesson.id === activeLesson.id) : -1
   const selectLesson = (lessonId: string) => {
     setActiveLessonId(lessonId)
   }
