@@ -168,6 +168,7 @@ export function ProfessionalPatientsPage() {
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('Todos')
   const [sortBy, setSortBy] = useState('recentes')
+  const [openFilterMenu, setOpenFilterMenu] = useState<'status' | 'sort' | null>(null)
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<Patient | null>(null)
   const [mobileActions, setMobileActions] = useState<Patient | null>(null)
@@ -186,6 +187,23 @@ export function ProfessionalPatientsPage() {
       ? a.name.localeCompare(b.name, 'pt-BR')
       : sortBy === 'antigos' ? a.id - b.id : b.id - a.id)
   }, [patients, query, statusFilter, sortBy])
+
+  useEffect(() => {
+    if (!openFilterMenu) return
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      const target = event.target
+      if (target instanceof Element && !target.closest('.pro-filter-menu')) setOpenFilterMenu(null)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenFilterMenu(null)
+    }
+    document.addEventListener('mousedown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [openFilterMenu])
 
   const openCreate = () => {
     setEditing(null)
@@ -269,8 +287,36 @@ export function ProfessionalPatientsPage() {
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar usuário..." aria-label="Buscar usuários" />
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca"><X size={16} /></button>}
         </label>
-        <label className="pro-select"><Filter size={16} /><select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} aria-label="Filtrar por status"><option>Todos</option><option>Ativo</option><option>Inativo</option></select></label>
-        <label className="pro-select"><ArrowUpDown size={16} /><select value={sortBy} onChange={(event) => setSortBy(event.target.value)} aria-label="Ordenar usuários"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="alfabetica">Ordem alfabética</option></select></label>
+        <div className="pro-filter-menu">
+          <button className="pro-filter-menu__trigger" type="button" aria-haspopup="menu" aria-expanded={openFilterMenu === 'status'} onClick={() => setOpenFilterMenu((current) => current === 'status' ? null : 'status')}>
+            <Filter size={16} /><span>{statusFilter === 'Todos' ? 'Todos os status' : statusFilter}</span><ChevronDown className={openFilterMenu === 'status' ? 'is-open' : ''} size={14} />
+          </button>
+          {openFilterMenu === 'status' && (
+            <div className="profile-dropdown pro-filter-menu__dropdown" role="menu">
+              {['Todos', 'Ativo', 'Inativo'].map((value) => (
+                <button key={value} type="button" role="menuitemradio" aria-checked={statusFilter === value} className={statusFilter === value ? 'is-selected' : ''} onClick={() => { setStatusFilter(value); setOpenFilterMenu(null) }}>
+                  <span>{value === 'Todos' ? 'Todos os status' : value}</span>
+                  {statusFilter === value && <Check size={14} />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="pro-filter-menu">
+          <button className="pro-filter-menu__trigger" type="button" aria-haspopup="menu" aria-expanded={openFilterMenu === 'sort'} onClick={() => setOpenFilterMenu((current) => current === 'sort' ? null : 'sort')}>
+            <ArrowUpDown size={16} /><span>{sortBy === 'recentes' ? 'Mais recentes' : sortBy === 'antigos' ? 'Mais antigos' : 'Ordem alfabética'}</span><ChevronDown className={openFilterMenu === 'sort' ? 'is-open' : ''} size={14} />
+          </button>
+          {openFilterMenu === 'sort' && (
+            <div className="profile-dropdown pro-filter-menu__dropdown" role="menu">
+              {[{ value: 'recentes', label: 'Mais recentes' }, { value: 'antigos', label: 'Mais antigos' }, { value: 'alfabetica', label: 'Ordem alfabética' }].map((item) => (
+                <button key={item.value} type="button" role="menuitemradio" aria-checked={sortBy === item.value} className={sortBy === item.value ? 'is-selected' : ''} onClick={() => { setSortBy(item.value); setOpenFilterMenu(null) }}>
+                  <span>{item.label}</span>
+                  {sortBy === item.value && <Check size={14} />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       <div className="pro-patient-list-heading">
@@ -318,10 +364,12 @@ export function ProfessionalPatientsPage() {
             </header>
 
             <form className="pro-form pro-patient-editor__form" onSubmit={savePatient}>
-              <div className="pro-editor-intro">
-                <span className="pro-avatar pro-avatar--large">{editing ? editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('') : <UserRound size={21} />}</span>
-                <div><strong>{editing ? editing.childName : 'Cadastro de usuário'}</strong><small>{editing ? 'Atualize as informações abaixo.' : 'Preencha os dados para adicionar à sua carteira.'}</small></div>
-              </div>
+              {editing && (
+                <div className="pro-editor-intro">
+                  <span className="pro-avatar pro-avatar--large">{editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span>
+                  <div><strong>{editing.childName}</strong><small>Atualize as informações abaixo.</small></div>
+                </div>
+              )}
               <section className="pro-form-section">
                 <div className="pro-form-section__heading">
                   <span className="pro-form-section__step">01</span>
