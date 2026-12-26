@@ -318,19 +318,32 @@ export function ProfessionalPatientsPage() {
             </header>
 
             <form className="pro-form pro-patient-editor__form" onSubmit={savePatient}>
-              <div className="pro-editor-intro"><span className="pro-avatar pro-avatar--large">{editing ? editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('') : <UserRound size={21} />}</span><div><strong>{editing ? editing.childName : 'Cadastro de usuário'}</strong><small>{editing ? 'Atualize as informações abaixo.' : 'Preencha os dados para adicionar à sua carteira.'}</small></div></div>
-              <div className="pro-form-section-title">Dados do responsável</div>
-              <label>Nome completo do responsável *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
-              <div className="pro-form__row">
-                <label>E-mail *<input type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></label>
-                <label>Telefone *<input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label>
+              <div className="pro-editor-intro">
+                <span className="pro-avatar pro-avatar--large">{editing ? editing.childName.split(' ').map((part) => part[0]).slice(0, 2).join('') : <UserRound size={21} />}</span>
+                <div><strong>{editing ? editing.childName : 'Cadastro de usuário'}</strong><small>{editing ? 'Atualize as informações abaixo.' : 'Preencha os dados para adicionar à sua carteira.'}</small></div>
               </div>
-              <label>Endereço<input value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} placeholder="Rua, número, cidade" /></label>
-              <div className="pro-form-section-title">Dados da criança</div>
-              <div className="pro-form__row">
-                <label>Nome da criança *<input value={form.childName} onChange={(event) => setForm({ ...form, childName: event.target.value })} required /></label>
-                <label>Idade da criança *<input value={form.childAge} onChange={(event) => setForm({ ...form, childAge: event.target.value })} required placeholder="Ex.: 6 anos" /></label>
-              </div>
+              <section className="pro-form-section">
+                <div className="pro-form-section__heading">
+                  <span className="pro-form-section__step">01</span>
+                  <div><strong>Dados do responsável</strong><small>Informações de contato e identificação.</small></div>
+                </div>
+                <label>Nome completo do responsável *<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></label>
+                <div className="pro-form__row">
+                  <label>E-mail *<input type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></label>
+                  <label>Telefone *<input value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} required /></label>
+                </div>
+                <label>Endereço<input value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} placeholder="Rua, número, cidade" /></label>
+              </section>
+              <section className="pro-form-section">
+                <div className="pro-form-section__heading">
+                  <span className="pro-form-section__step">02</span>
+                  <div><strong>Dados da criança</strong><small>Informações da criança acompanhada.</small></div>
+                </div>
+                <div className="pro-form__row">
+                  <label>Nome da criança *<input value={form.childName} onChange={(event) => setForm({ ...form, childName: event.target.value })} required /></label>
+                  <label>Idade da criança *<input value={form.childAge} onChange={(event) => setForm({ ...form, childAge: event.target.value })} required placeholder="Ex.: 6 anos" /></label>
+                </div>
+              </section>
               {formError && <p className="pro-form__error" role="alert">{formError}</p>}
               <p className="pro-form__hint">Esta demonstração mantém os dados somente na sessão atual, sem persistência no banco de dados.</p>
               <div className="pro-modal__actions pro-patient-editor__actions">
