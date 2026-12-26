@@ -6284,3 +6284,43 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Final dashboard flow: mobile heading, KPIs, shortcuts, selected chart and activity. */
+.pro-dashboard-mobile-heading { order: 0; }
+.pro-dashboard-header { order: 1; }
+.pro-dashboard-stats { order: 2; }
+.pro-dashboard-shortcuts-section { order: 4; }
+.pro-dashboard-analytics { order: 3; }
+.pro-dashboard-activity-section { order: 5; }
+.pro-dashboard > .pro-demo-note { order: 6; }
+
+/* The desktop donut keeps its aggregate count centered; the mobile content
+   selector remains inside whichever overview card is currently displayed. */
+.pro-dashboard-panel--donut .pro-dashboard-donut-wrap {
+  position: relative;
+  width: 100%;
+}
+.pro-dashboard-panel--donut .pro-dashboard-donut-center {
+  display: flex !important;
+}
+.pro-dashboard-donut-title-mobile { display: none; }
+
+@media (max-width: 760px) {
+  .pro-dashboard-mobile-heading { order: 0; }
+  .pro-dashboard-header { order: 1; }
+  .pro-dashboard-stats { order: 2; }
+  .pro-dashboard-shortcuts-section { order: 3; }
+  .pro-dashboard-analytics { order: 4; }
+  .pro-dashboard-activity-section { order: 5; }
+  .pro-dashboard > .pro-demo-note { order: 6; }
+
+  .pro-dashboard-donut-title-desktop { display: none; }
+  .pro-dashboard-donut-title-mobile { display: inline; }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    display: inline-flex !important;
+  }
+}
+@media (min-width: 761px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle { display: none !important; }
+  .pro-dashboard-donut-center { display: flex !important; }
+}
+
