@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import type { Session } from '@supabase/supabase-js'
 import { Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { ProfessionalShell } from '../components/layout/ProfessionalShell'
@@ -24,57 +25,64 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
   const [redirectTo, setRedirectTo] = useState<string | null>(null)
 
   useEffect(() => {
-    let active = true
+    if (!supabase) {
+      setRedirectTo('/')
+      setIsChecking(false)
+      return
+    }
 
-    const verifyAccess = async () => {
-      if (!supabase) {
-        if (active) {
+    let active = true
+    let validationId = 0
+
+    const validateSession = async (session: Session | null) => {
+      const currentValidation = ++validationId
+      if (!session) {
+        if (active && currentValidation === validationId) {
           setRedirectTo('/')
           setIsChecking(false)
         }
         return
       }
 
+      setIsChecking(true)
       try {
-        const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
-        if (sessionError || !sessionData.session) {
-          if (active) {
-            setRedirectTo('/')
-            setIsChecking(false)
-          }
-          return
-        }
-
         const { data: profile, error: profileError } = await supabase
           .from('profiles')
           .select('role')
-          .eq('id', sessionData.session.user.id)
+          .eq('id', session.user.id)
           .maybeSingle()
 
+        if (!active || currentValidation !== validationId) return
+
         if (profileError || !profile || (profile.role !== 'patient' && profile.role !== 'professional')) {
-          await supabase.auth.signOut()
-          if (active) {
-            setRedirectTo('/')
-            setIsChecking(false)
-          }
+          setRedirectTo('/')
+          setIsChecking(false)
           return
         }
 
-        if (active) {
-          setRedirectTo(profile.role === requiredRole ? null : profile.role === 'professional' ? '/profissional' : '/paciente')
-          setIsChecking(false)
-        }
+        setRedirectTo(profile.role === requiredRole ? null : profile.role === 'professional' ? '/profissional' : '/paciente')
+        setIsChecking(false)
       } catch {
-        if (active) {
+        if (active && currentValidation === validationId) {
           setRedirectTo('/')
           setIsChecking(false)
         }
       }
     }
 
-    void verifyAccess()
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      queueMicrotask(() => {
+        if (active) void validateSession(session)
+      })
+    })
+
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (active) void validateSession(error ? null : data.session)
+    })
+
     return () => {
       active = false
+      authListener.subscription.unsubscribe()
     }
   }, [requiredRole])
 
