@@ -4805,3 +4805,89 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   color: #050505;
 }
 
+/* Centered cover uploader shared by the exercise create and edit forms. */
+.pro-exercise-cover-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+.pro-exercise-cover-upload > span:first-child {
+  color: #d0d0d0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pro-exercise-cover-upload__control {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 12px;
+  overflow: hidden;
+  border: 1px solid #383838;
+  border-radius: 11px;
+  background: #090909;
+}
+.pro-exercise-cover-upload__button {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid #3d5556;
+  border-radius: 9px;
+  background: #172527;
+  color: #e1eeee;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pro-exercise-cover-upload__filename {
+  grid-column: 3;
+  justify-self: end;
+  max-width: 100%;
+  overflow: hidden;
+  color: #858585;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pro-exercise-cover-upload__control input[type="file"] {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  padding: 0 !important;
+  opacity: 0;
+  cursor: pointer;
+}
+.pro-exercise-cover-upload__control input[type="file"]:disabled {
+  cursor: wait;
+}
+@media (max-width: 560px) {
+  .pro-exercise-cover-upload > span:first-child { font-size: 12px; }
+  .pro-exercise-cover-upload__control {
+    min-height: 60px;
+    padding: 8px 10px;
+  }
+  .pro-exercise-cover-upload__button {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+  .pro-exercise-cover-upload__filename {
+    max-width: 75px;
+    font-size: 9px;
+  }
+}
+
