@@ -137,7 +137,6 @@ export function ProfessionalDashboardPage() {
     { label: 'Materiais', value: demoMaterials.length, color: 'var(--zura-chart-secondary)', to: '/profissional/materiais' },
     { label: 'Documentos', value: demoDocuments.length, color: 'var(--zura-chart-tertiary)', to: '/profissional/documentos' },
   ]
-  const totalContent = contentSegments.reduce((total, item) => total + item.value, 0)
   const chartColors: Record<string, string> = {
     white: 'var(--zura-chart-primary)',
     sea: 'var(--zura-chart-secondary)',
