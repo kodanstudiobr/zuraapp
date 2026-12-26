@@ -1,4 +1,4 @@
-export type CourseLesson = { id: string; title: string; duration: string; description?: string }
+export type CourseLesson = { id: string; title: string; duration: string; url?: string; description?: string }
 export type CourseModule = { id: string; title: string; lessons: CourseLesson[] }
 export type ExerciseCourse = {
   slug: string
@@ -6,6 +6,7 @@ export type ExerciseCourse = {
   category: string
   description: string
   tone: string
+  coverImage?: string
   modules: CourseModule[]
 }
 
