@@ -4693,3 +4693,115 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-video-editor-modal__actions button { flex: 1; min-width: 0; min-height: 45px; }
 }
 
+/* Desktop professional sidebar brand: larger logo centered in the available space. */
+@media (min-width: 761px) {
+  .pro-sidebar__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 116px;
+    padding: 16px 10px 20px;
+    border-bottom: 1px solid #262626;
+  }
+  .pro-sidebar__brand img {
+    display: block;
+    width: min(150px, 100%);
+    max-height: 66px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+  }
+  .pro-sidebar__brand span { display: none; }
+}
+
+/* Patient filters use the same floating menu surface and interaction style as the profile dropdown. */
+.pro-filter-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+.pro-filter-menu__trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  max-width: 220px;
+  padding: 0 13px;
+  border: 1px solid #303030;
+  border-radius: 11px;
+  background: #111;
+  color: #cfcfcf;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.pro-filter-menu__trigger:hover,
+.pro-filter-menu__trigger[aria-expanded="true"] {
+  border-color: #515151;
+  background: #181818;
+}
+.pro-filter-menu__trigger > span {
+  overflow: hidden;
+  max-width: 155px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pro-filter-menu__trigger > svg:first-child {
+  flex: 0 0 auto;
+  color: #a0a0a0;
+}
+.pro-filter-menu__trigger > svg:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #888;
+  transition: transform .2s ease;
+}
+.pro-filter-menu__trigger > svg:last-child.is-open { transform: rotate(180deg); }
+.pro-filter-menu__dropdown {
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 100;
+  width: 190px;
+  padding: 7px;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 13px;
+  background: #151515;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 38%);
+}
+.pro-filter-menu__dropdown button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--zura-color-text);
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pro-filter-menu__dropdown button:hover,
+.pro-filter-menu__dropdown button.is-selected {
+  background: #242424;
+}
+.pro-filter-menu__dropdown button.is-selected { color: #fff; }
+.pro-filter-menu__dropdown button svg { flex: 0 0 auto; color: #e4e4e4; }
+@media (max-width: 560px) {
+  .pro-toolbar .pro-filter-menu { flex: 1 1 calc(50% - 6px); min-width: 0; }
+  .pro-filter-menu__trigger { width: 100%; max-width: none; min-height: 42px; padding: 0 10px; }
+  .pro-filter-menu__trigger > span { max-width: none; min-width: 0; flex: 1; }
+  .pro-filter-menu__dropdown { right: auto; left: 0; width: 100%; min-width: 168px; }
+  .pro-filter-menu:nth-last-child(1) .pro-filter-menu__dropdown { right: 0; left: auto; }
+}
+
+/* Number chips match the Zura palette: white surface with black type. */
+.pro-form-section__step {
+  border-color: #fff;
+  background: #fff;
+  color: #050505;
+}
+
