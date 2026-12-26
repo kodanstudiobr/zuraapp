@@ -439,12 +439,18 @@ export function ProfessionalExercisesPage() {
   }
 
   const removeVideo = (moduleIndex: number, lessonIndex: number) => {
+    const totalVideos = draft?.modules.reduce((total, module) => total + module.lessons.length, 0) ?? 0
+    if (totalVideos <= 1) {
+      setEditorError('Mantenha pelo menos um vídeo no exercício.')
+      return
+    }
     setDraft((current) => current ? ({
       ...current,
       modules: current.modules.map((module, currentModuleIndex) => currentModuleIndex !== moduleIndex
         ? module
         : { ...module, lessons: module.lessons.filter((_, currentLessonIndex) => currentLessonIndex !== lessonIndex) }),
     }) : current)
+    setEditorError('')
   }
 
   const uploadCoverImage = async (file?: File) => {
@@ -486,6 +492,11 @@ export function ProfessionalExercisesPage() {
     if (!draft) return
     if (!draft.title.trim() || !draft.description.trim()) {
       setEditorError('Informe o título e a descrição do exercício.')
+      return
+    }
+    const totalVideos = draft.modules.reduce((total, module) => total + module.lessons.length, 0)
+    if (!totalVideos) {
+      setEditorError('Adicione pelo menos um vídeo ao exercício.')
       return
     }
     const updatedLibrary = exerciseLibrary.map((item) => item.slug === draft.slug ? draft : item)
