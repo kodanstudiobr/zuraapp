@@ -7,6 +7,7 @@ const navigationItems = [
   { label: 'Exercícios', to: '/profissional/exercicios', icon: Activity },
   { label: 'Materiais', to: '/profissional/materiais', icon: BookOpen },
   { label: 'Documentos', to: '/profissional/documentos', icon: FileText },
+  { label: 'Meu perfil', to: '/profissional/perfil', icon: UserRound },
 ]
 
 export function ProfessionalSidebar() {
