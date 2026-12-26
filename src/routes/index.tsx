@@ -25,10 +25,9 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
 
   useEffect(() => {
     let active = true
-    const authClient = supabase
 
     const verifyAccess = async () => {
-      if (!authClient) {
+      if (!supabase) {
         if (active) {
           setRedirectTo('/')
           setIsChecking(false)
@@ -37,7 +36,7 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
       }
 
       try {
-        const { data: sessionData, error: sessionError } = await authClient.auth.getSession()
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
         if (sessionError || !sessionData.session) {
           if (active) {
             setRedirectTo('/')
@@ -46,14 +45,14 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
           return
         }
 
-        const { data: profile, error: profileError } = await authClient
+        const { data: profile, error: profileError } = await supabase
           .from('profiles')
           .select('role')
           .eq('id', sessionData.session.user.id)
           .maybeSingle()
 
         if (profileError || !profile || (profile.role !== 'patient' && profile.role !== 'professional')) {
-          await authClient.auth.signOut()
+          await supabase.auth.signOut()
           if (active) {
             setRedirectTo('/')
             setIsChecking(false)
@@ -73,14 +72,9 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
       }
     }
 
-    const authListener = authClient?.auth.onAuthStateChange(() => {
-      void Promise.resolve().then(() => verifyAccess())
-    })
-
     void verifyAccess()
     return () => {
       active = false
-      authListener?.data.subscription.unsubscribe()
     }
   }, [requiredRole])
 
