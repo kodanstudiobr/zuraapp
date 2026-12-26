@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import type { Session } from '@supabase/supabase-js'
 import { Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { ProfessionalShell } from '../components/layout/ProfessionalShell'
@@ -31,10 +30,11 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
       return
     }
 
+    const client = supabase
     let active = true
     let validationId = 0
 
-    const validateSession = async (session: Session | null) => {
+    const validateSession = async (session: { user: { id: string } } | null) => {
       const currentValidation = ++validationId
       if (!session) {
         if (active && currentValidation === validationId) {
@@ -46,7 +46,7 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
 
       setIsChecking(true)
       try {
-        const { data: profile, error: profileError } = await supabase
+        const { data: profile, error: profileError } = await client
           .from('profiles')
           .select('role')
           .eq('id', session.user.id)
@@ -70,13 +70,13 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
       }
     }
 
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-      queueMicrotask(() => {
-        if (active) void validateSession(session)
+    const { data: authListener } = client.auth.onAuthStateChange((_event, session) => {
+      void Promise.resolve().then(() => {
+        if (active) return validateSession(session)
       })
     })
 
-    void supabase.auth.getSession().then(({ data, error }) => {
+    void client.auth.getSession().then(({ data, error }) => {
       if (active) void validateSession(error ? null : data.session)
     })
 
