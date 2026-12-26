@@ -1,18 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { exerciseCourses } from '../data/exerciseCourses'
+import { useExerciseLibrary } from '../lib/exerciseStore'
 import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
-
-const exercises = [
-  { title: 'Alongamento e mobilidade', category: 'MOBILIDADE', tone: 'cover--blue' },
-  { title: 'Movimentos para o dia a dia', category: 'MOVIMENTO', tone: 'cover--olive' },
-  { title: 'Coordenação e equilíbrio', category: 'COORDENAÇÃO', tone: 'cover--violet' },
-  { title: 'Fortalecimento funcional', category: 'FORTALECIMENTO', tone: 'cover--brown' },
-  { title: 'Equilíbrio e postura', category: 'POSTURA', tone: 'cover--blue' },
-  { title: 'Atividades de concentração', category: 'COORDENAÇÃO', tone: 'cover--violet' },
-  { title: 'Mobilidade para a rotina', category: 'MOBILIDADE', tone: 'cover--olive' },
-  { title: 'Movimento e bem-estar', category: 'MOVIMENTO', tone: 'cover--brown' },
-]
 
 const materials = [
   { title: 'Guia de orientações', detail: 'PDF · 8 páginas', tone: 'material-cover--sand' },
@@ -22,11 +11,12 @@ const materials = [
 
 export function HomePage() {
   const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
+  const exerciseLibrary = useExerciseLibrary()
   const [libraryQuery, setLibraryQuery] = useState('')
   const normalizedLibraryQuery = libraryQuery.trim().toLocaleLowerCase('pt-BR')
-  const filteredExercises = exercises
-    .map((exercise, index) => ({ ...exercise, slug: exerciseCourses[index]?.slug }))
-    .filter((exercise) => !normalizedLibraryQuery || `${exercise.title} ${exercise.category}`.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery))
+  const filteredExercises = exerciseLibrary.filter((exercise) =>
+    !normalizedLibraryQuery || `${exercise.title} ${exercise.category} ${exercise.description}`.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery),
+  )
   const filteredMaterials = materials.filter((material) =>
     !normalizedLibraryQuery || `${material.title} ${material.detail}`.toLocaleLowerCase('pt-BR').includes(normalizedLibraryQuery),
   )
@@ -165,7 +155,8 @@ export function HomePage() {
                   to={`/paciente/exercicios/${exercise.slug}`}
                   aria-label={`Abrir trilha: ${exercise.title}`}
                 >
-                  <div className={`exercise-card__cover ${exercise.tone}`}>
+                  <div className={`exercise-card__cover ${exercise.tone}${exercise.coverImage ? ' has-cover-image' : ''}`}>
+                    {exercise.coverImage && <img className="exercise-card__cover-image" src={exercise.coverImage} alt="" loading="lazy" />}
                     <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
                     <span className="cover-category">{exercise.category}</span>
                   </div>
