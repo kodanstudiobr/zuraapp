@@ -665,22 +665,18 @@ export function ProfessionalExercisesPage() {
                     <button
                       className="pro-exercise-editor__video-trigger"
                       type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() => setExpandedVideoId((current) => current === lesson.id ? null : lesson.id)}
+                      aria-expanded={isMobileViewport ? undefined : isExpanded}
+                      onClick={() => openVideoEditor({ source: 'edit', videoId: lesson.id, moduleIndex, lessonIndex })}
                     >
                       <span className="pro-exercise-editor__video-index">{String(index + 1).padStart(2, '0')}</span>
                       <span className="pro-exercise-editor__video-title">
-                        <strong>{lesson.title.trim() || 'Vídeo sem título'}</strong>
+                        <strong>{lesson.title.trim() || 'Vídeo ' + (index + 1)}</strong>
                         <small>{lesson.url ? 'Link adicionado' : 'Toque para adicionar os detalhes do vídeo'}</small>
                       </span>
-                      <ChevronDown className={isExpanded ? 'is-open' : ''} size={18} />
+                      {isMobileViewport ? <ChevronRight size={19} /> : <ChevronDown className={isExpanded ? 'is-open' : ''} size={18} />}
                     </button>
-                    {isExpanded && (
+                    {isExpanded && !isMobileViewport && (
                       <div className="pro-exercise-editor__video-fields">
-                        <div className="pro-exercise-editor__video-header">
-                          <span>Informações do vídeo {index + 1}</span>
-                          <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={13} /> Remover</button>
-                        </div>
                         <label>Título do vídeo
                           <input value={lesson.title} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'title', event.target.value)} required />
                         </label>
@@ -690,6 +686,10 @@ export function ProfessionalExercisesPage() {
                         <label>Descrição do vídeo
                           <textarea value={lesson.description ?? ''} onChange={(event) => updateLesson(moduleIndex, lessonIndex, 'description', event.target.value)} placeholder="Explique o conteúdo deste vídeo." />
                         </label>
+                        <div className="pro-exercise-editor__video-actions">
+                          <button className="pro-exercise-editor__remove" type="button" onClick={() => removeVideo(moduleIndex, lessonIndex)}><Trash2 size={14} /> Remover</button>
+                          <button className="pro-exercise-editor__save" type="button" onClick={() => setExpandedVideoId(null)}><Check size={14} /> Salvar</button>
+                        </div>
                       </div>
                     )}
                   </section>
@@ -748,22 +748,18 @@ export function ProfessionalExercisesPage() {
                     <button
                       className="pro-exercise-editor__video-trigger"
                       type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() => setExpandedVideoId((current) => current === video.id ? null : video.id)}
+                      aria-expanded={isMobileViewport ? undefined : isExpanded}
+                      onClick={() => openVideoEditor({ source: 'create', videoId: video.id, createIndex: index })}
                     >
                       <span className="pro-exercise-editor__video-index">{String(index + 1).padStart(2, '0')}</span>
                       <span className="pro-exercise-editor__video-title">
                         <strong>{video.title.trim() || 'Vídeo ' + (index + 1)}</strong>
                         <small>{video.url ? 'Link adicionado' : 'Toque para adicionar os detalhes do vídeo'}</small>
                       </span>
-                      <ChevronDown className={isExpanded ? 'is-open' : ''} size={18} />
+                      {isMobileViewport ? <ChevronRight size={19} /> : <ChevronDown className={isExpanded ? 'is-open' : ''} size={18} />}
                     </button>
-                    {isExpanded && (
+                    {isExpanded && !isMobileViewport && (
                       <div className="pro-exercise-editor__video-fields">
-                        <div className="pro-exercise-editor__video-header">
-                          <span>Informações do vídeo {index + 1}</span>
-                          <button className="pro-exercise-editor__remove" type="button" onClick={() => removeCreateVideo(index)}><Trash2 size={13} /> Remover</button>
-                        </div>
                         <label>Título do vídeo *
                           <input value={video.title} onChange={(event) => updateCreateVideo(index, 'title', event.target.value)} placeholder="Ex.: Preparação inicial" required />
                         </label>
@@ -773,6 +769,10 @@ export function ProfessionalExercisesPage() {
                         <label>Descrição do vídeo
                           <textarea value={video.description ?? ''} onChange={(event) => updateCreateVideo(index, 'description', event.target.value)} placeholder="Descreva o conteúdo deste vídeo." />
                         </label>
+                        <div className="pro-exercise-editor__video-actions">
+                          <button className="pro-exercise-editor__remove" type="button" onClick={() => removeCreateVideo(index)}><Trash2 size={14} /> Remover</button>
+                          <button className="pro-exercise-editor__save" type="button" onClick={() => setExpandedVideoId(null)}><Check size={14} /> Salvar</button>
+                        </div>
                       </div>
                     )}
                   </section>
