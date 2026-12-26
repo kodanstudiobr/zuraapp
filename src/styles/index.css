@@ -4891,3 +4891,44 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Desktop professional dashboard: remove the welcome promo card and its CTA. */
+@media (min-width: 761px) {
+  .pro-welcome {
+    display: none !important;
+  }
+}
+
+/* Align the cover upload affordance to the left edge of its field. */
+.pro-exercise-cover-upload__control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.pro-exercise-cover-upload__button {
+  grid-column: auto;
+  justify-self: flex-start;
+  flex: 0 0 auto;
+}
+.pro-exercise-cover-upload__filename {
+  grid-column: auto;
+  justify-self: flex-start;
+  min-width: 0;
+  margin-left: 0;
+}
+@media (max-width: 560px) {
+  .pro-exercise-cover-upload__control { justify-content: flex-start; }
+  .pro-exercise-cover-upload__button { justify-self: flex-start; }
+}
+
+/* Give the expanded lesson fields enough top breathing room on desktop. */
+@media (min-width: 761px) {
+  .pro-exercise-editor__video-fields {
+    padding-top: 16px;
+    overflow: visible;
+  }
+  .pro-exercise-editor__video-fields > label:first-child {
+    margin-top: 2px;
+  }
+}
+
