@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 're
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import {
-  Activity, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
+  Activity, Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ChevronRight, ChevronDown, BookOpen, CalendarDays,
   Check, CheckCircle2, Download, FileText, Filter,
   Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
   FolderOpen, FileCheck2, CircleAlert, Trash2, Upload
@@ -81,21 +81,21 @@ export function ProfessionalDashboardPage() {
   const stats = [
     { label: 'Usuários cadastrados', value: '24', note: '+3 neste mês', icon: Users },
     { label: 'Usuários ativos', value: '19', note: '79% da carteira', icon: Activity },
-    { label: 'Exercícios disponíveis', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: Activity },
+    { label: 'Exercícios disponíveis', value: String(exerciseCourses.length), note: 'Biblioteca Zura', icon: Dumbbell },
     { label: 'Materiais disponíveis', value: String(demoMaterials.length), note: 'Conteúdos de apoio', icon: BookOpen },
     { label: 'Documentos recebidos', value: String(demoDocuments.length), note: '2 não lidos', icon: FileText },
   ]
   const shortcuts = [
     { title: 'Cadastrar novo usuário', text: 'Adicione um novo usuário à sua carteira.', to: '/profissional/pacientes', icon: Plus },
     { title: 'Consultar usuários', text: 'Pesquise e acompanhe seus usuários.', to: '/profissional/pacientes', icon: Users },
-    { title: 'Explorar exercícios', text: 'Consulte a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Activity },
+    { title: 'Explorar exercícios', text: 'Consulte a biblioteca de exercícios.', to: '/profissional/exercicios', icon: Dumbbell },
     { title: 'Materiais de apoio', text: 'Acesse guias e conteúdos do Zura.', to: '/profissional/materiais', icon: BookOpen },
     { title: 'Meus documentos', text: 'Confira comunicados e arquivos recebidos.', to: '/profissional/documentos', icon: FolderOpen },
   ]
   const recent = [
     { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
     { title: 'Novo material na biblioteca', detail: 'Guia de orientações para famílias', time: 'Ontem', icon: BookOpen, to: '/profissional/materiais' },
-    { title: 'Exercícios atualizados', detail: 'Novos conteúdos na biblioteca de exercícios', time: 'Há 3 dias', icon: Activity, to: '/profissional/exercicios' },
+    { title: 'Exercícios atualizados', detail: 'Novos conteúdos na biblioteca de exercícios', time: 'Há 3 dias', icon: Dumbbell, to: '/profissional/exercicios' },
     { title: 'Novo usuário cadastrado', detail: 'Ana Clara Oliveira', time: '12 dez', icon: UserRound, to: '/profissional/pacientes' },
   ]
   return (
