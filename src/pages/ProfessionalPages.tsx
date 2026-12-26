@@ -146,7 +146,6 @@ export function ProfessionalDashboardPage() {
   const shortcuts = [
     { title: 'Cadastrar Usuário', to: '/profissional/pacientes', icon: UserRound },
     { title: 'Cadastrar Exercício', to: '/profissional/exercicios', icon: Dumbbell },
-    { title: 'Cadastrar Material', to: '/profissional/materiais', icon: BookOpen },
   ]
   const recent = [
     { title: 'Novo documento disponibilizado', detail: 'Comunicado — atualização da plataforma', time: 'Hoje', icon: FileText, to: '/profissional/documentos' },
@@ -191,19 +190,6 @@ export function ProfessionalDashboardPage() {
       </section>
 
             <section className={'pro-dashboard-analytics ' + (analyticsView === 'content' ? 'is-content-view' : 'is-users-view')} aria-label="Análises do painel">
-        <div className="pro-dashboard-mobile-chart-toggle">
-          <span>Visualizar</span>
-          <button
-            className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
-            type="button"
-            aria-pressed={analyticsView === 'content'}
-            onClick={() => setAnalyticsView((current) => current === 'users' ? 'content' : 'users')}
-          >
-            {analyticsView === 'users' ? 'Conteúdos' : 'Usuários'}
-            <ArrowUpRight size={13} />
-          </button>
-        </div>
-
         <article className="pro-dashboard-panel pro-dashboard-panel--bars">
           <header className="pro-dashboard-panel__header">
             <div>
@@ -211,6 +197,15 @@ export function ProfessionalDashboardPage() {
               <h2>Visão geral</h2>
               <p>Indicadores de usuários da sua carteira.</p>
             </div>
+            <button
+              className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
+              type="button"
+              aria-pressed={analyticsView === 'content'}
+              onClick={() => setAnalyticsView((current) => current === 'users' ? 'content' : 'users')}
+            >
+              {analyticsView === 'users' ? 'Conteúdo' : 'Usuários'}
+              <ArrowUpRight size={13} />
+            </button>
           </header>
           <div className="pro-dashboard-chart">
             <ResponsiveContainer width="100%" height="100%">
@@ -252,7 +247,15 @@ export function ProfessionalDashboardPage() {
               <h2>Conteúdos cadastrados</h2>
               <p>Distribuição por tipo de conteúdo.</p>
             </div>
-            <span className="pro-dashboard-panel__header-icon"><BookOpen size={17} /></span>
+            <button
+              className="pro-dashboard-tabs pro-dashboard-tabs__toggle"
+              type="button"
+              aria-pressed={analyticsView === 'users'}
+              onClick={() => setAnalyticsView((current) => current === 'content' ? 'users' : 'content')}
+            >
+              Usuários
+              <ArrowUpRight size={13} />
+            </button>
           </header>
           <div className="pro-dashboard-donut-wrap">
             <ResponsiveContainer width="100%" height="100%">
@@ -295,24 +298,23 @@ export function ProfessionalDashboardPage() {
         </article>
       </section>
 
-      <section className="pro-dashboard-bottom">
-        <article className="pro-dashboard-panel pro-dashboard-panel--shortcuts">
-          <header className="pro-dashboard-panel__header">
-            <div><span className="pro-dashboard-eyebrow">ATALHOS</span><h2>O que você precisa hoje?</h2></div>
-            <span className="pro-dashboard-panel__header-icon"><ArrowUpRight size={17} /></span>
-          </header>
-          <div className="pro-shortcuts">
-            {shortcuts.map((item) => {
-              const Icon = item.icon
-              return <Link to={item.to} className="pro-shortcut" key={item.title}>
-                <span className="pro-shortcut__icon"><Icon size={19} strokeWidth={1.9} /></span>
-                <strong>{item.title}</strong>
-                <ArrowRight size={16} />
-              </Link>
-            })}
-          </div>
-        </article>
+      <section className="pro-dashboard-shortcuts-section" aria-label="Atalhos">
+        <header className="pro-dashboard-shortcuts-heading">
+          <h2>O que você precisa hoje?</h2>
+        </header>
+        <div className="pro-shortcuts">
+          {shortcuts.slice(0, 2).map((item) => {
+            const Icon = item.icon
+            return <Link to={item.to} className="pro-shortcut" key={item.title}>
+              <span className="pro-shortcut__icon"><Icon size={22} strokeWidth={1.9} /></span>
+              <strong>{item.title}</strong>
+              <ArrowRight size={18} />
+            </Link>
+          })}
+        </div>
+      </section>
 
+      <section className="pro-dashboard-activity-section">
         <article className="pro-dashboard-panel pro-dashboard-panel--updates">
           <header className="pro-dashboard-panel__header">
             <div><span className="pro-dashboard-eyebrow">ATIVIDADE</span><h2>Atualizações recentes</h2></div>
