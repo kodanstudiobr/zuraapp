@@ -7137,19 +7137,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   object-position: center 44%;
   image-rendering: auto;
 }
-.login-page__desktop-logo {
-  position: absolute;
-  z-index: 4;
-  top: clamp(36px, 5vh, 64px);
-  left: clamp(30px, 5vw, 68px);
-  display: block;
-  width: auto;
-  height: 72px;
-  max-width: 220px;
-  object-fit: contain;
-  object-position: left center;
-  filter: drop-shadow(0 3px 14px rgb(0 0 0 / 28%));
-}
 .login-card__brand img {
   height: 62px;
   max-width: 220px;
@@ -7173,8 +7160,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     object-position: center 44%;
   }
   .login-page__mobile-logo {
-    height: 60px;
-    max-width: 185px;
+    height: 78px;
+    max-width: 235px;
   }
   .login-card__brand img {
     height: 55px;
@@ -7182,10 +7169,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 @media (max-width: 380px) {
-  .login-page__mobile-logo { height: 54px; max-width: 170px; }
+  .login-page__mobile-logo { height: 68px; max-width: 205px; }
   .login-card__brand img { height: 50px; }
 }
 @media (max-height: 680px) and (max-width: 760px) {
-  .login-page__mobile-logo { height: 48px; }
+  .login-page__mobile-logo { height: 58px; }
 }
 
