@@ -7056,6 +7056,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
     transform: scale(1.015);
     pointer-events: none;
   }
+  .login-page.is-login .login-page__visual { display: none !important; }
   .login-page.is-login .login-page__desktop {
     position: fixed;
     z-index: 4;
