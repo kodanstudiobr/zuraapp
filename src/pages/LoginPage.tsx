@@ -7,22 +7,79 @@ type FieldErrors = { email?: string; password?: string }
 
 const loginSlides = [
   { src: '/images/imagem02.jpg', alt: 'Pessoas reunidas em um momento de conexão e alegria' },
-  { src: '/images/imagem03.jpg', alt: 'Comunidade Zura compartilhando experiências' },
-  { src: '/images/imagem01.jpg', alt: 'Pessoas sorrindo e celebrando juntas' },
+  { src: '/images/imagem03.png', alt: 'Comunidade Zura compartilhando experiências' },
+  { src: '/images/imagem01.png', alt: 'Pessoas sorrindo e celebrando juntas' },
 ]
+
+const LOGIN_SLIDE_DURATION = 5200
 
 export function LoginPage() {
   const navigate = useNavigate()
   const [activeSlide, setActiveSlide] = useState(0)
+  const [slideProgress, setSlideProgress] = useState(0)
+  const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({})
   const [showLogin, setShowLogin] = useState(false)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const interval = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % loginSlides.length)
-    }, 5200)
-    return () => window.clearInterval(interval)
+    let mounted = true
+    const preloadedImages: HTMLImageElement[] = []
+
+    loginSlides.forEach((slide, index) => {
+      const image = new Image()
+      image.decoding = 'async'
+      image.onload = () => {
+        if (mounted) setLoadedSlides((current) => ({ ...current, [index]: true }))
+      }
+      image.onerror = () => {
+        if (mounted) setLoadedSlides((current) => ({ ...current, [index]: true }))
+      }
+      image.src = slide.src
+      if (image.complete && image.naturalWidth > 0) {
+        setLoadedSlides((current) => ({ ...current, [index]: true }))
+      }
+      preloadedImages.push(image)
+    })
+
+    return () => {
+      mounted = false
+      preloadedImages.forEach((image) => {
+        image.onload = null
+        image.onerror = null
+      })
+    }
   }, [])
+
+  useEffect(() => {
+    if (showLogin || !loadedSlides[activeSlide]) {
+      setSlideProgress(0)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSlideProgress(0)
+      return
+    }
+
+    let frame = 0
+    const startedAt = window.performance.now()
+    const updateProgress = (now: number) => {
+      const progress = Math.min(((now - startedAt) / LOGIN_SLIDE_DURATION) * 100, 100)
+      setSlideProgress(progress)
+      if (progress >= 100) {
+        setSlideProgress(0)
+        setActiveSlide((current) => (current + 1) % loginSlides.length)
+        return
+      }
+      frame = window.requestAnimationFrame(updateProgress)
+    }
+
+    frame = window.requestAnimationFrame(updateProgress)
+    return () => window.cancelAnimationFrame(frame)
+  }, [activeSlide, loadedSlides, showLogin])
+
+  const selectSlide = (index: number) => {
+    setActiveSlide(index)
+    setSlideProgress(0)
+  }
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -123,9 +180,9 @@ export function LoginPage() {
               className={index === activeSlide ? 'is-active' : ''}
               aria-label={`Mostrar imagem ${index + 1} de ${loginSlides.length}`}
               aria-pressed={index === activeSlide}
-              onClick={() => setActiveSlide(index)}
+              onClick={() => selectSlide(index)}
             >
-              <span />
+              <span style={{ width: index < activeSlide ? '100%' : index === activeSlide ? `${slideProgress}%` : '0%' }} />
             </button>
           ))}
         </div>
@@ -146,6 +203,7 @@ export function LoginPage() {
             alt={loginSlides[activeSlide].alt}
           />
           <div className="login-page__visual-shade" aria-hidden="true" />
+          <img className="login-page__desktop-logo" src="/images/logo-zura.png" alt="Zura" />
           <div className="login-page__story-indicators" aria-label="Selecionar imagem da apresentação">
             {loginSlides.map((slide, index) => (
               <button
@@ -154,9 +212,9 @@ export function LoginPage() {
                 className={index === activeSlide ? 'is-active' : ''}
                 aria-label={`Mostrar imagem ${index + 1} de ${loginSlides.length}`}
                 aria-pressed={index === activeSlide}
-                onClick={() => setActiveSlide(index)}
+                onClick={() => selectSlide(index)}
               >
-                <span />
+                <span style={{ width: index < activeSlide ? '100%' : index === activeSlide ? `${slideProgress}%` : '0%' }} />
               </button>
             ))}
           </div>
