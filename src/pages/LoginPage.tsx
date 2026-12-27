@@ -203,7 +203,6 @@ export function LoginPage() {
             alt={loginSlides[activeSlide].alt}
           />
           <div className="login-page__visual-shade" aria-hidden="true" />
-          <img className="login-page__desktop-logo" src="/images/logo-zura.png" alt="Zura" />
           <div className="login-page__story-indicators" aria-label="Selecionar imagem da apresentação">
             {loginSlides.map((slide, index) => (
               <button
