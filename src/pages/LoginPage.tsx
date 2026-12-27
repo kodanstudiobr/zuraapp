@@ -1,12 +1,28 @@
-import { useState, type FormEvent } from 'react'
-import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 type FieldErrors = { email?: string; password?: string }
 
+const loginSlides = [
+  { src: '/images/imagem02.jpg', alt: 'Pessoas reunidas em um momento de conexão e alegria' },
+  { src: '/images/imagem03.jpg', alt: 'Comunidade Zura compartilhando experiências' },
+  { src: '/images/imagem01.jpg', alt: 'Pessoas sorrindo e celebrando juntas' },
+]
+
 export function LoginPage() {
   const navigate = useNavigate()
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [showLogin, setShowLogin] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % loginSlides.length)
+    }, 5200)
+    return () => window.clearInterval(interval)
+  }, [])
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -90,26 +106,79 @@ export function LoginPage() {
   }
 
   return (
-    <main className="login-page">
-      <section className="login-page__visual" aria-label="Pessoa utilizando um celular">
+    <main className={`login-page${showLogin ? ' is-login' : ' is-intro'}`}>
+      <section className="login-page__mobile-intro" aria-label="Apresentação do Zura">
         <img
-          className="login-page__photo"
-          src="/images/login-person.webp"
-          alt="Pessoa sorrindo enquanto utiliza o celular"
+          key={loginSlides[activeSlide].src}
+          className="login-page__mobile-photo"
+          src={loginSlides[activeSlide].src}
+          alt={loginSlides[activeSlide].alt}
         />
-        <div className="login-page__visual-shade" aria-hidden="true" />
+        <div className="login-page__mobile-shade" aria-hidden="true" />
+        <div className="login-page__story-indicators" aria-label="Selecionar imagem da apresentação">
+          {loginSlides.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              className={index === activeSlide ? 'is-active' : ''}
+              aria-label={`Mostrar imagem ${index + 1} de ${loginSlides.length}`}
+              aria-pressed={index === activeSlide}
+              onClick={() => setActiveSlide(index)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+        <img className="login-page__mobile-logo" src="/images/logo-zura.png" alt="Zura" />
+        <div className="login-page__mobile-actions">
+          <button className="login-page__enter" type="button" onClick={() => setShowLogin(true)}>
+            Entrar <ArrowRight size={19} />
+          </button>
+        </div>
       </section>
 
-      <section className="login-card" aria-labelledby="login-title">
-        <div className="login-card__brand">
-          <img src="/images/logo-zura.png" alt="Zura" />
-        </div>
+      <div className="login-page__desktop">
+        <section className="login-page__visual" aria-label="Apresentação visual do Zura">
+          <img
+            key={loginSlides[activeSlide].src}
+            className="login-page__photo"
+            src={loginSlides[activeSlide].src}
+            alt={loginSlides[activeSlide].alt}
+          />
+          <div className="login-page__visual-shade" aria-hidden="true" />
+          <div className="login-page__story-indicators" aria-label="Selecionar imagem da apresentação">
+            {loginSlides.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                className={index === activeSlide ? 'is-active' : ''}
+                aria-label={`Mostrar imagem ${index + 1} de ${loginSlides.length}`}
+                aria-pressed={index === activeSlide}
+                onClick={() => setActiveSlide(index)}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+          <div className="login-page__visual-caption">
+            <span>CONHECIMENTO ESPECIALIZADO</span>
+            <p>Conhecimento e cuidado, no seu alcance.</p>
+          </div>
+        </section>
 
-        <div className="login-card__heading">
-          <span className="section-kicker">ACESSO À PLATAFORMA</span>
-          <h1 id="login-title">Bem-vindo ao Zura</h1>
-          <p>Acesse sua conta para continuar.</p>
-        </div>
+        <section className="login-card" aria-labelledby="login-title">
+          <button className="login-card__back" type="button" onClick={() => setShowLogin(false)}>
+            <ArrowLeft size={17} /> Voltar à apresentação
+          </button>
+          <div className="login-card__brand">
+            <img src="/images/logo-zura.png" alt="Zura" />
+          </div>
+
+          <div className="login-card__heading">
+            <span className="section-kicker">SEU ESPAÇO ZURA</span>
+            <h1 id="login-title">Bem-vindo de volta</h1>
+            <p>Entre com seus dados para continuar sua jornada.</p>
+          </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
           <div className="login-form__field">
@@ -179,8 +248,9 @@ export function LoginPage() {
         <div className="login-card__footnote">
           <LockKeyhole size={14} />
           <span>Área de acesso do Zura</span>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
     </main>
   )
 }
