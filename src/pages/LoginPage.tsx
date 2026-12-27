@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase'
 type FieldErrors = { email?: string; password?: string }
 
 const loginSlides = [
-  { src: '/images/imagem02.jpg', alt: 'Pessoas reunidas em um momento de conexão e alegria' },
+  { src: '/images/imagem02.png', alt: 'Pessoas reunidas em um momento de conexão e alegria' },
   { src: '/images/imagem03.png', alt: 'Comunidade Zura compartilhando experiências' },
   { src: '/images/imagem01.png', alt: 'Pessoas sorrindo e celebrando juntas' },
 ]
