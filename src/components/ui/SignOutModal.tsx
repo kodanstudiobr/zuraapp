@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { LogOut, ShieldCheck, X } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 
 type SignOutModalProps = {
@@ -50,19 +49,14 @@ export function SignOutModal({ isOpen, onCancel, onSignedOut }: SignOutModalProp
       if (event.target === event.currentTarget && !isSubmitting) onCancel()
     }}>
       <section className="zura-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="zura-signout-title">
-        <button className="zura-confirm-modal__close" type="button" aria-label="Fechar" onClick={onCancel} disabled={isSubmitting}><X size={19} /></button>
-        <span className="zura-confirm-modal__icon"><LogOut size={23} /></span>
-        <span className="section-kicker">SESSÃO ZURA</span>
         <h2 id="zura-signout-title">Deseja realmente sair do Zura?</h2>
-        <p>Você precisará entrar novamente com seu e-mail e senha para acessar sua conta.</p>
         {error && <p className="zura-confirm-modal__error" role="alert">{error}</p>}
         <div className="zura-confirm-modal__actions">
-          <button className="pro-secondary-button" type="button" onClick={onCancel} disabled={isSubmitting}>Continuar conectado</button>
           <button className="pro-primary-button zura-confirm-modal__danger" type="button" onClick={() => void handleSignOut()} disabled={isSubmitting}>
-            <LogOut size={15} /> {isSubmitting ? 'Saindo...' : 'Sair do aplicativo'}
+            {isSubmitting ? 'Saindo...' : 'Sair'}
           </button>
+          <button className="pro-secondary-button" type="button" onClick={onCancel} disabled={isSubmitting}>Continuar</button>
         </div>
-        <div className="zura-confirm-modal__secure"><ShieldCheck size={14} /> Sua sessão será encerrada com segurança.</div>
       </section>
     </div>,
     document.body,
