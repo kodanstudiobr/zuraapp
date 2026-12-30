@@ -7947,3 +7947,123 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   84% { transform: rotate(5deg); }
 }
 
+/* Final modal and account-sheet alignment refinements. */
+@media (max-width: 560px) {
+  .mobile-account-sheet__header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 42px !important;
+    grid-template-rows: 38px auto !important;
+    align-items: center !important;
+    gap: 7px 12px !important;
+    min-height: 112px !important;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+  }
+  .mobile-account-sheet__close {
+    position: static !important;
+    display: grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    justify-content: center !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #383838 !important;
+    border-radius: 50% !important;
+    background: #202020 !important;
+    line-height: 0 !important;
+  }
+  .mobile-account-sheet__close svg {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 21px !important;
+    height: 21px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .mobile-account-sheet__identity {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+  }
+  .mobile-account-sheet__bell {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+  }
+}
+
+/* The professional material preview must be a true centered modal over every layer. */
+@media (max-width: 760px) {
+  .pro-modal-backdrop.pro-material-preview-backdrop {
+    position: fixed !important;
+    z-index: 2147483646 !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    align-items: center !important;
+    justify-items: center !important;
+    align-content: center !important;
+    width: 100vw !important;
+    min-height: 100dvh !important;
+    padding: 18px !important;
+    background: rgb(0 0 0 / 82%) !important;
+    -webkit-backdrop-filter: blur(9px) !important;
+    backdrop-filter: blur(9px) !important;
+  }
+  .pro-modal-backdrop.pro-material-preview-backdrop > .pro-modal {
+    position: relative !important;
+    inset: auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+    width: min(520px, calc(100vw - 36px)) !important;
+    max-width: 520px !important;
+    max-height: min(86dvh, 720px) !important;
+    margin: auto !important;
+    overflow-y: auto !important;
+    border: 1px solid #393939 !important;
+    border-radius: 19px !important;
+    padding: 19px !important;
+    background: #111 !important;
+    animation: zura-modal-scale-in .34s cubic-bezier(.2,.78,.2,1) both !important;
+  }
+}
+
+/* Document-type picker intentionally reuses the users' "Todos os status" dropdown. */
+.pro-document-type-menu {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.pro-document-type-menu .pro-filter-menu__trigger {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 46px;
+  justify-content: space-between;
+  border-radius: 11px;
+}
+.pro-document-type-menu .pro-filter-menu__trigger > span {
+  max-width: none;
+  min-width: 0;
+  flex: 1;
+}
+.pro-document-type-menu .pro-filter-menu__dropdown {
+  left: 0;
+  right: 0;
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .pro-document-type-menu .pro-filter-menu__trigger { width: 100%; max-width: none; }
+  .pro-document-type-menu .pro-filter-menu__dropdown { width: 100%; }
+}
+
