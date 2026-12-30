@@ -8797,3 +8797,69 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Restore the reliable segmented-button behavior: the selected button owns its black fill. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border: 1px solid var(--zura-dashboard-border) !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    background-image: none !important;
+    background-position: initial !important;
+    background-size: auto !important;
+    background-origin: padding-box !important;
+    overflow: hidden !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__indicator {
+    display: none !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    background-color: #fff !important;
+    box-shadow: none !important;
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color .18s ease, color .18s ease !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active {
+    background: #000 !important;
+    background-color: #000 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+    transition-duration: .01ms !important;
+  }
+}
+
