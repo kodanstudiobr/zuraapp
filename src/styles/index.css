@@ -7241,3 +7241,62 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   line-height: 1.5;
 }
 
+/* Shared account bottom sheet: match the user's action sheet surface and gesture. */
+@media (max-width: 560px) {
+  .mobile-account-layer {
+    align-items: flex-end;
+    background: rgb(0 0 0 / 72%);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+  .mobile-account-sheet {
+    min-height: 0;
+    max-height: min(78dvh, 560px);
+    padding: 12px 20px max(22px, env(safe-area-inset-bottom));
+    border: 1px solid #383838;
+    border-bottom: 0;
+    border-radius: 23px 23px 0 0;
+    background: #131313;
+    box-shadow: 0 -18px 60px rgb(0 0 0 / 40%);
+    touch-action: pan-y;
+  }
+  .mobile-account-sheet__handle {
+    display: block !important;
+    width: 38px;
+    height: 4px;
+    flex: 0 0 auto;
+    margin: 0 auto 19px;
+    border: 0;
+    border-radius: 99px;
+    background: #555;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mobile-account-sheet.is-dragging .mobile-account-sheet__handle {
+    cursor: grabbing;
+  }
+  .mobile-account-sheet__header {
+    min-height: 78px;
+    margin-top: 0;
+    padding: 0 0 14px;
+    touch-action: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+  .mobile-account-sheet__cards {
+    gap: 9px;
+    padding-top: 16px;
+  }
+  .mobile-account-card {
+    min-height: 64px;
+    border-color: #303030;
+    background: #202020;
+  }
+  .mobile-account-card--logout {
+    min-height: 58px;
+    background: #202020;
+  }
+}
+
