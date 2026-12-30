@@ -8544,3 +8544,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Align the account-sheet close button with the left edge of the profile avatar. */
+@media (max-width: 560px) {
+  .mobile-account-sheet__close {
+    justify-self: start !important;
+    margin-left: 0 !important;
+    transform: none !important;
+  }
+}
+
