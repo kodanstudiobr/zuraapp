@@ -3,7 +3,26 @@ import { exerciseCourses as defaultExerciseCourses, type ExerciseCourse } from '
 import { supabase } from './supabase'
 
 const STORAGE_KEY = 'zura:exercise-library:v1'
+const DELETED_SLUGS_KEY = 'zura:exercise-library:deleted:v1'
 const UPDATE_EVENT = 'zura:exercise-library-updated'
+
+function readDeletedExerciseSlugs(): string[] {
+  try {
+    const stored = window.localStorage.getItem(DELETED_SLUGS_KEY)
+    const parsed: unknown = stored ? JSON.parse(stored) : []
+    return Array.isArray(parsed) ? parsed.filter((slug): slug is string => typeof slug === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function writeDeletedExerciseSlugs(slugs: string[]) {
+  try {
+    window.localStorage.setItem(DELETED_SLUGS_KEY, JSON.stringify(slugs))
+  } catch {
+    // The remote table remains the source of truth when browser storage is unavailable.
+  }
+}
 
 function readExerciseLibrary(): ExerciseCourse[] {
   try {
@@ -25,11 +44,16 @@ function writeExerciseCache(courses: ExerciseCourse[]) {
 }
 
 function mergeExerciseLibrary(remoteCourses: ExerciseCourse[]) {
+  const deletedSlugs = new Set(readDeletedExerciseSlugs())
   const merged = new Map<string, ExerciseCourse>()
-  defaultExerciseCourses.forEach((course) => merged.set(course.slug, course))
-  readExerciseLibrary().forEach((course) => merged.set(course.slug, course))
+  defaultExerciseCourses.forEach((course) => {
+    if (!deletedSlugs.has(course.slug)) merged.set(course.slug, course)
+  })
+  readExerciseLibrary().forEach((course) => {
+    if (!deletedSlugs.has(course.slug)) merged.set(course.slug, course)
+  })
   remoteCourses.forEach((course) => {
-    if (course && typeof course.slug === 'string') merged.set(course.slug, course)
+    if (course && typeof course.slug === 'string' && !deletedSlugs.has(course.slug)) merged.set(course.slug, course)
   })
   return Array.from(merged.values())
 }
@@ -102,6 +126,37 @@ export async function saveExerciseLibrary(courses: ExerciseCourse[]) {
     throw new Error('Não foi possível publicar a biblioteca: ' + error.message)
   }
 
+  const deletedSlugs = new Set(readDeletedExerciseSlugs())
+  courses.forEach((course) => deletedSlugs.delete(course.slug))
+  writeDeletedExerciseSlugs(Array.from(deletedSlugs))
   writeExerciseCache(courses)
+  window.dispatchEvent(new Event(UPDATE_EVENT))
+}
+
+export async function deleteExerciseFromLibrary(slug: string) {
+  if (!supabase) {
+    throw new Error('O serviço Supabase não está configurado. Não foi possível excluir o exercício.')
+  }
+
+  const { data: userData, error: userError } = await supabase.auth.getUser()
+  if (userError || !userData.user) {
+    throw new Error('Sua sessão expirou. Entre novamente para excluir o exercício.')
+  }
+
+  const { error } = await supabase
+    .from('exercise_library')
+    .delete()
+    .eq('slug', slug)
+
+  if (error) {
+    throw new Error('Não foi possível excluir o exercício: ' + error.message)
+  }
+
+  const deletedSlugs = new Set(readDeletedExerciseSlugs())
+  deletedSlugs.add(slug)
+  writeDeletedExerciseSlugs(Array.from(deletedSlugs))
+
+  const updated = readExerciseLibrary().filter((course) => course.slug !== slug)
+  writeExerciseCache(updated)
   window.dispatchEvent(new Event(UPDATE_EVENT))
 }
