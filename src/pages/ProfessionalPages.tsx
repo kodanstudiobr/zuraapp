@@ -1214,13 +1214,50 @@ export function ProfessionalMaterialsPage() {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<(typeof demoMaterials)[number] | null>(null)
   const filtered = demoMaterials.filter((item) => !query || (item.title + ' ' + item.description).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')))
-  const makeContent = (item: (typeof demoMaterials)[number]) => 'ZURA — MATERIAL DE APOIO\n\n' + item.title + '\n\n' + item.description + '\n\nMaterial demonstrativo para apresentação da biblioteca profissional.\n'
+  const makeContent = (item: (typeof demoMaterials)[number]) => 'ZURA — MATERIAL DE APOIO\\n\\n' + item.title + '\\n\\n' + item.description + '\\n\\nMaterial demonstrativo para apresentação da biblioteca profissional.\\n'
+
+  useEffect(() => {
+    if (!selected) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelected(null)
+    }
+    const previousOverflow = document.body.style.overflow
+    document.addEventListener('keydown', closeOnEscape)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [selected])
+
   return <main className="pro-page">
     <PageHeading title="Materiais de Apoio" description="Acesse conteúdos e materiais disponibilizados pelo Zura para apoiar sua prática profissional." />
     <section className="pro-toolbar"><label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar material..." /></label></section>
     <div className="pro-result-count">{filtered.length} material(is) encontrado(s)</div>
     <section className="pro-material-grid">{filtered.map((item, index) => <article className="pro-material-card" key={item.id}><div className={'pro-material-card__art tone-' + (index % 3)} role="img" aria-label={item.title}><span>ZURA · MATERIAL DE APOIO</span><strong>{item.title}</strong><small>GUIA DIGITAL · PDF</small></div><div className="pro-material-card__body"><div className="pro-card-actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(item)}><Eye size={15} /> Visualizar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(item.title, makeContent(item))}><Download size={15} /> Baixar</button></div></div></article>)}</section>
-    {selected && <div className="pro-modal-backdrop pro-material-preview-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-material-title"><header className="pro-modal__header"><div><span className="section-kicker">MATERIAL DE APOIO · EXEMPLO</span><h2 id="pro-material-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Prévia demonstrativa · PDF real será conectado posteriormente</span></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, makeContent(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
+    {selected && createPortal((
+      <div className="pdf-modal-backdrop" role="presentation" onMouseDown={(event) => {
+        if (event.target === event.currentTarget) setSelected(null)
+      }}>
+        <section className="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+          <header className="pdf-modal__header">
+            <div>
+              <span className="section-kicker">MATERIAL DE APOIO</span>
+              <h2 id="pdf-modal-title">{selected.title}</h2>
+            </div>
+            <button className="pdf-modal__close" type="button" aria-label="Fechar material" onClick={() => setSelected(null)}><X size={20} /></button>
+          </header>
+          <div className="pdf-modal__viewer">
+            <div className="pdf-modal__placeholder">
+              <span className="pdf-modal__file">PDF</span>
+              <strong>{selected.title}</strong>
+              <p>{selected.description}</p>
+              <p>Prévia demonstrativa · O arquivo PDF real será conectado posteriormente.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    ), document.body)}
   </main>
 }
 
