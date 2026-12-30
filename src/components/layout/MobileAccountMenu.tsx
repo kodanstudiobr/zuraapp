@@ -15,6 +15,7 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
   const [userEmail, setUserEmail] = useState('')
   const navigate = useNavigate()
   const pointerStart = useRef<{ y: number; time: number; pointerId: number } | null>(null)
+  const closeTimer = useRef<number | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
   const dragOffsetRef = useRef(0)
   const [isClosing, setIsClosing] = useState(false)
@@ -40,10 +41,24 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
     return () => { active = false }
   }, [role])
 
+  function closeSheet() {
+    if (!isOpen || isClosing) return
+    setIsClosing(true)
+    closeTimer.current = window.setTimeout(() => {
+      setIsOpen(false)
+      setIsClosing(false)
+      setIsDragging(false)
+      pointerStart.current = null
+      dragOffsetRef.current = 0
+      setDragOffset(0)
+      closeTimer.current = null
+    }, 260)
+  }
+
   useEffect(() => {
     if (!isOpen) return
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false)
+      if (event.key === 'Escape') closeSheet()
     }
     const previousOverflow = document.body.style.overflow
     document.addEventListener('keydown', closeOnEscape)
@@ -52,17 +67,11 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
       document.removeEventListener('keydown', closeOnEscape)
       document.body.style.overflow = previousOverflow
     }
-  }, [isOpen])
+  }, [isOpen, isClosing])
 
-  const closeSheet = () => {
-    setIsClosing(true)
-    window.setTimeout(() => {
-      setIsOpen(false)
-      setIsClosing(false)
-      dragOffsetRef.current = 0
-      setDragOffset(0)
-    }, 260)
-  }
+  useEffect(() => () => {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
+  }, [])
 
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     if ((event.target as HTMLElement).closest('button')) return
@@ -104,6 +113,8 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
     setDragOffset(0)
     setIsDragging(false)
     setIsClosing(false)
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
+    closeTimer.current = null
     setIsOpen(false)
     navigate(path)
   }
@@ -113,15 +124,15 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
 
   return (
     <>
-      <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { setIsClosing(false); setIsOpen(true) }}>
+      <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { if (closeTimer.current !== null) window.clearTimeout(closeTimer.current); closeTimer.current = null; setIsClosing(false); setIsOpen(true) }}>
         <img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" />
       </button>
 
       <SignOutModal isOpen={logoutOpen} onCancel={() => setLogoutOpen(false)} onSignedOut={() => navigate('/', { replace: true })} />
 
       {isOpen && createPortal(
-        <div className="mobile-account-layer" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setIsOpen(false)
+        <div className={`mobile-account-layer${isClosing ? ' is-closing' : ''}`} onMouseDown={(event) => {
+          if (event.target === event.currentTarget) closeSheet()
         }}>
           <section className={`mobile-account-sheet${isClosing ? ' is-closing' : ''}${isDragging ? ' is-dragging' : ''}`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: `translateY(${dragOffset}px)` }}>
             <div
