@@ -8553,3 +8553,65 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Final requested MobileAccountMenu close alignment: top-right, inset with the profile bell. */
+@media (max-width: 560px) {
+  .mobile-account-sheet__close {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: start !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* Move the existing black selector pill with its left edge; keep label colors unchanged. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__indicator {
+    left: 4px !important;
+    right: auto !important;
+    width: calc(50% - 6px) !important;
+    transform: none !important;
+    transition: left 560ms cubic-bezier(.22, .72, .2, 1) !important;
+    background: #050505 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle.is-content-view .pro-dashboard-tabs__indicator {
+    left: calc(50% + 1px) !important;
+    transform: none !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus {
+    background: transparent !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    background: transparent !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:not(.is-active) {
+    color: #151515 !important;
+    -webkit-text-fill-color: #151515 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__indicator {
+    transition-duration: .01ms !important;
+  }
+}
+
