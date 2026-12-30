@@ -8067,3 +8067,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .pro-document-type-menu .pro-filter-menu__dropdown { width: 100%; }
 }
 
+/* Account sheet close: fade the dim/blur layer away with the same X/outside gesture. */
+@media (max-width: 560px) {
+  .mobile-account-layer {
+    transition:
+      background-color 260ms ease,
+      backdrop-filter 260ms ease,
+      -webkit-backdrop-filter 260ms ease;
+  }
+  .mobile-account-layer.is-closing {
+    animation: none !important;
+    background: transparent !important;
+    -webkit-backdrop-filter: blur(0) !important;
+    backdrop-filter: blur(0) !important;
+  }
+  .mobile-account-sheet.is-closing {
+    animation: zura-sheet-dismiss 260ms cubic-bezier(.4, 0, .8, .3) both !important;
+  }
+}
+
