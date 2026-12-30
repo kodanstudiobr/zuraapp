@@ -1243,7 +1243,7 @@ export function ProfessionalDocumentsPage() {
     setItems((current) => current.map((item) => item.id === id ? { ...item, unread: false } : item))
     setSelected((current) => current?.id === id ? { ...current, unread: false } : current)
   }
-  const contentFor = (item: (typeof demoDocuments)[number]) => 'ZURA — DOCUMENTO ADMINISTRATIVO\\n\\n' + item.title + '\\n\\n' + item.description + '\\n\\nDestinatários: ' + item.audience + '\\nData de envio: ' + item.date + '\\n'
+  const contentFor = (item: (typeof demoDocuments)[number]) => 'ZURA — DOCUMENTO ADMINISTRATIVO\n\n' + item.title + '\n\n' + item.description + '\n\nDestinatários: ' + item.audience + '\nData de envio: ' + item.date + '\n'
 
   const handleSendDocument = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -1258,7 +1258,7 @@ export function ProfessionalDocumentsPage() {
       return
     }
 
-    const title = documentTitle.trim() || selectedFile.name.replace(/\\.[^.]+$/, '')
+    const title = documentTitle.trim() || selectedFile.name.replace(/\.[^.]+$/, '')
     const created = {
       id: Date.now(),
       title,
