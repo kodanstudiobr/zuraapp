@@ -7430,3 +7430,520 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* 2026 polish pass: consistent sheets, transitions, document composer and dashboard controls. */
+
+/* Account sheet header: close control on its own row, above user identity. */
+@media (max-width: 560px) {
+  .mobile-account-sheet {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+  .mobile-account-sheet__header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 42px !important;
+    grid-template-rows: 38px auto !important;
+    align-items: center;
+    gap: 10px 12px !important;
+    min-height: 112px !important;
+    padding: 0 0 16px !important;
+  }
+  .mobile-account-sheet__close {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    border: 1px solid #383838 !important;
+    border-radius: 50% !important;
+    background: #202020 !important;
+  }
+  .mobile-account-sheet__identity {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+  }
+  .mobile-account-sheet__bell {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+  }
+}
+
+/* Bottom-sheet menus always reach both screen edges, without side borders. */
+@media (max-width: 760px) {
+  .pro-action-sheet-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    padding: 0 !important;
+    align-items: flex-end !important;
+    overflow: hidden;
+    animation: zura-sheet-backdrop-in .28s ease both;
+  }
+  .pro-action-sheet {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 25px 25px 0 0 !important;
+    animation: zura-sheet-rise .38s cubic-bezier(.2,.78,.22,1) both !important;
+    will-change: transform, opacity;
+  }
+  .mobile-account-layer {
+    width: 100vw !important;
+    padding: 0 !important;
+    overflow: hidden;
+    animation: zura-sheet-backdrop-in .28s ease both;
+  }
+  .mobile-account-sheet {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+    animation: zura-sheet-rise .38s cubic-bezier(.2,.78,.22,1) both;
+    will-change: transform, opacity;
+  }
+  .mobile-account-sheet.is-dragging { animation: none !important; }
+  .mobile-account-sheet.is-closing {
+    animation: zura-sheet-dismiss .25s cubic-bezier(.4,0,.8,.3) both !important;
+    pointer-events: none;
+  }
+  .notifications-layer {
+    width: 100vw !important;
+    border: 0 !important;
+  }
+  .notifications-drawer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+}
+@keyframes zura-sheet-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes zura-sheet-rise {
+  from { transform: translate3d(0, 36px, 0); opacity: .82; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes zura-sheet-dismiss {
+  from { transform: translate3d(0, 0, 0); opacity: 1; }
+  to { transform: translate3d(0, 100%, 0); opacity: .7; }
+}
+
+/* Professional materials: the mobile preview is a centered dialog, not a sheet. */
+.pro-material-preview-backdrop {
+  animation: zura-modal-backdrop-in .24s ease both;
+}
+.pro-material-preview-backdrop .pro-modal {
+  animation: zura-modal-scale-in .34s cubic-bezier(.2,.78,.2,1) both;
+}
+@media (max-width: 760px) {
+  .pro-material-preview-backdrop {
+    display: grid !important;
+    place-items: center !important;
+    align-items: center !important;
+    padding: 18px !important;
+  }
+  .pro-material-preview-backdrop .pro-modal {
+    width: min(520px, 100%) !important;
+    max-width: 520px !important;
+    max-height: min(86dvh, 720px) !important;
+    margin: auto !important;
+    padding: 19px !important;
+    border: 1px solid #393939 !important;
+    border-radius: 19px !important;
+  }
+}
+
+/* Segmented chart control: softer capsule and slower black selection transition. */
+.pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+  padding: 4px !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+  transition: background-color .55s cubic-bezier(.2,.75,.25,1), border-color .55s ease, box-shadow .55s ease;
+}
+.pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+  border-radius: 999px !important;
+  transition:
+    background-color .58s cubic-bezier(.2,.75,.25,1),
+    color .48s ease,
+    box-shadow .58s cubic-bezier(.2,.75,.25,1),
+    transform .58s cubic-bezier(.2,.75,.25,1) !important;
+}
+.pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active {
+  border-radius: 999px !important;
+  transform: scale(.985);
+}
+
+/* Make active and inactive states easier to distinguish in the user directory. */
+.pro-patient-row__status .pro-status.is-active {
+  border-color: #16834f !important;
+  background: #103c29 !important;
+  color: #8df0b8 !important;
+  box-shadow: inset 0 0 0 1px rgb(45 190 113 / 10%);
+}
+.pro-patient-row__status .pro-status.is-muted {
+  border-color: #a53c45 !important;
+  background: #451b21 !important;
+  color: #ff9ca4 !important;
+  box-shadow: inset 0 0 0 1px rgb(225 67 82 / 10%);
+}
+
+/* A brief wave on each visit to the home greeting. */
+.mobile-greeting__copy h2 span,
+.pro-desktop-greeting h1 span {
+  display: inline-block;
+  transform-origin: 72% 82%;
+  animation: zura-wave-hand 1.55s ease-in-out 2 both;
+}
+@keyframes zura-wave-hand {
+  0%, 100% { transform: rotate(0deg); }
+  12%, 36%, 60% { transform: rotate(16deg); }
+  24%, 48%, 72% { transform: rotate(-9deg); }
+  84% { transform: rotate(5deg); }
+}
+
+/* Front-end document sending workspace. */
+.pro-document-composer,
+.pro-document-archive {
+  border: 1px solid var(--zura-color-border);
+  border-radius: 18px;
+  background: var(--zura-color-surface);
+  box-shadow: var(--zura-shadow);
+}
+.pro-document-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 24px 0 28px;
+  padding: 22px;
+}
+.pro-document-composer__header,
+.pro-document-archive__header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.pro-document-composer__icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 13px;
+  background: var(--zura-color-surface-raised);
+  color: var(--zura-color-text);
+}
+.pro-document-composer__header h2,
+.pro-document-archive__header h2 {
+  margin: 0 0 5px;
+  color: var(--zura-color-text);
+  font-size: 16px;
+  font-weight: 650;
+}
+.pro-document-composer__header p,
+.pro-document-archive__header p {
+  margin: 0;
+  color: var(--zura-color-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.pro-document-composer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.pro-document-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--zura-color-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+.pro-document-field > span { color: var(--zura-color-muted); }
+.pro-document-field input,
+.pro-document-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 11px;
+  outline: 0;
+  background: var(--zura-color-bg);
+  color: var(--zura-color-text);
+  font: inherit;
+  font-weight: 450;
+}
+.pro-document-field input:focus,
+.pro-document-field select:focus {
+  border-color: var(--zura-color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--zura-color-accent) 18%, transparent);
+}
+.pro-document-recipient { position: relative; }
+.pro-document-recipient .pro-search {
+  min-height: 46px;
+  border-radius: 11px;
+}
+.pro-document-recipient .pro-search input { min-height: 44px; }
+.pro-document-recipient__results {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 7px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 13px;
+  background: var(--zura-color-surface-raised);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 40%);
+}
+.pro-document-recipient__results button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 54px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--zura-color-text);
+  text-align: left;
+}
+.pro-document-recipient__results button:hover { background: var(--zura-color-hover); }
+.pro-document-recipient__results button > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.pro-document-recipient__results strong { font-size: 11px; }
+.pro-document-recipient__results small { color: var(--zura-color-muted); font-size: 10px; }
+.pro-document-recipient__results > p {
+  margin: 0;
+  padding: 14px;
+  color: var(--zura-color-muted);
+  font-size: 11px;
+}
+.pro-document-recipient__avatar {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--zura-color-surface);
+  color: var(--zura-color-text);
+  font-size: 10px;
+  font-weight: 700;
+}
+.pro-document-recipient__selected,
+.pro-document-composer__notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  color: var(--zura-color-accent);
+  font-size: 10px;
+}
+.pro-document-composer__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pro-document-upload {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 76px;
+  padding: 13px 15px;
+  border: 1px dashed var(--zura-color-border);
+  border-radius: 12px;
+  background: var(--zura-color-bg);
+  color: var(--zura-color-muted);
+  cursor: pointer;
+}
+.pro-document-upload > span:nth-of-type(1) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+.pro-document-upload strong {
+  overflow: hidden;
+  color: var(--zura-color-text);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pro-document-upload small { color: var(--zura-color-muted); font-size: 9px; }
+.pro-document-upload input { display: none; }
+.pro-document-upload__action {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid var(--zura-color-border);
+  border-radius: 9px;
+  background: var(--zura-color-surface-raised);
+  color: var(--zura-color-text);
+  font-size: 10px;
+  font-weight: 650;
+}
+.pro-document-composer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--zura-color-border);
+}
+.pro-document-composer__footer p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--zura-color-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.pro-document-composer__footer button { min-height: 44px; flex: 0 0 auto; }
+.pro-document-archive {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+.pro-document-archive__header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pro-document-preview-backdrop {
+  animation: zura-modal-backdrop-in .24s ease both;
+}
+.pro-document-preview-backdrop .pro-modal {
+  animation: zura-modal-scale-in .34s cubic-bezier(.2,.78,.2,1) both;
+}
+@media (max-width: 760px) {
+  .pro-document-composer {
+    gap: 18px;
+    margin: 18px 0 22px;
+    padding: 16px;
+  }
+  .pro-document-composer__row { grid-template-columns: 1fr; gap: 14px; }
+  .pro-document-upload { align-items: flex-start; flex-wrap: wrap; }
+  .pro-document-upload__action { margin-left: auto; }
+  .pro-document-composer__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .pro-document-composer__footer button { width: 100%; }
+  .pro-document-archive { gap: 13px; padding: 15px; }
+  .pro-document-archive__header { align-items: flex-start; }
+}
+
+/* Native-like transitions for page changes and modal entry. */
+@keyframes zura-route-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes zura-modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes zura-modal-scale-in {
+  from { opacity: 0; transform: translateY(13px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.app-main > .home-page,
+.app-main > .pro-page,
+.app-main > .course-page,
+.app-main > .documents-page,
+.app-main > .profile-page {
+  animation: zura-route-enter .34s cubic-bezier(.2,.72,.25,1) both;
+  will-change: opacity, transform;
+}
+.pro-modal-backdrop,
+.pdf-modal-backdrop,
+.documents-modal-backdrop {
+  animation: zura-modal-backdrop-in .24s ease both;
+}
+.pro-modal-backdrop .pro-modal,
+.pdf-modal-backdrop .pdf-modal,
+.documents-modal-backdrop .documents-modal {
+  animation: zura-modal-scale-in .34s cubic-bezier(.2,.78,.2,1) both;
+}
+.pro-action-sheet-backdrop .pro-action-sheet {
+  animation: zura-sheet-rise .38s cubic-bezier(.2,.78,.22,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-main > .home-page,
+  .app-main > .pro-page,
+  .app-main > .course-page,
+  .app-main > .documents-page,
+  .app-main > .profile-page,
+  .pro-modal-backdrop,
+  .pro-modal-backdrop .pro-modal,
+  .pdf-modal-backdrop,
+  .pdf-modal-backdrop .pdf-modal,
+  .documents-modal-backdrop,
+  .documents-modal-backdrop .documents-modal,
+  .pro-action-sheet-backdrop .pro-action-sheet,
+  .mobile-account-sheet,
+  .mobile-account-layer {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Smooth black selected pill in the overview selector, independent of current theme. */
+.pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+  border-radius: 999px !important;
+  padding: 4px !important;
+}
+.pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+  border-radius: 999px !important;
+  transition: background-color .58s cubic-bezier(.2,.75,.25,1), color .48s ease, box-shadow .58s ease, transform .58s ease !important;
+}
+
+/* Make recipient status badges clearly green and red in the user list. */
+.pro-patient-row__status .pro-status.is-active {
+  border-color: #16834f !important;
+  background: #103c29 !important;
+  color: #8df0b8 !important;
+}
+.pro-patient-row__status .pro-status.is-muted {
+  border-color: #a53c45 !important;
+  background: #451b21 !important;
+  color: #ff9ca4 !important;
+}
+
+/* Hand greeting animates again every time the home view is mounted. */
+.mobile-greeting__copy h2 span,
+.pro-desktop-greeting h1 span {
+  display: inline-block;
+  transform-origin: 72% 82%;
+  animation: zura-wave-hand 1.55s ease-in-out 2 both;
+}
+@keyframes zura-wave-hand {
+  0%, 100% { transform: rotate(0deg); }
+  12%, 36%, 60% { transform: rotate(16deg); }
+  24%, 48%, 72% { transform: rotate(-9deg); }
+  84% { transform: rotate(5deg); }
+}
+
