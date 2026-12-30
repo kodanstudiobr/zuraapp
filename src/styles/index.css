@@ -7300,3 +7300,133 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Mobile account sheet: restore the taller panel and keep controls in a clean grid. */
+@media (max-width: 560px) {
+  .mobile-account-sheet {
+    min-height: min(90dvh, 820px) !important;
+    max-height: 96dvh !important;
+    padding: 12px 20px max(22px, env(safe-area-inset-bottom)) !important;
+  }
+  .mobile-account-sheet__header {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 10px;
+    min-height: 76px !important;
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+  }
+  .mobile-account-sheet__close {
+    position: static !important;
+    grid-column: 1;
+    grid-row: 1;
+    place-self: center start;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #383838 !important;
+    border-radius: 50% !important;
+    background: #202020 !important;
+  }
+  .mobile-account-sheet__identity {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .mobile-account-sheet__user-copy {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .mobile-account-sheet__user-copy strong,
+  .mobile-account-sheet__email {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-account-sheet__bell {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end;
+  }
+  .mobile-account-sheet__cards {
+    gap: 10px !important;
+    padding-top: 20px !important;
+  }
+  .mobile-account-card {
+    min-height: 66px !important;
+  }
+}
+
+/* Center both professional delete confirmations on mobile (not bottom sheets). */
+@media (max-width: 760px) {
+  .pro-delete-backdrop {
+    display: grid !important;
+    place-items: center !important;
+    align-items: initial !important;
+    justify-content: center !important;
+    padding: 20px !important;
+  }
+  .pro-delete-backdrop .pro-delete-modal {
+    width: min(440px, 100%) !important;
+    max-width: 440px !important;
+    max-height: min(88dvh, 680px) !important;
+    margin: auto !important;
+    padding: 24px 20px !important;
+    border: 1px solid #393939;
+    border-radius: 18px !important;
+  }
+}
+
+/* Compact centered sign-out dialog with only the requested question and choices. */
+.zura-confirm-modal {
+  width: min(380px, 100%);
+  gap: 18px;
+  padding: 25px 23px;
+  border-radius: 18px;
+  background: var(--zura-color-surface, #111);
+}
+.zura-confirm-modal h2 {
+  max-width: 320px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.zura-confirm-modal__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 0;
+}
+.zura-confirm-modal__actions button {
+  min-width: 0;
+  min-height: 46px;
+  width: 100%;
+  padding: 0 12px;
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .zura-confirm-backdrop {
+    z-index: 2147483600 !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 20px !important;
+  }
+  .zura-confirm-modal {
+    width: min(360px, 100%) !important;
+    max-height: calc(100dvh - 40px);
+    padding: 23px 18px !important;
+  }
+  .zura-confirm-modal__actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex-direction: initial !important;
+  }
+  .zura-confirm-modal__actions button {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
