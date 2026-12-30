@@ -217,24 +217,20 @@ export function LoginPage() {
               </button>
             ))}
           </div>
-          <div className="login-page__visual-caption">
-            <span>CONHECIMENTO ESPECIALIZADO</span>
-            <p>Conhecimento e cuidado, no seu alcance.</p>
-          </div>
+          
         </section>
 
         <section className="login-card" aria-labelledby="login-title">
           <button className="login-card__back" type="button" onClick={() => setShowLogin(false)}>
-            <ArrowLeft size={17} /> Voltar à apresentação
+            <ArrowLeft size={17} /> Voltar
           </button>
           <div className="login-card__brand">
             <img src="/images/logo-zura.png" alt="Zura" />
           </div>
 
           <div className="login-card__heading">
-            <span className="section-kicker">SEU ESPAÇO ZURA</span>
             <h1 id="login-title">Bem-vindo de volta</h1>
-            <p>Entre com seus dados para continuar sua jornada.</p>
+            <p>Entre com seus dados</p>
           </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
