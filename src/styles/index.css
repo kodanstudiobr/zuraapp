@@ -8086,3 +8086,74 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Mobile overview selector: one black capsule that glides between the two options. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    position: relative !important;
+    display: flex !important;
+    isolation: isolate;
+    gap: 0 !important;
+    padding: 4px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--zura-dashboard-border) !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 9px rgb(0 0 0 / 8%) !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: var(--zura-dashboard-selector-active-bg, #000);
+    content: "";
+    transform: translate3d(0, 0, 0);
+    transition: transform 720ms cubic-bezier(.22, .75, .18, 1);
+    will-change: transform;
+    pointer-events: none;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle.is-content-view::before {
+    transform: translate3d(100%, 0, 0);
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 50%;
+    width: 50%;
+    min-width: 0;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--zura-dashboard-selector-text, #111) !important;
+    transition: color 520ms ease, transform 520ms cubic-bezier(.22, .75, .18, 1) !important;
+    transform: none !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    color: var(--zura-dashboard-selector-active-text, #fff) !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus-visible {
+    outline: 2px solid var(--zura-dashboard-text) !important;
+    outline-offset: -3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+    transition-duration: .01ms !important;
+  }
+}
+
