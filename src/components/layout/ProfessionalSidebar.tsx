@@ -10,7 +10,7 @@ const navigationItems = [
   { label: 'Visão geral', to: '/profissional', icon: House, end: true },
   { label: 'Usuários', to: '/profissional/pacientes', icon: Users },
   { label: 'Exercícios', to: '/profissional/exercicios', icon: Dumbbell },
-  { label: 'Materiais', to: '/profissional/materiais', icon: BookOpen },
+  { label: 'Materiais de Apoio', to: '/profissional/materiais', icon: BookOpen },
   { label: 'Documentos', to: '/profissional/documentos', icon: FileText },
   { label: 'Meu perfil', to: '/profissional/perfil', icon: UserRound },
 ]
