@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Navigate, Route, Routes, useLocation, type Location } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { ProfessionalShell } from '../components/layout/ProfessionalShell'
 import { HomePage } from '../pages/HomePage'
@@ -91,12 +91,19 @@ function RoleGuard({ requiredRole, children }: { requiredRole: ZuraRole; childre
 
 export function AppRoutes() {
   const location = useLocation()
-  const routeState = location.state as { backgroundLocation?: Location } | null
-  const backgroundLocation = routeState?.backgroundLocation
+
+  useEffect(() => {
+    if (location.hash) return
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+      document.querySelector<HTMLElement>('.app-main')?.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.pathname])
 
   return (
     <>
-      <Routes location={backgroundLocation || location}>
+      <Routes location={location}>
         <Route path="/" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
 
@@ -131,16 +138,6 @@ export function AppRoutes() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {backgroundLocation && location.pathname === '/paciente/perfil' && (
-        <div className="account-route-overlay app-shell--immersive-mobile">
-          <ProfilePage />
-        </div>
-      )}
-      {backgroundLocation && location.pathname === '/paciente/documentos' && (
-        <div className="account-route-overlay app-shell--immersive-mobile">
-          <DocumentsPage />
-        </div>
-      )}
     </>
   )
 }
