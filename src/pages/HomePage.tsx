@@ -173,7 +173,6 @@ export function HomePage() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="cover-category">{exercise.category}</span>
                     <h3 className="exercise-card__title">{exercise.title}</h3>
                   </div>
                 </Link>
