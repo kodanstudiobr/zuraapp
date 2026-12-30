@@ -7176,3 +7176,68 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   .login-page__mobile-logo { height: 58px; }
 }
 
+/* Full-width mobile chart selector, aligned to the overview card content width. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header {
+    flex-wrap: wrap;
+  }
+  .pro-dashboard-panel__header > div:first-child {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    display: flex !important;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 100%;
+    justify-content: stretch;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+    flex: 1 1 50%;
+    width: 50%;
+    min-height: 33px;
+  }
+}
+
+/* Exercise card delete action — same dimensions and responsive width as Edit. */
+.pro-exercise-card__overlay .pro-exercise-card__edit,
+.pro-exercise-card__overlay .pro-exercise-card__delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 37px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.pro-exercise-card__overlay .pro-exercise-card__edit {
+  margin: 11px 0 0;
+}
+.pro-exercise-card__overlay .pro-exercise-card__delete {
+  margin: 8px 0 0;
+  padding: 0 12px;
+  border: 1px solid #9f4444;
+  background: #8e4141;
+  color: #fff;
+  box-shadow: none;
+}
+.pro-exercise-card__overlay .pro-exercise-card__delete:hover:not(:disabled) {
+  border-color: #b65a5a;
+  background: #a34b4b;
+  color: #fff;
+}
+.pro-exercise-card__overlay .pro-exercise-card__delete:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.pro-delete-modal > p.pro-delete-modal__error {
+  max-width: 100%;
+  margin-top: -3px;
+  color: #e8a2a2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
