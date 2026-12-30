@@ -8615,3 +8615,167 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Stable mobile chart selector: animate one black background layer inside the white capsule. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    position: relative !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 4px !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    border: 1px solid var(--zura-dashboard-border) !important;
+    border-radius: 999px !important;
+    background-color: #fff !important;
+    background-image: linear-gradient(#050505, #050505) !important;
+    background-repeat: no-repeat !important;
+    background-size: calc(50% - 4px) calc(100% - 8px) !important;
+    background-position: 4px center !important;
+    transition: background-position 560ms cubic-bezier(.22, .72, .2, 1) !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle.is-content-view {
+    background-position: 50% center !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex: 1 1 50% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:not(.is-active) {
+    color: #151515 !important;
+    -webkit-text-fill-color: #151515 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Patient carousel cards use full-bleed baby photos as temporary presentation covers. */
+.exercise-card__cover--photo {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  width: 100%;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 0;
+  padding: 18px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 1px solid rgb(255 255 255 / 16%) !important;
+  border-radius: 12px !important;
+  background: #202020 !important;
+}
+.exercise-card__cover--photo .exercise-card__cover-image {
+  position: absolute !important;
+  z-index: -2 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 38% !important;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1) !important;
+}
+.exercise-card--clickable:hover .exercise-card__cover--photo .exercise-card__cover-image {
+  transform: scale(1.045);
+}
+.exercise-card__cover--photo.has-cover-image::after {
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 10%) 0%,
+    rgb(0 0 0 / 4%) 35%,
+    rgb(0 0 0 / 25%) 58%,
+    rgb(0 0 0 / 82%) 100%
+  ) !important;
+  content: "" !important;
+  pointer-events: none;
+}
+.exercise-card__cover--photo .cover-category {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 7px 10px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 34%);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.exercise-card__cover--photo .exercise-card__title {
+  position: relative;
+  z-index: 1;
+  max-width: 94%;
+  margin: auto 0 0 !important;
+  color: #fff !important;
+  font-size: clamp(18px, 1.65vw, 22px) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.35px;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 48%);
+}
+.exercise-card__info { display: none !important; }
+@media (max-width: 760px) {
+  .exercise-card__cover--photo {
+    aspect-ratio: 4 / 5 !important;
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+  .exercise-card__cover--photo .exercise-card__title {
+    font-size: 20px !important;
+  }
+}
+
