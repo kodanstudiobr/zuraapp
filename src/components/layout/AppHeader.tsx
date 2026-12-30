@@ -17,7 +17,7 @@ const professionalLinks = [
   { label: 'Início', to: '/profissional' },
   { label: 'Pacientes', to: '/profissional/pacientes' },
   { label: 'Exercícios', to: '/profissional/exercicios' },
-  { label: 'Materiais', to: '/profissional/materiais' },
+  { label: 'Materiais de Apoio', to: '/profissional/materiais' },
   { label: 'Documentos', to: '/profissional/documentos' },
 ]
 
