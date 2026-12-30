@@ -125,7 +125,15 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
           <section className={`mobile-account-sheet${isClosing ? ' is-closing' : ''}${isDragging ? ' is-dragging' : ''}`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: `translateY(${dragOffset}px)` }}>
-            <header className="mobile-account-sheet__header" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerCancel}>
+            <div
+              className="mobile-account-sheet__handle"
+              role="presentation"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerCancel}
+            />
+            <header className="mobile-account-sheet__header">
               <button className="mobile-account-sheet__close" type="button" aria-label="Fechar menu" onClick={closeSheet}><X size={25} /></button>
               <div className="mobile-account-sheet__identity">
                 <span className="mobile-account-sheet__avatar"><img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" /></span>
