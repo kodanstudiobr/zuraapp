@@ -229,8 +229,7 @@ export function LoginPage() {
           </div>
 
           <div className="login-card__heading">
-            <h1 id="login-title">Bem-vindo de volta</h1>
-            <p>Entre com seus dados</p>
+            <h1 id="login-title">Entre com seus dados</h1>
           </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
