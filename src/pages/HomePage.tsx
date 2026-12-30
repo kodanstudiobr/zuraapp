@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { useExerciseLibrary } from '../lib/exerciseStore'
 import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
@@ -68,11 +69,12 @@ export function HomePage() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSelectedMaterial(null)
     }
+    const previousOverflow = document.body.style.overflow
     document.addEventListener('keydown', closeOnEscape)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', closeOnEscape)
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
     }
   }, [selectedMaterial])
 
@@ -162,7 +164,6 @@ export function HomePage() {
                   </div>
                   <div className="exercise-card__info">
                     <h3>{exercise.title}</h3>
-                    <span>Ver exercício <ArrowRight size={14} /></span>
                   </div>
                 </Link>
               ))}
@@ -222,7 +223,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {selectedMaterial && (
+      {selectedMaterial && createPortal((
         <div className="pdf-modal-backdrop" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setSelectedMaterial(null)
         }}>
@@ -243,7 +244,7 @@ export function HomePage() {
             </div>
           </section>
         </div>
-      )}
+      ), document.body)}
     </main>
   )
 }
