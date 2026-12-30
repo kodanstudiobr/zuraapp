@@ -20,7 +20,7 @@ import {
   FileCheck2, CircleAlert, Trash2, Upload
 } from 'lucide-react'
 import { type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
-import { saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
+import { deleteExerciseFromLibrary, saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
 import { supabase } from '../lib/supabase'
 import { MobilePageHeader } from '../components/layout/MobilePageHeader'
 
@@ -635,6 +635,9 @@ export function ProfessionalExercisesPage() {
   const [createOpen, setCreateOpen] = useState(false)
   const [createNotice, setCreateNotice] = useState('')
   const [createForm, setCreateForm] = useState({ title: '', category: 'MOBILIDADE', description: '', coverImage: '', videos: [] as CourseLesson[] })
+  const [deletingExercise, setDeletingExercise] = useState<ExerciseCourse | null>(null)
+  const [deleteExerciseError, setDeleteExerciseError] = useState('')
+  const [isDeletingExercise, setIsDeletingExercise] = useState(false)
   const filtered = exerciseLibrary.filter((item) =>
     !query || (item.title + ' ' + item.description + ' ' + item.category).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
   )
@@ -710,7 +713,7 @@ export function ProfessionalExercisesPage() {
   }
 
   useEffect(() => {
-    if (!draft && !createOpen) return
+    if (!draft && !createOpen && !deletingExercise) return
     const previousOverflow = document.body.style.overflow
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -720,6 +723,8 @@ export function ProfessionalExercisesPage() {
         }
         setDraft(null)
         setCreateOpen(false)
+        setDeletingExercise(null)
+        setDeleteExerciseError('')
       }
     }
     document.body.style.overflow = 'hidden'
@@ -728,7 +733,7 @@ export function ProfessionalExercisesPage() {
       document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', closeOnEscape)
     }
-  }, [Boolean(draft), createOpen, Boolean(mobileVideoEditor)])
+  }, [Boolean(draft), createOpen, Boolean(mobileVideoEditor), Boolean(deletingExercise)])
 
   const updateLesson = (moduleIndex: number, lessonIndex: number, field: keyof CourseLesson, value: string) => {
     setDraft((current) => current ? ({
@@ -848,6 +853,20 @@ export function ProfessionalExercisesPage() {
     }
   }
 
+  const confirmDeleteExercise = async () => {
+    if (!deletingExercise || isDeletingExercise) return
+    setIsDeletingExercise(true)
+    setDeleteExerciseError('')
+    try {
+      await deleteExerciseFromLibrary(deletingExercise.slug)
+      setDeletingExercise(null)
+    } catch (error) {
+      setDeleteExerciseError(error instanceof Error ? error.message : 'Não foi possível excluir o exercício.')
+    } finally {
+      setIsDeletingExercise(false)
+    }
+  }
+
   const saveExercise = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!draft) return
@@ -909,6 +928,13 @@ export function ProfessionalExercisesPage() {
             <p>{item.description}</p>
             <button className="pro-primary-button pro-exercise-card__edit" type="button" onClick={() => openEditor(item)}>
               <Pencil size={14} /> Editar Exercício
+            </button>
+            <button
+              className="pro-primary-button pro-exercise-card__delete"
+              type="button"
+              onClick={() => { setDeleteExerciseError(''); setDeletingExercise(item) }}
+            >
+              <Trash2 size={14} /> Excluir Exercício
             </button>
           </div>
         </div>
@@ -1110,6 +1136,30 @@ export function ProfessionalExercisesPage() {
       document.body,
     )}
 
+
+    {deletingExercise && createPortal(
+      (
+        <div
+          className="pro-modal-backdrop pro-delete-backdrop"
+          onMouseDown={(event) => { if (event.target === event.currentTarget && !isDeletingExercise) { setDeletingExercise(null); setDeleteExerciseError('') } }}
+        >
+          <section className="pro-modal pro-delete-modal" role="alertdialog" aria-modal="true" aria-labelledby="pro-exercise-delete-title">
+            <span className="pro-delete-modal__icon"><Trash2 size={22} /></span>
+            <span className="section-kicker">EXCLUIR CONTEÚDO</span>
+            <h2 id="pro-exercise-delete-title">Excluir exercício?</h2>
+            <p>Tem certeza de que deseja excluir <strong>{deletingExercise.title}</strong> da biblioteca? Esta ação removerá o exercício também da área dos pacientes e não poderá ser desfeita.</p>
+            {deleteExerciseError && <p className="pro-delete-modal__error" role="alert">{deleteExerciseError}</p>}
+            <div className="pro-modal__actions">
+              <button className="pro-secondary-button" type="button" onClick={() => { setDeletingExercise(null); setDeleteExerciseError('') }} disabled={isDeletingExercise}>Cancelar</button>
+              <button className="pro-primary-button pro-danger-button" type="button" onClick={() => void confirmDeleteExercise()} disabled={isDeletingExercise}>
+                <Trash2 size={15} /> {isDeletingExercise ? 'Excluindo...' : 'Excluir exercício'}
+              </button>
+            </div>
+          </section>
+        </div>
+      ),
+      document.body,
+    )}
 
     {mobileVideoEditor && selectedMobileVideo && createPortal(
       (
