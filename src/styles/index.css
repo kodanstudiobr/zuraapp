@@ -8779,3 +8779,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Corrected interpolation: percentages now travel across the available content box (0% to 100%). */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    background-origin: content-box !important;
+    background-size: calc(50% - 2px) 100% !important;
+    background-position: 0% 50% !important;
+    transition: background-position 580ms cubic-bezier(.22, .72, .2, 1) !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle.is-content-view {
+    background-position: 100% 50% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    transition-duration: .01ms !important;
+  }
+}
+
