@@ -10,6 +10,14 @@ const materials = [
   { title: 'Cuidados e recomendações', detail: 'PDF · 6 páginas', tone: 'material-cover--lilac' },
 ]
 
+/* Temporary presentation-only baby photos from Unsplash; replace with the professional's real exercise covers later. */
+const demoBabyCoverImages = [
+  'https://images.unsplash.com/photo-1757693075405-f0b9f605af19?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1765947380508-2b502adf7515?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1664913911383-b36d045a2e99?auto=format&fit=crop&w=1200&q=85',
+  'https://images.unsplash.com/photo-1769238544259-263da8fc8ce7?auto=format&fit=crop&w=1200&q=85',
+]
+
 export function HomePage() {
   const [selectedMaterial, setSelectedMaterial] = useState<(typeof materials)[number] | null>(null)
   const exerciseLibrary = useExerciseLibrary()
@@ -150,20 +158,23 @@ export function HomePage() {
               className="exercise-carousel__track"
               style={{ transform: `translateX(-${Math.min(activeExercise * exerciseStep, maxExerciseOffset)}px)` }}
             >
-              {filteredExercises.map((exercise) => (
+              {filteredExercises.map((exercise, index) => (
                 <Link
                   className="exercise-card exercise-card--clickable"
                   key={exercise.title}
                   to={`/paciente/exercicios/${exercise.slug}`}
                   aria-label={`Abrir trilha: ${exercise.title}`}
                 >
-                  <div className={`exercise-card__cover ${exercise.tone}${exercise.coverImage ? ' has-cover-image' : ''}`}>
-                    {exercise.coverImage && <img className="exercise-card__cover-image" src={exercise.coverImage} alt="" loading="lazy" />}
-                    <span className="cover-word">ZURA<br />EM MOVIMENTO</span>
+                  <div className={`exercise-card__cover exercise-card__cover--photo ${exercise.tone} has-cover-image`}>
+                    <img
+                      className="exercise-card__cover-image"
+                      src={exercise.coverImage || demoBabyCoverImages[index % demoBabyCoverImages.length]}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <span className="cover-category">{exercise.category}</span>
-                  </div>
-                  <div className="exercise-card__info">
-                    <h3>{exercise.title}</h3>
+                    <h3 className="exercise-card__title">{exercise.title}</h3>
                   </div>
                 </Link>
               ))}
