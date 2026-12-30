@@ -1224,26 +1224,43 @@ export function ProfessionalMaterialsPage() {
 }
 
 export function ProfessionalDocumentsPage() {
-  const [items, setItems] = useState(demoDocuments)
-  const [query, setQuery] = useState('')
   const [recipientQuery, setRecipientQuery] = useState('')
   const [selectedRecipient, setSelectedRecipient] = useState<Patient | null>(null)
   const [documentType, setDocumentType] = useState('Relatório de evolução')
+  const [isTypeMenuOpen, setIsTypeMenuOpen] = useState(false)
   const [documentTitle, setDocumentTitle] = useState('')
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [sendError, setSendError] = useState('')
   const [sendNotice, setSendNotice] = useState('')
-  const [selected, setSelected] = useState<(typeof demoDocuments)[number] | null>(null)
 
-  const filtered = items.filter((item) => !query || (item.title + ' ' + item.description + ' ' + item.audience).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')))
+  const documentTypes = [
+    'Relatório de evolução',
+    'Relatório de avaliação',
+    'Plano terapêutico',
+    'Orientações',
+    'Comunicado',
+    'Outro documento',
+  ]
   const filteredRecipients = initialPatients.filter((patient) =>
     !recipientQuery || (patient.childName + ' ' + patient.name + ' ' + patient.email).toLocaleLowerCase('pt-BR').includes(recipientQuery.toLocaleLowerCase('pt-BR')),
   )
-  const markRead = (id: number) => {
-    setItems((current) => current.map((item) => item.id === id ? { ...item, unread: false } : item))
-    setSelected((current) => current?.id === id ? { ...current, unread: false } : current)
-  }
-  const contentFor = (item: (typeof demoDocuments)[number]) => 'ZURA — DOCUMENTO ADMINISTRATIVO\n\n' + item.title + '\n\n' + item.description + '\n\nDestinatários: ' + item.audience + '\nData de envio: ' + item.date + '\n'
+
+  useEffect(() => {
+    if (!isTypeMenuOpen) return
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      const target = event.target
+      if (target instanceof Element && !target.closest('.pro-document-type-menu')) setIsTypeMenuOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsTypeMenuOpen(false)
+    }
+    document.addEventListener('mousedown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isTypeMenuOpen])
 
   const handleSendDocument = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -1258,27 +1275,19 @@ export function ProfessionalDocumentsPage() {
       return
     }
 
-    const title = documentTitle.trim() || selectedFile.name.replace(/\.[^.]+$/, '')
-    const created = {
-      id: Date.now(),
-      title,
-      description: documentType + ' · ' + selectedFile.name,
-      date: new Date().toLocaleDateString('pt-BR'),
-      audience: selectedRecipient.childName + ' · ' + selectedRecipient.name,
-      unread: true,
-    }
-    setItems((current) => [created, ...current])
+    const recipientName = selectedRecipient.childName
     setDocumentTitle('')
     setSelectedFile(null)
     setRecipientQuery('')
     setSelectedRecipient(null)
+    setIsTypeMenuOpen(false)
     const fileInput = document.getElementById('pro-document-upload') as HTMLInputElement | null
     if (fileInput) fileInput.value = ''
-    setSendNotice('Documento adicionado à lista de envios demonstrativa para ' + selectedRecipient.childName + '.')
+    setSendNotice('Envio preparado para ' + recipientName + '. A integração com o banco de dados será adicionada posteriormente.')
   }
 
   return <main className="pro-page pro-documents-page">
-    <PageHeading title="Relatórios e documentos" description="Organize relatórios e envie documentos para usuários específicos da sua carteira." />
+    <PageHeading title="Relatórios e documentos" description="Organize relatórios e prepare o envio de documentos para usuários específicos da sua carteira." />
 
     <section className="pro-document-composer" aria-labelledby="pro-document-composer-title">
       <header className="pro-document-composer__header">
@@ -1297,9 +1306,15 @@ export function ProfessionalDocumentsPage() {
               <input
                 value={selectedRecipient ? selectedRecipient.childName : recipientQuery}
                 onChange={(event) => { setSelectedRecipient(null); setRecipientQuery(event.target.value) }}
-                onFocus={() => { if (selectedRecipient) setRecipientQuery('') }}
+                onFocus={() => {
+                  if (selectedRecipient) {
+                    setSelectedRecipient(null)
+                    setRecipientQuery('')
+                  }
+                }}
                 placeholder="Digite o nome do usuário..."
                 aria-label="Pesquisar usuário cadastrado"
+                autoComplete="off"
               />
               {selectedRecipient && <button type="button" aria-label="Remover destinatário" onClick={() => { setSelectedRecipient(null); setRecipientQuery('') }}><X size={15} /></button>}
             </div>
@@ -1319,17 +1334,39 @@ export function ProfessionalDocumentsPage() {
         </div>
 
         <div className="pro-document-composer__row">
-          <label className="pro-document-field">
+          <div className="pro-document-field">
             <span>Tipo de documento</span>
-            <select className="pro-select" value={documentType} onChange={(event) => setDocumentType(event.target.value)}>
-              <option>Relatório de evolução</option>
-              <option>Relatório de avaliação</option>
-              <option>Plano terapêutico</option>
-              <option>Orientações</option>
-              <option>Comunicado</option>
-              <option>Outro documento</option>
-            </select>
-          </label>
+            <div className="pro-filter-menu pro-document-type-menu">
+              <button
+                className="pro-filter-menu__trigger"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={isTypeMenuOpen}
+                onClick={() => setIsTypeMenuOpen((open) => !open)}
+              >
+                <FileText size={16} />
+                <span>{documentType}</span>
+                <ChevronDown className={isTypeMenuOpen ? 'is-open' : ''} size={14} />
+              </button>
+              {isTypeMenuOpen && (
+                <div className="profile-dropdown pro-filter-menu__dropdown" role="menu" aria-label="Tipo de documento">
+                  {documentTypes.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={documentType === type}
+                      className={documentType === type ? 'is-selected' : ''}
+                      onClick={() => { setDocumentType(type); setIsTypeMenuOpen(false) }}
+                    >
+                      <span>{type}</span>
+                      {documentType === type && <Check size={14} />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
           <label className="pro-document-field">
             <span>Nome do documento (opcional)</span>
             <input value={documentTitle} onChange={(event) => setDocumentTitle(event.target.value)} placeholder="Ex.: Relatório mensal" />
@@ -1351,20 +1388,6 @@ export function ProfessionalDocumentsPage() {
         </div>
       </form>
     </section>
-
-    <section className="pro-document-archive" aria-labelledby="pro-document-archive-title">
-      <header className="pro-document-archive__header">
-        <div><h2 id="pro-document-archive-title">Documentos enviados</h2><p>Acompanhe os documentos da demonstração.</p></div>
-        <span className="pro-document-counter"><Bell size={16} /> {items.filter((item) => item.unread).length} recentes</span>
-      </header>
-      <section className="pro-toolbar">
-        <label className="pro-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar relatório ou documento..." /></label>
-      </section>
-      <section className="pro-document-list">{filtered.map((item) => <article className={'pro-document-card' + (item.unread ? ' is-unread' : '')} key={item.id}><span className="pro-document-card__icon"><FileCheck2 size={22} /></span><div className="pro-document-card__main"><div className="pro-document-card__title"><h2>{item.title}</h2>{item.unread && <span className="pro-new-label">NOVO</span>}</div><p>{item.description}</p><div className="pro-document-card__meta"><span><CalendarDays size={13} />{item.date}</span><span><Users size={13} />{item.audience}</span><span>Arquivo demonstrativo</span></div></div><div className="pro-document-card__actions"><button className="pro-secondary-button" type="button" onClick={() => { setSelected(item); markRead(item.id) }}><Eye size={15} /> Visualizar</button><button className="pro-icon-button" type="button" aria-label="Baixar documento" onClick={() => { markRead(item.id); downloadExample(item.title, contentFor(item)) }}><Download size={17} /></button></div></article>)}</section>
-      {!filtered.length && <div className="pro-empty"><FileText size={26} /><strong>Nenhum documento encontrado</strong><span>Altere a busca para consultar outros documentos.</span></div>}
-    </section>
-
-    {selected && <div className="pro-modal-backdrop pro-document-preview-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}><section className="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-doc-title"><header className="pro-modal__header"><div><span className="section-kicker">DOCUMENTO</span><h2 id="pro-doc-title">{selected.title}</h2></div><button className="pro-icon-button" type="button" onClick={() => setSelected(null)} aria-label="Fechar"><X size={18} /></button></header><div className="pro-file-preview"><FileText size={36} /><strong>{selected.title}</strong><p>{selected.description}</p><span>Registrado em {selected.date} · {selected.audience}</span></div><div className="pro-modal__actions"><button className="pro-secondary-button" type="button" onClick={() => setSelected(null)}>Fechar</button><button className="pro-primary-button" type="button" onClick={() => downloadExample(selected.title, contentFor(selected))}><Download size={15} /> Baixar exemplo</button></div></section></div>}
   </main>
 }
 
