@@ -8247,3 +8247,246 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Patient exercise carousel: larger cards and cleaner, less rounded covers. */
+@media (min-width: 761px) {
+  .exercise-carousel {
+    --exercise-card-width: clamp(235px, 27vw, 320px);
+    --exercise-card-gap: 20px;
+  }
+}
+.exercise-card__cover {
+  border-radius: 10px !important;
+}
+.exercise-card__info {
+  padding-top: 11px;
+}
+.exercise-card__info h3 {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.exercise-card__info > span {
+  display: none !important;
+}
+@media (min-width: 561px) and (max-width: 760px) {
+  .exercise-carousel {
+    --exercise-card-width: 76%;
+    --exercise-card-gap: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .exercise-carousel {
+    --exercise-card-width: 84%;
+    --exercise-card-gap: 14px;
+  }
+  .exercise-carousel__track .exercise-card__cover {
+    aspect-ratio: 5 / 6;
+    padding: 16px;
+    border-radius: 10px !important;
+  }
+  .exercise-card__info {
+    padding: 10px 1px 0;
+  }
+  .exercise-card__info h3 {
+    font-size: 14px;
+  }
+}
+
+/* Patient support-material preview: fixed to the viewport, never to the animated page shell. */
+.pdf-modal-backdrop {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  inset: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  align-items: center !important;
+  justify-items: center !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 24px !important;
+  background: rgb(0 0 0 / 82%) !important;
+  -webkit-backdrop-filter: blur(9px) !important;
+  backdrop-filter: blur(9px) !important;
+}
+.pdf-modal-backdrop > .pdf-modal {
+  position: relative !important;
+  inset: auto !important;
+  justify-self: center !important;
+  align-self: center !important;
+  width: min(900px, calc(100vw - 48px)) !important;
+  height: min(82dvh, 760px) !important;
+  max-height: calc(100dvh - 48px) !important;
+  margin: auto !important;
+  border-radius: 18px !important;
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  .pdf-modal-backdrop {
+    padding: 14px !important;
+  }
+  .pdf-modal-backdrop > .pdf-modal {
+    width: calc(100vw - 28px) !important;
+    height: min(84dvh, 720px) !important;
+    max-height: calc(100dvh - 28px) !important;
+    border-radius: 16px !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pdf-modal-backdrop {
+    animation: zura-modal-backdrop-in .24s ease both;
+  }
+  .pdf-modal-backdrop > .pdf-modal {
+    animation: zura-modal-scale-in .3s cubic-bezier(.2,.78,.2,1) both;
+  }
+}
+
+/* Account sheet: raise the X to the top-left and leave a clear gap before the identity. */
+@media (max-width: 560px) {
+  .mobile-account-sheet {
+    padding: 8px 14px max(22px, env(safe-area-inset-bottom)) !important;
+  }
+  .mobile-account-sheet__handle {
+    margin-bottom: 12px !important;
+  }
+  .mobile-account-sheet__header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 42px !important;
+    grid-template-rows: 38px auto !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 19px !important;
+    min-height: 116px !important;
+    margin: 0 !important;
+    padding: 0 0 18px !important;
+  }
+  .mobile-account-sheet__close {
+    position: static !important;
+    display: grid !important;
+    place-items: center !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: start !important;
+    box-sizing: border-box !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    margin: -5px 0 0 -10px !important;
+    padding: 0 !important;
+    border: 1px solid #383838 !important;
+    border-radius: 50% !important;
+    background: #202020 !important;
+    line-height: 0 !important;
+  }
+  .mobile-account-sheet__close svg {
+    display: block !important;
+    width: 21px !important;
+    height: 21px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .mobile-account-sheet__identity {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+  }
+  .mobile-account-sheet__bell {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+  }
+}
+
+/* Mobile overview toggle: actual sliding element, not a pseudo-element competing with button states. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    position: relative !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 0 !important;
+    isolation: isolate !important;
+    box-sizing: border-box !important;
+    padding: 4px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--zura-dashboard-border) !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before {
+    display: none !important;
+    content: none !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__indicator {
+    position: absolute !important;
+    z-index: 0 !important;
+    top: 4px !important;
+    bottom: 4px !important;
+    left: 4px !important;
+    display: block !important;
+    width: calc(50% - 4px) !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #050505 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: transform 720ms cubic-bezier(.22, .78, .18, 1) !important;
+    will-change: transform;
+    pointer-events: none !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle.is-content-view .pro-dashboard-tabs__indicator {
+    transform: translate3d(100%, 0, 0) !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex: 1 1 50% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #151515 !important;
+    -webkit-text-fill-color: #151515 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+  }
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__indicator,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+    transition-duration: .01ms !important;
+  }
+}
+
