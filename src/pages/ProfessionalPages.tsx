@@ -193,7 +193,7 @@ export function ProfessionalDashboardPage() {
               <p>Indicadores de usuários do seu Zura.</p>
             </div>
             <div className={'pro-dashboard-tabs pro-dashboard-tabs__toggle' + (analyticsView === 'content' ? ' is-content-view' : ' is-users-view')} role="group" aria-label="Selecionar gráfico">
-              <span className="pro-dashboard-tabs__indicator" aria-hidden="true" />
+              
               <button type="button" className={analyticsView === 'users' ? 'is-active' : ''} aria-pressed={analyticsView === 'users'} onClick={() => setAnalyticsView('users')}>USUÁRIOS</button>
               <button type="button" className={analyticsView === 'content' ? 'is-active' : ''} aria-pressed={analyticsView === 'content'} onClick={() => setAnalyticsView('content')}>CONTEÚDO</button>
             </div>
