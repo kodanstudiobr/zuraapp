@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { UserRound, X, FileText, Undo2 } from 'lucide-react'
 import { NotificationsPanel } from './NotificationsPanel'
 import { supabase } from '../../lib/supabase'
@@ -14,12 +14,10 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
   const [userName, setUserName] = useState(role === 'professional' ? 'Profissional' : 'Marina')
   const [userEmail, setUserEmail] = useState('')
   const navigate = useNavigate()
-  const location = useLocation()
   const pointerStart = useRef<{ y: number; time: number; pointerId: number } | null>(null)
   const [dragOffset, setDragOffset] = useState(0)
   const dragOffsetRef = useRef(0)
   const [isClosing, setIsClosing] = useState(false)
-  const [originPath, setOriginPath] = useState(location.pathname)
   const [isDragging, setIsDragging] = useState(false)
   const profilePath = role === 'professional' ? '/profissional/perfil' : '/paciente/perfil'
   const documentsPath = role === 'professional' ? '/profissional/documentos' : '/paciente/documentos'
@@ -101,12 +99,13 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
   }
 
   const openPage = (path: string) => {
-    if (role === 'professional') {
-      closeSheet()
-      navigate(path)
-      return
-    }
-    navigate(path, { state: { fromAccountMenu: true, accountMenuOrigin: originPath, backgroundLocation: location } })
+    pointerStart.current = null
+    dragOffsetRef.current = 0
+    setDragOffset(0)
+    setIsDragging(false)
+    setIsClosing(false)
+    setIsOpen(false)
+    navigate(path)
   }
   const handleLogout = () => {
     setLogoutOpen(true)
@@ -114,14 +113,14 @@ export function MobileAccountMenu({ role = 'patient' }: MobileAccountMenuProps) 
 
   return (
     <>
-      <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { setOriginPath(location.pathname); setIsClosing(false); setIsOpen(true) }}>
+      <button className="mobile-account-trigger" type="button" aria-label="Abrir menu da conta" aria-expanded={isOpen} onClick={() => { setIsClosing(false); setIsOpen(true) }}>
         <img className="profile-avatar-image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces" alt="" />
       </button>
 
       <SignOutModal isOpen={logoutOpen} onCancel={() => setLogoutOpen(false)} onSignedOut={() => navigate('/', { replace: true })} />
 
       {isOpen && createPortal(
-        <div className={`mobile-account-layer${location.pathname !== originPath ? ' is-away' : ''}`} onMouseDown={(event) => {
+        <div className="mobile-account-layer" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false)
         }}>
           <section className={`mobile-account-sheet${isClosing ? ' is-closing' : ''}${isDragging ? ' is-dragging' : ''}`} role="dialog" aria-modal="true" aria-label="Menu da conta" style={{ transform: `translateY(${dragOffset}px)` }}>
