@@ -8157,3 +8157,93 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--zura-color-text
   }
 }
 
+/* Fix mobile overview selector: keep both labels visible while the black pill slides. */
+@media (max-width: 760px) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle {
+    position: relative !important;
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+    isolation: isolate !important;
+    padding: 4px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--zura-dashboard-border) !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before {
+    position: absolute !important;
+    z-index: 0 !important;
+    top: 4px !important;
+    bottom: 4px !important;
+    left: 4px !important;
+    display: block !important;
+    width: calc(50% - 4px) !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #050505 !important;
+    content: "" !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: transform 680ms cubic-bezier(.22, .78, .18, 1) !important;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle.is-content-view::before {
+    transform: translate3d(100%, 0, 0) !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button:focus,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex: 1 1 50% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #151515 !important;
+    -webkit-text-fill-color: #151515 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    transform: none !important;
+    transition: color 420ms ease, -webkit-text-fill-color 420ms ease !important;
+  }
+
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:hover,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:active,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button.is-active:focus {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle::before,
+  .pro-dashboard-panel__header .pro-dashboard-tabs__toggle > button {
+    transition-duration: .01ms !important;
+  }
+}
+
