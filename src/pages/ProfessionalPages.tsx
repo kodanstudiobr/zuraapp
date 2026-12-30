@@ -14,10 +14,10 @@ import {
   Pie,
 } from 'recharts'
 import {
-  Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ArrowUpRight, ChevronRight, ChevronDown, BookOpen, CalendarDays, TrendingUp,
+  Dumbbell, ArrowUpDown, ArrowRight, ArrowLeft, ArrowUpRight, ChevronRight, ChevronDown, BookOpen, TrendingUp,
   Check, CheckCircle2, Download, FileText, Filter,
-  Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye, Bell,
-  FileCheck2, CircleAlert, Trash2, Upload
+  Plus, Search, ShieldCheck, UserRound, Users, Video, X, Pencil, Eye,
+  CircleAlert, Trash2, Upload
 } from 'lucide-react'
 import { type CourseLesson, type ExerciseCourse } from '../data/exerciseCourses'
 import { deleteExerciseFromLibrary, saveExerciseLibrary, useExerciseLibrary } from '../lib/exerciseStore'
